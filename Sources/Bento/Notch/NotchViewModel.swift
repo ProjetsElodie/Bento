@@ -6,51 +6,30 @@ import Combine
 /// chaque module fait son travail, le view model relaie.
 @MainActor
 final class NotchViewModel: ObservableObject {
+    /// Panneau ouvert sous la mascotte de la barre des menus.
     @Published var isExpanded = false
-    /// Une app est en plein écran sur l'écran de l'île, qui n'a pas d'encoche :
-    /// l'onglet 🍱 s'efface et l'île ne s'ouvre plus d'elle-même, pour ne pas
-    /// passer par-dessus un film (voir `FullscreenDetector`).
-    @Published var fullscreenHidden = false
-    @Published var metrics: NotchMetrics?
-    /// Identifiant stable de l'écran actif, pour appliquer les réglages par écran.
-    @Published var currentScreenID: String?
     @Published var otterMood: OtterMood = .idle
-    /// Dernier événement ponctuel joué par la loutre (coquillage, etc.).
+    /// Dernier événement ponctuel joué par la mascotte.
     @Published var otterEvent: OtterEventToken?
     @Published var selectedTab: NotchTab = .home
     /// Pendant le Live, un onglet affiché « par-dessus » la barre d'outils —
     /// le presse-papier ouvert par son raccourci. Effacé à la fermeture.
     @Published var liveDetour: NotchTab?
 
-    /// Taille de la carte étendue. Partagée entre la vue (frame de l'île) et le
-    /// contrôleur (zone de survol pour le suivi souris) : les deux DOIVENT voir
-    /// la même géométrie, sinon la carte se replie sous le curseur.
-    /// 420 × 276. La carte a MAIGRI de 40 pt en largeur en perdant la colonne
-    /// de la loutre (56 pt + 12 d'écart), et le contenu y a pourtant gagné :
-    /// les tuiles disposent de 388 pt au lieu de 344.
+    /// Taille du panneau. Partagée entre la vue et le contrôleur, qui pose la
+    /// fenêtre : les deux DOIVENT voir la même géométrie.
     ///
     /// Budget vertical au pire cas — barre d'onglets 30, tuiles du haut 132 (le
     /// mini calendrier à 6 semaines commande), tuile du bas 38, écarts 17,
-    /// chrome haut/bas 52. Soit 269 : les 7 pt restants sont la marge.
+    /// marges haut/bas 24. Soit 241 : les 7 pt restants sont la marge.
     var expandedSize: CGSize {
-        // En Live, l'île ne montre que la barre d'outils : plus large, bien
-        // moins haute, pour couvrir le moins possible de l'écran partagé.
+        // En Live, le panneau ne montre que la barre d'outils : plus large,
+        // bien moins haut, pour couvrir le moins possible de l'écran partagé.
         if live.isActive && liveDetour == nil {
-            return CGSize(width: 560, height: notchHeight + 112)
+            return CGSize(width: 560, height: 116)
         }
-        let dropOffset = settings.dropOffset(for: currentScreenID ?? "")
-        return CGSize(width: 420, height: 276 + CGFloat(dropOffset))
+        return CGSize(width: 420, height: 248)
     }
-
-    /// Taille repliée : l'encoche, Live ou non. Le témoin ● LIVE vit dans la
-    /// barre des menus (sur la loutre) : un « menton » sous l'encoche
-    /// recouvrait le haut des onglets de Chrome, et viser un onglet ouvrait
-    /// la barre du Live à la place.
-    var collapsedSize: CGSize {
-        metrics?.notchSize ?? CGSize(width: 200, height: 32)
-    }
-
-    private var notchHeight: CGFloat { metrics?.notchSize.height ?? 32 }
 
     let settings: OtterSettings
     /// Mode présentateur.
@@ -78,10 +57,6 @@ final class NotchViewModel: ObservableObject {
         monitor: systemMonitor, memory: memory, battery: battery,
         history: usageHistory, settings: settings
     )
-
-    /// HUD système transitoire (volume…), effacé automatiquement.
-    @Published var hud: HUDState?
-    private var hudClearTimer: Timer?
 
     /// Aperçu transitoire de la dernière capture d'écran, effacé automatiquement.
     @Published var screenshotPreview: ScreenshotWatcher.Shot?
@@ -143,7 +118,6 @@ final class NotchViewModel: ObservableObject {
         wireMood()
         wireCelebrations()
         wireInboxBadge()
-        wireHUD()
         wireScreenshot()
 
         // Rafraîchit la vue quand le morceau change (même si l'humeur ne bouge pas).
@@ -288,27 +262,6 @@ final class NotchViewModel: ObservableObject {
             .store(in: &cancellables)
     }
 
-    /// Affiche un HUD de volume à chaque changement (en ignorant la valeur initiale).
-    private func wireHUD() {
-        volume.$volume
-            .dropFirst()
-            .sink { [weak self] value in
-                // Désactivable : macOS affiche déjà la sienne.
-                guard let self, self.settings.volumeHUDEnabled else { return }
-                self.showHUD(HUDState(kind: .volume, value: Double(value)))
-            }
-            .store(in: &cancellables)
-    }
-
-    private func showHUD(_ state: HUDState) {
-        hud = state
-        hudClearTimer?.invalidate()
-        hudClearTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: false) { [weak self] _ in
-            Task { @MainActor in
-                withAnimation(.easeOut(duration: 0.2)) { self?.hud = nil }
-            }
-        }
-    }
 
     /// Affiche un aperçu à chaque nouvelle capture d'écran détectée, effacé après 5 s.
     private func wireScreenshot() {

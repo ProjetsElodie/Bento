@@ -16,21 +16,21 @@ struct ShortcutsSettingsView: View {
         Form {
             Section {
                 if store.items.isEmpty {
-                    caption("Aucun raccourci pour l'instant. Ajoute-en avec les boutons ci-dessous : ils apparaissent dans l'onglet Raccourcis de l'île.")
+                    caption("Aucun raccourci pour l'instant. Ajoute-en avec les boutons ci-dessous : ils apparaissent dans l'onglet Raccourcis du panneau.")
                 }
                 ForEach(Array(store.items.enumerated()), id: \.element.id) { index, item in
                     row(item, index: index)
                 }
             } header: {
-                Text("Raccourcis de l'île")
+                Text("Raccourcis du panneau")
             } footer: {
-                caption("Les trois premiers s'affichent en bas de l'accueil de l'île ; la flèche › à côté montre tous les autres. Un clic ouvre l'app, le dossier ou le lien, ou exécute le raccourci macOS. Les flèches ici changent l'ordre.")
+                caption("Les trois premiers s'affichent en bas de l'accueil du panneau ; la flèche › à côté montre tous les autres. Un clic ouvre l'app, le dossier ou le lien, ou exécute le raccourci macOS. Les flèches ici changent l'ordre.")
             }
 
             Section {
                 Toggle(isOn: $settings.shortcutsTabEnabled) {
                     Text("Onglet Raccourcis dédié")
-                    Text("Ajoute un onglet (éclair) dans la barre de l'île, en plus de l'accueil. Utile si tu as beaucoup de raccourcis.")
+                    Text("Ajoute un onglet (éclair) dans la barre du panneau, en plus de l'accueil. Utile si tu as beaucoup de raccourcis.")
                 }
             }
 
@@ -93,9 +93,9 @@ struct ShortcutsSettingsView: View {
             if settings.menuBarManagerEnabled {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Mode d'emploi").font(.callout.weight(.semibold))
-                    step(1, "Deux éléments sont apparus dans la barre des menus, à gauche de la loutre : une flèche › et un trait │.")
+                    step(1, "Deux éléments sont apparus dans la barre des menus, à gauche de la mascotte : une flèche › et un trait │.")
                     step(2, "Maintiens ⌘ et glisse, à gauche du trait │, les icônes que tu veux pouvoir cacher.")
-                    step(3, "Clique sur la flèche : tout ce qui est à gauche du trait disparaît. Reclique (‹) pour le faire revenir, ou passe par l'onglet Raccourcis de l'île.")
+                    step(3, "Clique sur la flèche : tout ce qui est à gauche du trait disparaît. Reclique (‹) pour le faire revenir, ou passe par l'onglet Raccourcis du panneau.")
                     caption("Le trait doit rester à gauche de la flèche : sinon Bento refuse de plier, pour ne jamais cacher la flèche elle-même. Clic droit sur la flèche : ce mode d'emploi.")
                 }
                 Toggle("Replier au lancement de Bento", isOn: $settings.menuBarCollapseAtLaunch)

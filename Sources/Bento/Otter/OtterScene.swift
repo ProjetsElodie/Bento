@@ -1,16 +1,16 @@
 import SpriteKit
 
-/// Scène SpriteKit de la loutre : respiration, balancement, expressions et effets
-/// selon l'humeur (Zzz endormie, étincelles curieuse, bulles en nage).
+/// Scène SpriteKit de la mascotte Bento : une pose dessinée par humeur
+/// (`MascotPose`), animée par-dessus (respiration, balancement, sauts) avec des
+/// effets selon l'humeur (Zzz endormie, étincelles curieuse, notes en musique).
 final class OtterScene: SKScene {
     private var otter: SKSpriteNode?
-    private var tail: SKSpriteNode?
     private var otterSide: CGFloat = 60
     private(set) var mood: OtterMood = .idle
-    private var textureCache: [OtterFace: SKTexture] = [:]
-    private lazy var swimTexture: SKTexture = PixelArt.texture(
-        from: OtterSprites.swim, palette: PixelArt.otterPalette
-    )
+    private var textureCache: [MascotPose: SKTexture] = [:]
+    /// Pose de réaction montrée quelques instants (approbation, capture…), par
+    /// dessus la pose de l'humeur.
+    private var temporaryPose: MascotPose?
 
     override init(size: CGSize) {
         super.init(size: size)
@@ -26,12 +26,12 @@ final class OtterScene: SKScene {
         CGPoint(x: size.width / 2, y: size.height / 2)
     }
 
-    /// Unité de distance : 1 à la taille d'origine (loutre de 50 pt), environ
+    /// Unité de distance : 1 à la taille d'origine (mascotte de 50 pt), environ
     /// 0,5 en version compacte. Tous les déplacements passent par elle, sinon
-    /// un saut de 8 pt pensé pour 50 pt fait sortir une loutre de 26 pt du cadre.
+    /// un saut de 8 pt pensé pour 50 pt fait sortir une mascotte de 26 pt du cadre.
     private var u: CGFloat { otterSide / 50 }
 
-    /// Taille de police d'un effet, réduite avec la loutre mais jamais sous
+    /// Taille de police d'un effet, réduite avec la mascotte mais jamais sous
     /// 7 pt : en dessous, un emoji n'est plus qu'une tache de couleur.
     private func fs(_ points: CGFloat) -> CGFloat { max(7, points * u) }
 
@@ -40,7 +40,7 @@ final class OtterScene: SKScene {
         // L'humeur ACTUELLE, pas `.idle` : la vue SwiftUI pousse l'humeur à
         // son apparition, AVANT que la scène soit présentée. Repartir de
         // `.idle` ici l'écrasait — et comme elle ne « changeait » plus, la
-        // loutre restait au repos tant que l'île était ouverte, musique ou pas.
+        // mascotte restait au repos tant que l'île était ouverte, musique ou pas.
         applyMood(mood)
     }
 
@@ -50,10 +50,19 @@ final class OtterScene: SKScene {
 
     // MARK: Textures
 
-    private func texture(for face: OtterFace) -> SKTexture {
-        if let cached = textureCache[face] { return cached }
-        let made = PixelArt.texture(from: OtterSprites.grid(for: face), palette: PixelArt.otterPalette)
-        textureCache[face] = made
+    private func texture(for pose: MascotPose) -> SKTexture {
+        if let cached = textureCache[pose] { return cached }
+        let made: SKTexture
+        if let image = NSImage(named: pose.assetName) {
+            made = SKTexture(image: image)
+        } else {
+            // Image absente du catalogue : on garde la pose de repos plutôt
+            // qu'un carré vide.
+            assertionFailure("Pose \(pose.assetName) absente de Assets.xcassets")
+            made = pose == .repos ? SKTexture() : texture(for: .repos)
+        }
+        made.filteringMode = .linear // dessin lissé, pas du pixel art
+        textureCache[pose] = made
         return made
     }
 
@@ -61,38 +70,16 @@ final class OtterScene: SKScene {
 
     private func setupOtter() {
         guard otter == nil else { return }
-        let node = SKSpriteNode(texture: texture(for: .neutral))
-        node.texture?.filteringMode = .nearest
-        otterSide = min(size.width, size.height) * 0.9
+        let node = SKSpriteNode(texture: texture(for: .repos))
+        // Toute la scène : les images ont déjà leur marge (toile commune, la
+        // mascotte posée en bas), assez pour les sauts et la respiration.
+        otterSide = min(size.width, size.height)
         node.size = CGSize(width: otterSide, height: otterSide)
         node.position = center
         addChild(node)
         otter = node
 
-        addTail(to: node)
         scheduleBlink()
-    }
-
-    /// Petite queue accrochée en bas de la loutre, qui bat doucement.
-    private func addTail(to body: SKSpriteNode) {
-        let tailNode = SKSpriteNode(
-            color: PixelArt.otterPalette[1],
-            size: CGSize(width: otterSide * 0.18, height: otterSide * 0.1)
-        )
-        tailNode.anchorPoint = CGPoint(x: 1, y: 0.5) // pivote depuis le corps
-        // Attachée au flanc bas-gauche du corps (sprite 20x20 : bord du corps
-        // vers la colonne 1, rangée 15).
-        tailNode.position = CGPoint(x: -otterSide * 0.38, y: -otterSide * 0.26)
-        tailNode.zPosition = -1
-        body.addChild(tailNode)
-        tail = tailNode
-
-        let wag = SKAction.sequence([
-            .rotate(toAngle: 0.5, duration: 0.4),
-            .rotate(toAngle: -0.1, duration: 0.4),
-        ])
-        wag.timingMode = .easeInEaseOut
-        tailNode.run(.repeatForever(wag), withKey: "wag")
     }
 
     // MARK: Humeur
@@ -105,7 +92,7 @@ final class OtterScene: SKScene {
     private func applyMood(_ mood: OtterMood) {
         self.mood = mood
         clearEffects()
-        setFace(mood.face)
+        setPose()
         startBob()
         startBreathing()
 
@@ -171,16 +158,28 @@ final class OtterScene: SKScene {
         ]), withKey: "look")
     }
 
-    /// Texture courante : pose de nage dédiée si musique, sinon l'expression.
+    /// Texture courante : la pose de réaction en cours, sinon celle de l'humeur.
     private func currentTexture() -> SKTexture {
-        mood == .swimming ? swimTexture : texture(for: mood.face)
+        texture(for: temporaryPose ?? mood.pose)
     }
 
-    private func setFace(_ face: OtterFace) {
+    private func setPose() {
         guard let otter else { return }
         otter.texture = currentTexture()
         otter.size = CGSize(width: otterSide, height: otterSide) // le setter texture peut retailler
-        tail?.isHidden = (mood == .swimming) // la queue gêne la pose de nage
+    }
+
+    /// Montre une pose de réaction quelques instants, puis revient à l'humeur.
+    private func showPose(_ pose: MascotPose, for duration: TimeInterval) {
+        temporaryPose = pose
+        setPose()
+        run(.sequence([
+            .wait(forDuration: duration),
+            .run { [weak self] in
+                self?.temporaryPose = nil
+                self?.setPose()
+            },
+        ]), withKey: "reaction")
     }
 
     // MARK: Animations continues
@@ -211,10 +210,11 @@ final class OtterScene: SKScene {
     }
 
     private func doBlink() {
-        // Pas de clignement quand elle dort (yeux mi-clos) ni en nage (pose dédiée).
-        guard let otter, mood != .sleepy, mood != .swimming else { return }
+        // L'image « yeux fermés » est la pose de repos : les autres poses
+        // changeraient de corps le temps d'un clignement.
+        guard let otter, mood == .idle, temporaryPose == nil else { return }
         otter.run(.sequence([
-            .setTexture(texture(for: .blink)),
+            .setTexture(texture(for: .yeuxFermes)),
             .wait(forDuration: 0.12),
             .setTexture(currentTexture()),
         ]))
@@ -249,11 +249,10 @@ final class OtterScene: SKScene {
         ])
         sway.timingMode = .easeInEaseOut
         otter.run(.repeatForever(sway), withKey: "swim")
-        startBubbles()
         startNotes()
     }
 
-    /// Notes de musique qui s'élèvent pendant la nage.
+    /// Notes de musique qui s'élèvent pendant qu'elle danse.
     private func startNotes() {
         let spawn = SKAction.run { [weak self] in self?.spawnNote() }
         run(.repeatForever(.sequence([spawn, .wait(forDuration: 1.1)])), withKey: "notes")
@@ -353,26 +352,12 @@ final class OtterScene: SKScene {
 
     // MARK: Concentration : casque sur les oreilles, elle ne bouge plus
 
-    /// Pomodoro en cours. Rien qui clignote ni qui saute : la loutre doit
-    /// signaler « je bosse » sans redevenir elle-même une source de
-    /// distraction — ce serait contredire la fonctionnalité qu'elle annonce.
-    private func startFocused() {
-        guard let otter else { return }
-        let headphones = SKLabelNode(text: "🎧")
-        headphones.name = "fx"
-        headphones.fontSize = fs(13)
-        headphones.position = CGPoint(x: 0, y: otterSide * 0.30)
-        headphones.zPosition = 2
-        otter.addChild(headphones)
-
-        // Un souffle très lent, à peine perceptible, plutôt qu'une animation.
-        let pulse = SKAction.sequence([
-            .fadeAlpha(to: 0.75, duration: 1.6),
-            .fadeAlpha(to: 1.0, duration: 1.6),
-        ])
-        pulse.timingMode = .easeInEaseOut
-        headphones.run(.repeatForever(pulse))
-    }
+    /// Pomodoro en cours : la pose dessinée porte déjà le casque et le minuteur.
+    /// Rien qui clignote ni qui saute : la mascotte doit signaler « je bosse »
+    /// sans redevenir elle-même une source de distraction — ce serait
+    /// contredire la fonctionnalité qu'elle annonce. Seule reste la
+    /// respiration lente de `focused.bobDuration`.
+    private func startFocused() {}
 
     // MARK: RDV imminent : elle regarde l'heure
 
@@ -430,7 +415,7 @@ final class OtterScene: SKScene {
     // MARK: Effets (nodes nommés "fx")
 
     private func clearEffects() {
-        for key in ["zzz", "sparkle", "bubbles", "drops", "cleanmarks", "notes", "sweat", "clock", "signature"] {
+        for key in ["zzz", "sparkle", "drops", "cleanmarks", "notes", "sweat", "clock", "signature", "reaction"] {
             removeAction(forKey: key)
         }
         otter?.removeAction(forKey: "swim")
@@ -440,10 +425,10 @@ final class OtterScene: SKScene {
         otter?.removeAction(forKey: "lean")
         otter?.removeAction(forKey: "look")
         otter?.zRotation = 0
+        temporaryPose = nil
         enumerateChildNodes(withName: "fx") { node, _ in node.removeFromParent() }
-        // Les effets accrochés AU CORPS (casque de concentration) ne sont pas
-        // des enfants de la scène : sans cette seconde passe, le casque restait
-        // sur les oreilles après la fin du Pomodoro.
+        // Les effets accrochés AU CORPS ne sont pas des enfants de la scène :
+        // sans cette seconde passe, ils survivaient au changement d'humeur.
         otter?.enumerateChildNodes(withName: "fx") { node, _ in node.removeFromParent() }
     }
 
@@ -486,28 +471,7 @@ final class OtterScene: SKScene {
         ]))
     }
 
-    private func startBubbles() {
-        let spawn = SKAction.run { [weak self] in self?.spawnBubble() }
-        run(.repeatForever(.sequence([spawn, .wait(forDuration: 0.7)])), withKey: "bubbles")
-    }
-
-    private func spawnBubble() {
-        let bubble = SKShapeNode(circleOfRadius: max(1, 2 * u))
-        bubble.name = "fx"
-        bubble.strokeColor = SKColor(white: 1, alpha: 0.5)
-        bubble.fillColor = .clear
-        bubble.position = CGPoint(
-            x: size.width * 0.5 + CGFloat.random(in: -12...12) * u,
-            y: size.height * 0.3
-        )
-        addChild(bubble)
-        bubble.run(.sequence([
-            .group([.moveBy(x: 0, y: 24 * u, duration: 1.4), .fadeOut(withDuration: 1.4)]),
-            .removeFromParent(),
-        ]))
-    }
-
-    // MARK: Batterie faible : elle se planque et tremble
+    // MARK: Batterie faible : elle se cache derrière un mur et tremble
 
     private func startWorried() {
         guard let otter else { return }
@@ -574,6 +538,7 @@ final class OtterScene: SKScene {
             .fadeOut(withDuration: 0.25),
             .removeFromParent(),
         ]))
+        showPose(.etincelle, for: 1.0)
         hop()
     }
 
@@ -600,9 +565,10 @@ final class OtterScene: SKScene {
         ]))
     }
 
-    /// Session de travail bouclée : elle s'étire et souffle.
+    /// Session de travail bouclée : clin d'œil, elle s'étire et souffle.
     private func pomodoroDone() {
         guard let otter else { return }
+        showPose(.clinOeil, for: 1.6)
         otter.run(.sequence([
             .scaleX(to: 1.14, y: 0.92, duration: 0.22),
             .scaleX(to: 1.0, y: 1.0, duration: 0.30),
@@ -621,23 +587,9 @@ final class OtterScene: SKScene {
         ]))
     }
 
-    /// Approbation d'une action Claude Code : petite fête, elle lance un coquillage.
+    /// Approbation d'une action Claude Code : elle brandit sa liste cochée.
     private func celebrate() {
-        wiggle()
-        let shell = SKLabelNode(text: "🐚")
-        shell.name = "fx"
-        shell.fontSize = fs(14)
-        shell.position = CGPoint(x: size.width * 0.5, y: size.height * 0.55)
-        addChild(shell)
-
-        let up = SKAction.moveBy(x: 0, y: 22 * u, duration: 0.4)
-        up.timingMode = .easeOut
-        let down = SKAction.moveBy(x: 0, y: -22 * u, duration: 0.4)
-        down.timingMode = .easeIn
-        let spin = SKAction.rotate(byAngle: .pi * 2, duration: 0.8)
-        shell.run(.sequence([
-            .group([.sequence([up, down]), spin]),
-            .removeFromParent(),
-        ]))
+        showPose(.approuve, for: 1.6)
+        hop()
     }
 }

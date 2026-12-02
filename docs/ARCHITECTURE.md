@@ -5,37 +5,33 @@
 ```
 BentoApp (@main, SwiftUI App)
   └── AppDelegate (NSApplicationDelegate, agent app)
-        ├── OtterSettings         (état persistant, ObservableObject)
-        ├── NotchWindowController (crée et positionne le NSPanel)
-        │     └── NotchWindow (NSPanel transparent, niveau statusBar)
-        │           └── NSHostingView
-        │                 └── NotchRootView (SwiftUI)
-        │                       ├── forme de l'encoche (collapsed / expanded)
-        │                       ├── OtterSceneView (SpriteView SpriteKit)
-        │                       ├── BatteryBadge
-        │                       └── ClaudeCodeCard
-        └── Providers (injectés dans NotchViewModel)
-              ├── BatteryMonitor      (IOKit)
-              ├── NowPlayingProvider  (stub -> Milestone 2)
-              └── ClaudeCodeInbox     (surveillance de dossier)
+        ├── OtterSettings          (état persistant, ObservableObject)
+        ├── NSStatusItem           (la mascotte de la barre des menus)
+        │     └── StatusItemDropView (fichier glissé → Étagère)
+        └── MenuBarPanelController (ouvre / ferme le panneau sous la mascotte)
+              ├── MenuBarPanel (NSPanel transparent, non-activant)
+              │     └── NSHostingView
+              │           └── MenuBarPanelView (SwiftUI)
+              │                 ├── PanelGlassBackground (Liquid Glass)
+              │                 └── IslandContentView (onglets, Live, nettoyage)
+              │                       └── OtterSceneView (mascotte SpriteKit)
+              └── NotchViewModel (agrège les providers : batterie, musique,
+                                  agenda, presse-papier, inbox Claude Code…)
 ```
 
 ## Principes
 
 1. **Un module par feature.** Chaque dossier sous `Features/` est autonome: un provider `ObservableObject` + sa vue. Le `NotchViewModel` agrège, il ne contient pas de logique métier.
-2. **La fenêtre est bête.** `NotchWindow` ne fait que se placer et rester transparente. Toute l'UI est SwiftUI, testable en preview.
-3. **Zéro dépendance externe au Milestone 1.** Pas de SPM tiers tant qu'on n'en a pas besoin. La loutre est générée en code pour éviter les assets binaires dans le dépôt au départ.
-4. **Détection d'encoche robuste.** On lit `safeAreaInsets` et les zones auxiliaires. Fallback propre sur les Mac sans encoche (pilule flottante en haut au centre).
+2. **La fenêtre est bête.** `MenuBarPanel` ne fait que se placer sous la mascotte et rester transparente. Toute l'UI est SwiftUI, testable en preview.
+3. **Zéro dépendance externe au Milestone 1.** Pas de SPM tiers tant qu'on n'en a pas besoin. La mascotte est une série d'images (`Assets.xcassets/Mascotte`), découpées dans `docs/mascotte-bento.png` par `scripts/cut_mascot.swift`.
+4. **Plus d'encoche.** Bento vivait d'abord dans l'encoche (héritage d'OtterIsland). Elle vit désormais uniquement dans la barre des menus : le même contenu, dans un panneau sous la mascotte. Les noms `Notch*` qui restent (`NotchViewModel`, `NotchTab`) sont historiques.
 
-## Cycle de vie de la fenêtre
+## Cycle de vie du panneau
 
-- `applicationDidFinishLaunching` passe l'app en `.accessory` (pas de Dock).
-- `NotchWindowController.showOnActiveScreen()` calcule `NotchMetrics` pour l'écran actif et pose le panneau.
-- On observe `NSApplication.didChangeScreenParametersNotification` pour repositionner (changement de résolution, écran externe branché).
-
-## État collapsed / expanded
-
-`NotchViewModel.isExpanded` bascule au survol (`onHover`). La forme de l'encoche s'anime avec un `withAnimation(.spring)`. Collapsed = largeur de l'encoche réelle. Expanded = carte plus large et plus haute qui déborde sous l'encoche.
+- `applicationDidFinishLaunching` passe l'app en `.accessory` (pas de Dock) et pose la mascotte dans la barre des menus.
+- `NotchViewModel.isExpanded` est la seule vérité « ouvert / fermé ». Clic gauche sur la mascotte, raccourci du presse-papier (⌥V), fichier glissé sur la mascotte ou verrouillage du clavier la changent ; `MenuBarPanelController` montre ou cache la fenêtre en conséquence.
+- Le panneau se pose sous la mascotte, centré sur elle, sans sortir de l'écran. Un moniteur global de clics le referme au clic dans une autre app, comme un menu.
+- Le panneau ne devient jamais key : le presse-papier colle dans l'app où l'on était.
 
 ## Concurrence
 

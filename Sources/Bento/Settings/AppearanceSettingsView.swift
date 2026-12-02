@@ -20,7 +20,7 @@ struct AppearanceSettingsView: View {
                     .frame(height: 128)
                     .listRowInsets(EdgeInsets())
             } footer: {
-                caption("Aperçu de l'île ouverte sur un fond d'écran coloré : il suit chaque réglage en direct.")
+                caption("Aperçu du panneau sur un fond d'écran coloré : il suit chaque réglage en direct.")
             }
 
             Section {
@@ -95,9 +95,9 @@ struct AppearanceSettingsView: View {
                     .padding(.vertical, 6)
             }
         } header: {
-            Text("Fond de l'île")
+            Text("Fond du panneau")
         } footer: {
-            caption("La teinte colore le verre de l'île. Le noir garde le texte blanc parfaitement lisible ; une teinte très claire le rendrait difficile à lire.")
+            caption("La teinte colore le verre du panneau. Le noir garde le texte blanc parfaitement lisible ; une teinte très claire le rendrait difficile à lire.")
         }
     }
 
@@ -122,10 +122,10 @@ struct AppearanceSettingsView: View {
         Section {
             slider("Arrondi des coins", value: $appearance.cornerRadius, in: 12...40,
                    format: { "\(Int($0.rounded())) pt" }, default: OtterAppearance.Default.cornerRadius,
-                   detail: "Coins du bas de l'île ouverte. Petit : plus net, façon fenêtre. Grand : plus doux, façon goutte d'eau.")
+                   detail: "Coins du panneau. Petit : plus net, façon fenêtre. Grand : plus doux, façon goutte d'eau.")
             slider("Ombre portée", value: $appearance.shadow, in: 0...0.8,
                    format: percent, default: OtterAppearance.Default.shadow,
-                   detail: "Décolle l'île du bureau. À 0, elle se pose à plat sur l'écran.")
+                   detail: "Décolle le panneau du bureau. À 0, il se pose à plat sur l'écran. Dans l'aperçu ci-dessus seulement : le vrai panneau a l'ombre de macOS, ou aucune à 0.")
             slider("Reflet sur le bord", value: $appearance.rim, in: 0...1.5,
                    format: percent, default: OtterAppearance.Default.rim,
                    detail: "Liseré lumineux sur la tranche du verre : c'est lui qui donne l'effet de verre épais. À 0, un bord net et mat.")
@@ -226,11 +226,7 @@ private struct IslandPreview: View {
                 endPoint: .bottomTrailing
             )
             ZStack(alignment: .topLeading) {
-                NotchGlassBackground(
-                    topWidth: 90, topHeight: 14,
-                    bottomRadius: CGFloat(appearance.effectiveCornerRadius) * 0.75,
-                    isExpanded: true
-                )
+                PanelGlassBackground(cornerRadius: CGFloat(appearance.effectiveCornerRadius) * 0.75)
                 VStack(alignment: .leading, spacing: 7) {
                     HStack(spacing: 4) {
                         Circle().fill(Color.red).frame(width: 5, height: 5)

@@ -24,11 +24,6 @@ final class OtterSettings: ObservableObject {
         didSet { defaults.set(musicFollow, forKey: Keys.musicFollow) }
     }
 
-    /// Ouvre/ferme l'encoche à la molette au-dessus d'elle.
-    @Published var gestureControl: Bool {
-        didSet { defaults.set(gestureControl, forKey: Keys.gestureControl) }
-    }
-
     /// Historique du presse-papier accessible par raccourci.
     @Published var clipboardEnabled: Bool {
         didSet { defaults.set(clipboardEnabled, forKey: Keys.clipboardEnabled) }
@@ -79,23 +74,6 @@ final class OtterSettings: ObservableObject {
         didSet { defaults.set(autoCheckUpdates, forKey: Keys.autoCheckUpdates) }
     }
 
-    // MARK: Ouverture de l'encoche
-
-    /// Le survol ouvre l'île. Décochable : c'est la seule façon d'être certain
-    /// qu'elle ne s'ouvrira jamais toute seule (la molette et le raccourci
-    /// continuent de marcher).
-    @Published var hoverToOpen: Bool {
-        didSet { defaults.set(hoverToOpen, forKey: Keys.hoverToOpen) }
-    }
-
-    /// Temps d'ARRÊT exigé sur l'encoche avant qu'elle s'ouvre, en secondes.
-    /// Ce n'est pas un simple délai : le pointeur doit rester immobile (voir
-    /// `NotchWindowController`). Traverser la zone pour aller cliquer un onglet
-    /// du navigateur n'ouvre donc rien, quelle que soit la lenteur du geste.
-    @Published var hoverOpenDelay: Double {
-        didSet { defaults.set(hoverOpenDelay, forKey: Keys.hoverOpenDelay) }
-    }
-
     // MARK: Pomodoro et Concentration
 
     /// Durée d'une session de travail, en minutes.
@@ -135,46 +113,6 @@ final class OtterSettings: ObservableObject {
         didSet { defaults.set(pomodoroChime, forKey: Keys.pomodoroChime) }
     }
 
-    /// Ajustement fin de la largeur de l'encoche, en points. Négatif = plus étroit.
-    /// Sert de valeur par défaut pour un écran sans réglage propre.
-    @Published var notchWidthOffset: Double {
-        didSet { defaults.set(notchWidthOffset, forKey: Keys.widthOffset) }
-    }
-
-    /// Décalage vertical de la carte étendue sous l'encoche. Valeur par défaut,
-    /// idem `notchWidthOffset`.
-    @Published var expandedDropOffset: Double {
-        didSet { defaults.set(expandedDropOffset, forKey: Keys.dropOffset) }
-    }
-
-    /// Overrides par écran (clé = `ScreenIdentifier.stableID`), pour les setups
-    /// multi-écrans où chaque moniteur a une géométrie différente.
-    @Published var perScreenWidthOffset: [String: Double] {
-        didSet { defaults.set(perScreenWidthOffset, forKey: Keys.perScreenWidthOffset) }
-    }
-
-    @Published var perScreenDropOffset: [String: Double] {
-        didSet { defaults.set(perScreenDropOffset, forKey: Keys.perScreenDropOffset) }
-    }
-
-    /// Sur un écran sans encoche, masquer l'onglet 🍱 (et l'ouverture au survol
-    /// ou à la molette) tant qu'une app y est en plein écran : film,
-    /// présentation, jeu. Sans effet pendant un Live.
-    @Published var hideInFullscreen: Bool {
-        didSet { defaults.set(hideInFullscreen, forKey: Keys.hideInFullscreen) }
-    }
-
-    /// Sur quel écran vit l'île (voir `IslandScreenMode`).
-    @Published var islandScreenMode: IslandScreenMode {
-        didSet { defaults.set(islandScreenMode.rawValue, forKey: Keys.islandScreenMode) }
-    }
-
-    /// Écran choisi en mode `.fixed` (`ScreenIdentifier.stableID`). Vide =
-    /// l'écran du MacBook, ou à défaut celui sous le pointeur.
-    @Published var islandFixedScreenID: String {
-        didSet { defaults.set(islandFixedScreenID, forKey: Keys.islandFixedScreenID) }
-    }
-
     /// Caméra du miroir (`AVCaptureDevice.uniqueID`). Vide = la caméra
     /// frontale du Mac, ou à défaut la première trouvée.
     @Published var mirrorCameraID: String {
@@ -203,11 +141,6 @@ final class OtterSettings: ObservableObject {
     /// Onglets masqués de la barre de l'île.
     @Published var hiddenTabs: [String] {
         didSet { defaults.set(hiddenTabs, forKey: Keys.hiddenTabs) }
-    }
-
-    /// Bulle de volume dans l'encoche. Doublon de celle de macOS : on peut la couper.
-    @Published var volumeHUDEnabled: Bool {
-        didSet { defaults.set(volumeHUDEnabled, forKey: Keys.volumeHUD) }
     }
 
     /// Onglet Musique : curseur de volume. Garde la clé de la 1.5.0, où il
@@ -336,7 +269,6 @@ final class OtterSettings: ObservableObject {
             Keys.showBattery: true,
             Keys.claudeInbox: true,
             Keys.musicFollow: true,
-            Keys.gestureControl: true,
             Keys.clipboardEnabled: true,
             Keys.clipboardHotKeyCode: Int(kVK_ANSI_V),
             Keys.clipboardHotKeyModifiers: Int(optionKey),
@@ -345,10 +277,6 @@ final class OtterSettings: ObservableObject {
             Keys.autoCheckUpdates: true,
             Keys.monitorHistory: true,
             Keys.monitorPageTitles: true,
-            Keys.widthOffset: 0.0,
-            Keys.dropOffset: 0.0,
-            Keys.hoverToOpen: true,
-            Keys.hoverOpenDelay: 0.45,
             Keys.pomodoroWork: 25,
             Keys.pomodoroBreak: 5,
             Keys.pomodoroAutoBreak: true,
@@ -356,13 +284,9 @@ final class OtterSettings: ObservableObject {
             Keys.pomodoroFocusOff: "",
             Keys.pomodoroPauseMusic: false,
             Keys.pomodoroChime: true,
-            Keys.islandScreenMode: IslandScreenMode.fixed.rawValue,
-            Keys.islandFixedScreenID: "",
-            Keys.hideInFullscreen: true,
             Keys.mirrorCameraID: "",
             Keys.mirrorFlipped: true,
             Keys.mirrorFill: false,
-            Keys.volumeHUD: true,
             Keys.musicShowVolume: true,
             Keys.musicShowMute: true,
             Keys.aiClaudeCode: false,
@@ -377,7 +301,6 @@ final class OtterSettings: ObservableObject {
         showBattery = defaults.bool(forKey: Keys.showBattery)
         claudeCodeInboxEnabled = defaults.bool(forKey: Keys.claudeInbox)
         musicFollow = defaults.bool(forKey: Keys.musicFollow)
-        gestureControl = defaults.bool(forKey: Keys.gestureControl)
         clipboardEnabled = defaults.bool(forKey: Keys.clipboardEnabled)
         clipboardHotKeyCode = defaults.integer(forKey: Keys.clipboardHotKeyCode)
         clipboardHotKeyModifiers = defaults.integer(forKey: Keys.clipboardHotKeyModifiers)
@@ -386,12 +309,6 @@ final class OtterSettings: ObservableObject {
         autoCheckUpdates = defaults.bool(forKey: Keys.autoCheckUpdates)
         monitorHistoryEnabled = defaults.bool(forKey: Keys.monitorHistory)
         monitorRecordPageTitles = defaults.bool(forKey: Keys.monitorPageTitles)
-        notchWidthOffset = defaults.double(forKey: Keys.widthOffset)
-        expandedDropOffset = defaults.double(forKey: Keys.dropOffset)
-        perScreenWidthOffset = defaults.dictionary(forKey: Keys.perScreenWidthOffset) as? [String: Double] ?? [:]
-        perScreenDropOffset = defaults.dictionary(forKey: Keys.perScreenDropOffset) as? [String: Double] ?? [:]
-        hoverToOpen = defaults.bool(forKey: Keys.hoverToOpen)
-        hoverOpenDelay = defaults.double(forKey: Keys.hoverOpenDelay)
         pomodoroWorkMinutes = defaults.integer(forKey: Keys.pomodoroWork)
         pomodoroBreakMinutes = defaults.integer(forKey: Keys.pomodoroBreak)
         pomodoroAutoStartBreak = defaults.bool(forKey: Keys.pomodoroAutoBreak)
@@ -399,15 +316,11 @@ final class OtterSettings: ObservableObject {
         pomodoroFocusShortcutOff = defaults.string(forKey: Keys.pomodoroFocusOff) ?? ""
         pomodoroPauseMusic = defaults.bool(forKey: Keys.pomodoroPauseMusic)
         pomodoroChime = defaults.bool(forKey: Keys.pomodoroChime)
-        islandScreenMode = IslandScreenMode(rawValue: defaults.string(forKey: Keys.islandScreenMode) ?? "") ?? .fixed
-        islandFixedScreenID = defaults.string(forKey: Keys.islandFixedScreenID) ?? ""
-        hideInFullscreen = defaults.bool(forKey: Keys.hideInFullscreen)
         mirrorCameraID = defaults.string(forKey: Keys.mirrorCameraID) ?? ""
         mirrorFlipped = defaults.bool(forKey: Keys.mirrorFlipped)
         mirrorFill = defaults.bool(forKey: Keys.mirrorFill)
         tabOrder = defaults.stringArray(forKey: Keys.tabOrder) ?? NotchTab.allCases.map(\.rawValue)
         hiddenTabs = defaults.stringArray(forKey: Keys.hiddenTabs) ?? []
-        volumeHUDEnabled = defaults.bool(forKey: Keys.volumeHUD)
         musicShowVolumeSlider = defaults.bool(forKey: Keys.musicShowVolume)
         musicShowMuteButton = defaults.bool(forKey: Keys.musicShowMute)
         musicShowOpenApp = defaults.bool(forKey: Keys.musicShowOpenApp)
@@ -421,30 +334,11 @@ final class OtterSettings: ObservableObject {
         menuBarAutoCollapseDelay = defaults.double(forKey: Keys.menuBarAutoCollapse)
     }
 
-    /// Largeur pour un écran donné : son réglage propre s'il existe, sinon la valeur par défaut.
-    func widthOffset(for screenID: String) -> Double {
-        perScreenWidthOffset[screenID] ?? notchWidthOffset
-    }
-
-    func setWidthOffset(_ value: Double, for screenID: String) {
-        perScreenWidthOffset[screenID] = value
-    }
-
-    /// Débordement pour un écran donné : son réglage propre s'il existe, sinon la valeur par défaut.
-    func dropOffset(for screenID: String) -> Double {
-        perScreenDropOffset[screenID] ?? expandedDropOffset
-    }
-
-    func setDropOffset(_ value: Double, for screenID: String) {
-        perScreenDropOffset[screenID] = value
-    }
-
     private enum Keys {
         static let otterEnabled = "otterEnabled"
         static let showBattery = "showBattery"
         static let claudeInbox = "claudeCodeInboxEnabled"
         static let musicFollow = "musicFollow"
-        static let gestureControl = "gestureControl"
         static let clipboardEnabled = "clipboardEnabled"
         static let clipboardHotKeyCode = "clipboardHotKeyCode"
         static let clipboardHotKeyModifiers = "clipboardHotKeyModifiers"
@@ -453,12 +347,6 @@ final class OtterSettings: ObservableObject {
         static let autoCheckUpdates = "autoCheckUpdates"
         static let monitorHistory = "monitorHistoryEnabled"
         static let monitorPageTitles = "monitorRecordPageTitles"
-        static let widthOffset = "notchWidthOffset"
-        static let dropOffset = "expandedDropOffset"
-        static let perScreenWidthOffset = "perScreenWidthOffset"
-        static let perScreenDropOffset = "perScreenDropOffset"
-        static let hoverToOpen = "hoverToOpen"
-        static let hoverOpenDelay = "hoverOpenDelay"
         static let pomodoroWork = "pomodoroWorkMinutes"
         static let pomodoroBreak = "pomodoroBreakMinutes"
         static let pomodoroAutoBreak = "pomodoroAutoStartBreak"
@@ -466,15 +354,11 @@ final class OtterSettings: ObservableObject {
         static let pomodoroFocusOff = "pomodoroFocusShortcutOff"
         static let pomodoroPauseMusic = "pomodoroPauseMusic"
         static let pomodoroChime = "pomodoroChime"
-        static let islandScreenMode = "islandScreenMode"
-        static let islandFixedScreenID = "islandFixedScreenID"
-        static let hideInFullscreen = "hideInFullscreen"
         static let mirrorCameraID = "mirrorCameraID"
         static let mirrorFlipped = "mirrorFlipped"
         static let mirrorFill = "mirrorFill"
         static let tabOrder = "tabOrder"
         static let hiddenTabs = "hiddenTabs"
-        static let volumeHUD = "volumeHUDEnabled"
         static let musicShowVolume = "musicShowVolume"
         static let musicShowMute = "musicShowMuteButton"
         static let musicShowOpenApp = "musicShowOpenApp"
