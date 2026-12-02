@@ -1,23 +1,23 @@
 <div align="center">
 
-<img src="Resources/Assets.xcassets/AppIcon.appiconset/icon_256.png" width="128" alt="Icône OtterIsland">
+<img src="Resources/Assets.xcassets/AppIcon.appiconset/icon_256.png" width="128" alt="Icône Bento">
 
-# OtterIsland
+# Bento
 
-**L'encoche de ton MacBook devient une île vivante** : presse-papier, captures, moniteur système,
-mode présentateur, agenda, musique… et une petite loutre de compagnie.
+**Tout ce qu'il te faut, rangé au même endroit**, en haut de ton écran : presse-papier, captures,
+moniteur système, mode présentateur, agenda, musique…
 
-[![Dernière version](https://img.shields.io/github/v/release/RoYaL63/OtterIsland?label=version&color=5EE9D3)](https://github.com/RoYaL63/OtterIsland/releases/latest)
+[![Dernière version](https://img.shields.io/github/v/release/ProjetsElodie/Bento?label=version&color=A2D4E6)](https://github.com/ProjetsElodie/Bento/releases/latest)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-black)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
-### [🌐 Découvrir et télécharger sur le site](https://royal63.github.io/OtterIsland/)
+### [⬇️ Télécharger Bento](https://github.com/ProjetsElodie/Bento/releases/latest)
 
-<sub>Les fonctions en images, les autorisations expliquées une à une, l'installation pas à pas : <a href="https://royal63.github.io/OtterIsland/"><b>royal63.github.io/OtterIsland</b></a></sub>
+<sub>Gratuit et open source · macOS 14 ou plus récent · Mac à encoche ou non · <a href="https://github.com/ProjetsElodie/Bento/releases/latest/download/Bento.dmg">téléchargement direct du .dmg</a></sub>
 
-<sub>Gratuit et open source · macOS 14 ou plus récent · Mac à encoche ou non · <a href="https://github.com/RoYaL63/OtterIsland/releases/latest/download/OtterIsland.dmg">téléchargement direct du .dmg</a></sub>
+<sub>macOS bloque le premier lancement ? C'est normal, l'app n'est pas notarisée : <a href="#installer">la section Installer explique comment la débloquer</a> en deux clics, sans Terminal ni mot de passe admin.</sub>
 
-<sub>macOS bloque le premier lancement ? C'est normal, l'app n'est pas notarisée : <a href="https://royal63.github.io/OtterIsland/#installer">le site explique comment la débloquer</a> en deux clics, sans Terminal ni mot de passe admin.</sub>
+<sub>Bento est dérivée d'<a href="https://github.com/RoYaL63/OtterIsland">OtterIsland</a>, d'Otterwise Solutions, sous licence MIT.</sub>
 
 </div>
 
@@ -56,16 +56,14 @@ mode présentateur, agenda, musique… et une petite loutre de compagnie.
 
 ## Installer
 
-> 💡 Cette page est la version technique. **Le [site](https://royal63.github.io/OtterIsland/)** présente l'app avec des images et guide l'installation pas à pas.
-
-1. **Télécharger** : récupérez [OtterIsland.dmg](https://github.com/RoYaL63/OtterIsland/releases/latest/download/OtterIsland.dmg), ouvrez-le et glissez la loutre sur le dossier **Applications**.
-2. **Lancer** : ouvrez OtterIsland depuis Applications. Si vous la lancez depuis ailleurs (Téléchargements, l'image disque), elle propose de s'installer toute seule dans Applications.
-3. **Débloquer l'app, une seule fois** : elle n'est pas notarisée par Apple, donc macOS affiche « Élément "OtterIsland" non ouvert ».
+1. **Télécharger** : récupérez [Bento.dmg](https://github.com/ProjetsElodie/Bento/releases/latest/download/Bento.dmg), ouvrez-le et glissez Bento sur le dossier **Applications**.
+2. **Lancer** : ouvrez Bento depuis Applications. Si vous la lancez depuis ailleurs (Téléchargements, l'image disque), elle propose de s'installer toute seule dans Applications.
+3. **Débloquer l'app, une seule fois** : elle n'est pas notarisée par Apple, donc macOS affiche « Élément "Bento" non ouvert ».
    - Cliquez sur **Terminé** (surtout pas *Placer dans la corbeille*).
    - Allez dans **Réglages Système › Confidentialité et sécurité** et descendez jusqu'à la section *Sécurité*.
-   - À côté de « L'ouverture de "OtterIsland" a été bloquée », cliquez sur **Ouvrir quand même**, validez avec Touch ID ou votre mot de passe, puis cliquez sur **Ouvrir**.
-   - Pour les adeptes du Terminal, une ligne suffit : `xattr -dr com.apple.quarantine /Applications/OtterIsland.app`
-4. **C'est parti** : la loutre vit dans l'encoche et dans la barre des menus (🦦), sans icône dans le Dock. Survolez l'encoche pour ouvrir l'île.
+   - À côté de « L'ouverture de "Bento" a été bloquée », cliquez sur **Ouvrir quand même**, validez avec Touch ID ou votre mot de passe, puis cliquez sur **Ouvrir**.
+   - Pour les adeptes du Terminal, une ligne suffit : `xattr -dr com.apple.quarantine /Applications/Bento.app`
+4. **C'est parti** : Bento vit dans l’encoche et dans la barre des menus (🍱), sans icône dans le Dock. Survolez l'encoche pour ouvrir l'île.
 5. **Autorisations, au fil de l'eau** : l'app ne demande un accès que quand une fonction en a besoin, et tous sont facultatifs. Ils se règlent dans Réglages Système › Confidentialité et sécurité :
    - **Accessibilité** : coller depuis l'historique du presse-papier, masquer les clés pendant le Live, afficher les touches.
    - **Surveillance des saisies** : verrouiller le clavier pour le nettoyer.
@@ -75,7 +73,7 @@ mode présentateur, agenda, musique… et une petite loutre de compagnie.
    - Rien d'autre : pas d'enregistrement de l'écran, pas de micro, pas de localisation.
 6. **Mises à jour** : Réglages de l'app › Mise à jour › **Installer et redémarrer**. Le déblocage de l'étape 3 n'est plus à refaire.
 
-Le code est sous licence MIT : forks, idées et retours bienvenus, ici ou dans les [issues GitHub](https://github.com/RoYaL63/OtterIsland/issues). Je suis preneur de tous vos retours, surtout sur le mode Live si vous faites des démos ou des formations.
+Le code est sous licence MIT : forks, idées et retours bienvenus, ici ou dans les [issues GitHub](https://github.com/ProjetsElodie/Bento/issues). Je suis preneur de tous vos retours, surtout sur le mode Live si vous faites des démos ou des formations.
 
 ---
 
@@ -88,13 +86,13 @@ Le code est sous licence MIT : forks, idées et retours bienvenus, ici ou dans l
 - **Molette** au-dessus de l'encoche pour ouvrir ou fermer.
 - **HUD de volume** dans l'encoche (désactivable : macOS affiche déjà le sien).
 - **Tout se règle** dans Réglages › Fonctionnalités : onglets affichés et leur ordre, éléments de l'accueil (Pomodoro, RAM, calendrier…), options de l'onglet Musique.
-- **Plusieurs écrans** : dans **Réglages › Encoche**, choisis où vit l'île — un écran fixe (celui du MacBook par défaut), l'écran sous le pointeur, ou tous les écrans. Sur un écran sans encoche, elle se replie en un petit onglet 🦦 au milieu de la barre des menus : survole-le ou clique-le pour l'ouvrir. L'onglet s'efface tant qu'une app est en plein écran sur cet écran (film, présentation, jeu), sauf pendant un Live.
+- **Plusieurs écrans** : dans **Réglages › Encoche**, choisis où vit l'île — un écran fixe (celui du MacBook par défaut), l'écran sous le pointeur, ou tous les écrans. Sur un écran sans encoche, elle se replie en un petit onglet 🍱 au milieu de la barre des menus : survole-le ou clique-le pour l'ouvrir. L'onglet s'efface tant qu'une app est en plein écran sur cet écran (film, présentation, jeu), sauf pendant un Live.
 - **Loutre de compagnie** en option : voir [ci-dessous](#la-loutre-de-compagnie).
-- Design Liquid Glass, réglages fins de taille et de position par écran. **Apparence** (Réglages › Apparence) : style OtterIsland, style **Système** qui suit le mode clair / sombre, le Liquid Glass transparent / teinté et la couleur du thème de macOS, ou Personnalisé : couleur d'accentuation (dont celle du système), teinte et opacité du verre, Liquid Glass / verre dépoli / opaque, contraste du texte — avec aperçu en direct.
+- Design Liquid Glass, réglages fins de taille et de position par écran. **Apparence** (Réglages › Apparence) : style Bento, style **Système** qui suit le mode clair / sombre, le Liquid Glass transparent / teinté et la couleur du thème de macOS, ou Personnalisé : couleur d'accentuation (dont celle du système), teinte et opacité du verre, Liquid Glass / verre dépoli / opaque, contraste du texte — avec aperçu en direct.
 
 ### La loutre de compagnie
 
-Une petite loutre en pixel-art qui réagit à ce qui se passe sur ton Mac. **Désactivée par défaut** : active-la dans **Réglages › Général › Loutre de compagnie** (menu 🦦 de la barre des menus).
+Une petite loutre en pixel-art qui réagit à ce qui se passe sur ton Mac. **Désactivée par défaut** : active-la dans **Réglages › Général › Loutre de compagnie** (menu 🍱 de la barre des menus).
 
 Une fois activée, elle se loge en version compacte dans la rangée des onglets de l'île, à gauche du bouton Live, sans prendre de place au contenu. Son animation suit ton contexte :
 
@@ -137,7 +135,7 @@ Et elle réagit sur le moment : coquillage lancé quand tu approuves une action 
 
 ### Live — mode présentateur
 
-Bouton **● Live** dans l'île, ou **⌃⌥L**. Le témoin ● apparaît sur la loutre de la barre des menus, et l'île devient une barre d'outils qui s'ouvre au survol.
+Bouton **● Live** dans l'île, ou **⌃⌥L**. Le témoin ● apparaît sur lâicÃ´ne ð± de la barre des menus, et l'île devient une barre d'outils qui s'ouvre au survol.
 
 | | |
 |---|---|
@@ -183,7 +181,7 @@ Pour tes propres scripts, l'**inbox par dossier** reste disponible : voir [docs/
 
 ## Autorisations macOS
 
-OtterIsland ne demande une autorisation **qu'au moment où une fonction en a besoin**. Toutes sont facultatives : sans elles, la fonction concernée est simplement indisponible. La page **Réglages › Autorisations** montre l'état de chacune et ouvre directement le bon panneau des Réglages Système.
+Bento ne demande une autorisation **qu'au moment où une fonction en a besoin**. Toutes sont facultatives : sans elles, la fonction concernée est simplement indisponible. La page **Réglages › Autorisations** montre l'état de chacune et ouvre directement le bon panneau des Réglages Système.
 
 | Autorisation | Pourquoi | Fonctions concernées | Où l'activer |
 |---|---|---|---|
@@ -202,14 +200,14 @@ OtterIsland ne demande une autorisation **qu'au moment où une fonction en a bes
 
 ## Confidentialité : clés, comptes, données personnelles
 
-**OtterIsland n'a besoin d'aucun compte, d'aucune clé API, d'aucun identifiant.** Rien n'est à configurer, rien n'est envoyé à un serveur d'OtterIsland — il n'y en a pas.
+**Bento n'a besoin d'aucun compte, d'aucune clé API, d'aucun identifiant.** Rien n'est à configurer, rien n'est envoyé à un serveur de Bento — il n'y en a pas.
 
 **Ce qui sort du Mac — uniquement :**
 
-- **Recherche de mise à jour** : une requête à l'API publique GitHub (`api.github.com/repos/RoYaL63/OtterIsland/releases/latest`), au lancement si l'option est cochée, et le téléchargement de la mise à jour quand tu l'installes.
+- **Recherche de mise à jour** : une requête à l'API publique GitHub (`api.github.com/repos/ProjetsElodie/Bento/releases/latest`), au lancement si l'option est cochée, et le téléchargement de la mise à jour quand tu l'installes.
 - **Pochette d'album** : téléchargée depuis l'adresse fournie par Spotify, pour l'afficher.
 
-**Ce qui reste sur le Mac**, dans `~/Library/Application Support/OtterIsland/` :
+**Ce qui reste sur le Mac**, dans `~/Library/Application Support/Bento/` :
 
 | Fichier | Contenu | Pour l'effacer |
 |---|---|---|
@@ -218,7 +216,7 @@ OtterIsland ne demande une autorisation **qu'au moment où une fonction en a bes
 | `shelf.json` | Chemins des fichiers posés sur l'étagère | Étagère |
 | `usage-history.json` | Consommation des apps sur 14 jours, et titres des pages web lors des emballements du navigateur | Moniteur › Historique › Effacer (désactivable) |
 
-Les réglages sont dans les préférences macOS (`com.otterwise.otterisland`). **Aucun mot de passe, aucune clé, aucun jeton n'est stocké.** Le masquage du Live lit le texte à l'écran pour le recouvrir, sans jamais l'enregistrer.
+Les réglages sont dans les préférences macOS (`com.projetselodie.bento`). **Aucun mot de passe, aucune clé, aucun jeton n'est stocké.** Le masquage du Live lit le texte à l'écran pour le recouvrir, sans jamais l'enregistrer.
 
 ---
 
@@ -226,11 +224,11 @@ Les réglages sont dans les préférences macOS (`com.otterwise.otterisland`). *
 
 **Mettre à jour** : Réglages › Mise à jour › **Installer et redémarrer**. L'app se remplace elle-même, sans zip ni nouveau passage par Gatekeeper.
 
-**Désinstaller** : quitte OtterIsland (menu 🦦 › Quitter), mets l'app à la corbeille, puis supprime si tu veux ses données :
+**Désinstaller** : quitte Bento (menu 🍱 › Quitter), mets l'app à la corbeille, puis supprime si tu veux ses données :
 
 ```bash
-rm -rf ~/Library/Application\ Support/OtterIsland ~/.otterisland
-defaults delete com.otterwise.otterisland
+rm -rf ~/Library/Application\ Support/Bento ~/.bento
+defaults delete com.projetselodie.bento
 ```
 
 ---
@@ -238,21 +236,21 @@ defaults delete com.otterwise.otterisland
 ## Compiler, forker, contribuer
 
 ```bash
-git clone https://github.com/RoYaL63/OtterIsland.git
-cd OtterIsland
+git clone https://github.com/ProjetsElodie/Bento.git
+cd Bento
 brew install xcodegen
-xcodegen generate        # génère OtterIsland.xcodeproj depuis project.yml
-open OtterIsland.xcodeproj
+xcodegen generate        # génère Bento.xcodeproj depuis project.yml
+open Bento.xcodeproj
 ```
 
-Dans Xcode : target **OtterIsland** › Signing & Capabilities › ton équipe (ou « Sign to Run Locally »), puis ⌘R. macOS 14+ et Xcode 16 requis.
+Dans Xcode : target **Bento** › Signing & Capabilities › ton équipe (ou « Sign to Run Locally »), puis ⌘R. macOS 14+ et Xcode 16 requis.
 
 **Pour publier ton propre fork** :
 
-1. Remplace `owner` / `repo` dans `Sources/OtterIsland/Features/Update/Updater.swift` — sinon ton app proposera les mises à jour de ce dépôt.
-2. Change l'identifiant `com.otterwise.otterisland` dans `project.yml` (`bundleIdPrefix` et `PRODUCT_BUNDLE_IDENTIFIER`).
+1. Remplace `owner` / `repo` dans `Sources/Bento/Features/Update/Updater.swift` — sinon ton app proposera les mises à jour de ce dépôt.
+2. Change l'identifiant `com.projetselodie.bento` dans `project.yml` (`bundleIdPrefix` et `PRODUCT_BUNDLE_IDENTIFIER`).
 3. Publie une version : onglet **Actions › Release › Run workflow** avec le numéro de version (celui de `MARKETING_VERSION` dans `project.yml`). La signature stable est facultative : [docs/SIGNING.md](docs/SIGNING.md).
 
 **Pour aller plus loin** : architecture dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), pistes dans [docs/ROADMAP.md](docs/ROADMAP.md). Les PR sont bienvenues.
 
-<sub>Licence [MIT](LICENSE) © 2026 Otterwise Solutions — fais-en ce que tu veux, en gardant la mention de licence. 🦦</sub>
+<sub>Licence [MIT](LICENSE) © 2026 ProjetsElodie, d’après OtterIsland © 2026 Otterwise Solutions — fais-en ce que tu veux, en gardant la mention de licence. 🍱</sub>

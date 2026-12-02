@@ -1,6 +1,6 @@
-# Roadmap OtterIsland
+# Roadmap Bento
 
-Chaque feature demandée, son état, et comment on l'aborde. Un module = un dossier sous `Sources/OtterIsland/Features/`.
+Chaque feature demandée, son état, et comment on l'aborde. Un module = un dossier sous `Sources/Bento/Features/`.
 
 ## Milestone 1 — Squelette vivant (fait)
 
@@ -40,7 +40,7 @@ Chaque feature demandée, son état, et comment on l'aborde. Un module = un doss
 | 🚀 Lancement au démarrage | `SMAppService` | ✅ `LaunchAtLogin` |
 | 🍅 Pomodoro + actions vibe | Minuteur focus, lancer Claude Code | ✅ `PomodoroTimer` / `QuickActions` |
 | 📋 Presse-papier | Historique texte/image, raccourci global (Cmd+Shift+V par défaut), collage auto, **persistance disque** | ✅ `ClipboardManager` / `HotKey` / `Paster` / `Persistence` |
-| 💾 Persistance | Presse-papier + étagère sauvegardés dans Application Support/OtterIsland | ✅ `Persistence` |
+| 💾 Persistance | Presse-papier + étagère sauvegardés dans Application Support/Bento | ✅ `Persistence` |
 
 ## Milestone 5 — Loutre et vibe coding
 
@@ -58,7 +58,7 @@ Chaque feature demandée, son état, et comment on l'aborde. Un module = un doss
 
 | Feature | État | Notes |
 |---|---|---|
-| Système visuel | ✅ | `Sources/OtterIsland/UI/OtterTheme.swift` : 3 niveaux de texte, échelle typo, accent aqua prélevé sur l'icône. L'orange redevient une couleur d'ALERTE, plus un accent. |
+| Système visuel | ✅ | `Sources/Bento/UI/OtterTheme.swift` : 3 niveaux de texte, échelle typo, accent aqua prélevé sur l'icône. L'orange redevient une couleur d'ALERTE, plus un accent. |
 | Icône d'app | ✅ | Générée depuis `icone.png` par `scripts/make_appicon.swift` (squircle, grille Apple). |
 | Aperçu de design sans Xcode | ✅ | `scripts/render_card.swift` rend la carte en PNG, providers non démarrés. |
 | Captures | ✅ | Copie auto dans le presse-papier (⌘⇧4 → ⌘V), dernière capture en grand + bande des précédentes, cache de vignettes `CGImageSource`. |
@@ -66,9 +66,12 @@ Chaque feature demandée, son état, et comment on l'aborde. Un module = un doss
 | Installeur .dmg | ✅ | `scripts/make_dmg.sh` : fenêtre avec flèche vers Applications, fond généré par `make_dmg_background.swift`, mise en page persistée dans le .DS_Store. Repli sans mise en page si le Finder n'est pas scriptable. |
 | Installation guidée | ✅ | `AppInstall.promptToInstallIfNeeded()` au premier lancement hors /Applications : déplace, nettoie la quarantaine de la copie, met l'original à la corbeille, relance. |
 | Mode langage Swift 6 | ✅ | `SWIFT_VERSION` 6.0 : toute course de données détectable est une erreur de compilation. |
-| Mises à jour indépendantes | ✅ | `Updater` interroge `ProjetsElodie/OtterIsland`, plus jamais le projet d'origine (RoYaL63). Sans version publiée : « à jour ». |
-| Première version publiée | ⏳ | Actions › Release › Run workflow (activer les Actions du fork si besoin). Tant qu'il n'y en a pas, l'app ne propose aucune mise à jour. |
-| Renommer l'app | ⏳ | Nouveau nom à choisir. Nom affiché (`CFBundleDisplayName`, `PRODUCT_NAME`), identifiant `com.otterwise.otterisland` (le changer = réglages et autorisations remis à zéro), dossiers `~/Library/Application Support/OtterIsland` et `~/.otterisland` (hooks Claude Code), dépôt GitHub. Remplacer aussi les liens vers RoYaL63 du README, du site (`site/`) et de `pages.yml`. |
+| Mises à jour indépendantes | ✅ | `Updater` interroge `ProjetsElodie/Bento`, plus jamais le projet d'origine (RoYaL63). Sans version publiée : « à jour ». |
+| Renommer l'app | ✅ | **Bento** : nom affiché, `com.projetselodie.bento`, dépôt `ProjetsElodie/Bento`, dossiers `Application Support/Bento` et `~/.bento`, icône bleu lagon (`icone.png`, source `docs/icone-bento.svg`), 🍱 dans la barre des menus. `LegacyMigration` recopie au premier lancement les réglages, données et le branchement Claude Code d'OtterIsland. |
+| Première version publiée | ⏳ | Passer `MARKETING_VERSION` à 2.0.0 (au-dessus de la 1.8.0 d'OtterIsland), puis Actions › Release › Run workflow. Tant qu'il n'y en a pas, l'app ne propose aucune mise à jour. |
+| Mascotte Bento | ⏳ | Remplacer la loutre de compagnie (pixel art généré dans `Sources/Bento/Otter/`, une dizaine d'humeurs) par un sushi ou une crevette. |
+| Couleurs de l'interface | ⏳ | L'accent aqua (`OtterTheme`) vient de l'ancienne icône : l'accorder au bleu lagon. |
+| Site web | ⏳ | `site/` et `pages.yml` présentent encore OtterIsland (site de RoYaL63) : à refaire pour Bento ou à retirer. |
 | Signature stable | ⏳ | Workflow prêt (secrets `MACOS_CERT_*`), reste à créer le certificat — `docs/SIGNING.md`. Condition pour que les permissions survivent aux mises à jour. |
 
 ## Modules stubés dès maintenant

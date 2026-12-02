@@ -1,17 +1,17 @@
 # Intégration Claude Code
 
-> **Le plus simple** : Réglages › Assistants IA › Claude Code › **Brancher**. OtterIsland ajoute lui-même un hook `Notification` qui relaie « Claude a besoin de ta permission » / « Claude attend ta réponse » dans l'île (script `~/.otterisland/claude-notify.sh`, copie de sauvegarde de `~/.claude/settings.json`). Rien à écrire.
+> **Le plus simple** : Réglages › Assistants IA › Claude Code › **Brancher**. Bento ajoute lui-même un hook `Notification` qui relaie « Claude a besoin de ta permission » / « Claude attend ta réponse » dans l'île (script `~/.bento/claude-notify.sh`, copie de sauvegarde de `~/.claude/settings.json`). Rien à écrire.
 >
 > La suite de ce document décrit l'**inbox par dossier**, pour brancher tes propres scripts avec Approuver / Refuser.
 
-OtterIsland surveille un dossier et affiche les demandes d'action dans l'encoche. Ta décision (approuver / refuser) repart dans un dossier de sortie. Aucun réseau, aucune permission spéciale.
+Bento surveille un dossier et affiche les demandes d'action dans l'encoche. Ta décision (approuver / refuser) repart dans un dossier de sortie. Aucun réseau, aucune permission spéciale.
 
 ## Dossiers
 
 ```
-~/.otterisland/
+~/.bento/
 ├── inbox/    demandes déposées par Claude Code (JSON)
-└── outbox/   réponses écrites par OtterIsland (JSON)
+└── outbox/   réponses écrites par Bento (JSON)
 ```
 
 ## Format d'une demande (inbox)
@@ -32,7 +32,7 @@ Un fichier `<id>.json` :
 
 ## Format d'une réponse (outbox)
 
-OtterIsland écrit `<id>.json` :
+Bento écrit `<id>.json` :
 
 ```json
 {
@@ -44,7 +44,7 @@ OtterIsland écrit `<id>.json` :
 
 ## Brancher un hook Claude Code
 
-Exemple de hook `Notification` ou `PreToolUse` qui demande une validation via l'encoche et attend la réponse. Voir `examples/otterisland-ask.sh`. Tu peux l'appeler depuis un hook dans `~/.claude/settings.json` :
+Exemple de hook `Notification` ou `PreToolUse` qui demande une validation via l'encoche et attend la réponse. Voir `examples/bento-ask.sh`. Tu peux l'appeler depuis un hook dans `~/.claude/settings.json` :
 
 ```json
 {
@@ -53,7 +53,7 @@ Exemple de hook `Notification` ou `PreToolUse` qui demande une validation via l'
       {
         "matcher": "Bash",
         "hooks": [
-          { "type": "command", "command": "~/.otterisland/otterisland-ask.sh \"Exécuter une commande shell ?\"" }
+          { "type": "command", "command": "~/.bento/bento-ask.sh \"Exécuter une commande shell ?\"" }
         ]
       }
     ]

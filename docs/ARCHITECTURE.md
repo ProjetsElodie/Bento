@@ -3,7 +3,7 @@
 ## Vue d'ensemble
 
 ```
-OtterIslandApp (@main, SwiftUI App)
+BentoApp (@main, SwiftUI App)
   └── AppDelegate (NSApplicationDelegate, agent app)
         ├── OtterSettings         (état persistant, ObservableObject)
         ├── NotchWindowController (crée et positionne le NSPanel)

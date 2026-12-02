@@ -1,9 +1,9 @@
 #!/bin/bash
-# Fabrique OtterIsland.dmg : la fenêtre d'installation classique de macOS, avec
+# Fabrique Bento.dmg : la fenêtre d'installation classique de macOS, avec
 # l'app d'un côté, un alias vers Applications de l'autre, et une flèche entre
 # les deux.
 #
-#   ./scripts/make_dmg.sh <chemin/vers/OtterIsland.app> [sortie.dmg]
+#   ./scripts/make_dmg.sh <chemin/vers/Bento.app> [sortie.dmg]
 #
 # La mise en page passe par AppleScript et le Finder. Sur une machine sans
 # session graphique (certains runners CI), cette étape échoue : le script
@@ -13,9 +13,9 @@
 
 set -euo pipefail
 
-APP_PATH="${1:?usage: make_dmg.sh <OtterIsland.app> [sortie.dmg]}"
-DMG_PATH="${2:-OtterIsland.dmg}"
-VOLUME_NAME="OtterIsland"
+APP_PATH="${1:?usage: make_dmg.sh <Bento.app> [sortie.dmg]}"
+DMG_PATH="${2:-Bento.dmg}"
+VOLUME_NAME="Bento"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 [ -d "$APP_PATH" ] || { echo "error: $APP_PATH introuvable" >&2; exit 1; }
@@ -32,7 +32,7 @@ STAGING="$WORK/staging"
 mkdir -p "$STAGING/.background"
 
 echo "▸ Préparation du contenu"
-cp -R "$APP_PATH" "$STAGING/OtterIsland.app"
+cp -R "$APP_PATH" "$STAGING/Bento.app"
 ln -s /Applications "$STAGING/Applications"
 
 # Fond : PNG 1x + 2x fusionnés en TIFF multi-résolution, sinon l'image est
@@ -66,7 +66,7 @@ hdiutil create -quiet -srcfolder "$STAGING" -volname "$VOLUME_NAME" \
 ATTACH=$(hdiutil attach -readwrite -noverify -noautoopen "$RW_DMG")
 DEVICE=$(echo "$ATTACH" | egrep '^/dev/' | head -1 | awk '{print $1}')
 MOUNT_DIR=$(echo "$ATTACH" | sed -n 's|.*\(/Volumes/.*\)$|\1|p' | head -1)
-# Si un volume du même nom traîne déjà, macOS monte sous « OtterIsland 1 » :
+# Si un volume du même nom traîne déjà, macOS monte sous « Bento 1 » :
 # c'est ce nom réel qu'il faut donner au Finder, pas celui qu'on a demandé.
 MOUNTED_NAME=$(basename "$MOUNT_DIR")
 
@@ -86,7 +86,7 @@ tell application "Finder"
         set arrangement of viewOptions to not arranged
         set icon size of viewOptions to 128
         set background picture of viewOptions to file ".background:$BACKGROUND_FILE"
-        set position of item "OtterIsland.app" of container window to {165, 205}
+        set position of item "Bento.app" of container window to {165, 205}
         set position of item "Applications" of container window to {495, 205}
         close
         open

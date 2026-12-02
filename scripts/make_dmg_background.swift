@@ -76,7 +76,7 @@ func render(scale: CGFloat) -> Data? {
         ctx.restoreGState()
     }
 
-    draw("Glisse OtterIsland dans Applications", size: 21, weight: .semibold, color: deepTeal, centerY: 78)
+    draw("Glisse Bento dans Applications", size: 21, weight: .semibold, color: deepTeal, centerY: 78)
     draw("L'app doit être dans Applications pour que macOS lui accorde",
          size: 12, weight: .regular, color: deepTeal.withAlphaComponent(0.65), centerY: 112)
     draw("l'Accessibilité et le lancement au démarrage.",

@@ -5,7 +5,7 @@ Usage : python3 scripts/render_otter.py [sortie.png]
 
 Génère une bande avec toutes les expressions + la pose de nage, pour retoucher
 le pixel-art sans lancer l'app. La grille BASE, la palette et les tampons
-d'yeux doivent rester synchronisés avec Sources/OtterIsland/Otter/
+d'yeux doivent rester synchronisés avec Sources/Bento/Otter/
 (OtterSprites.swift et PixelArt.swift).
 """
 import zlib, struct, sys

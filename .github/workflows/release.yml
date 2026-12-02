@@ -70,7 +70,7 @@ jobs:
           MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
           MACOS_CERT_IDENTITY: ${{ secrets.MACOS_CERT_IDENTITY }}
         run: |
-          KEYCHAIN=$RUNNER_TEMP/otterisland.keychain-db
+          KEYCHAIN=$RUNNER_TEMP/bento.keychain-db
           KEYCHAIN_PASSWORD=$(uuidgen)
           echo "$MACOS_CERT_P12" | base64 --decode > $RUNNER_TEMP/cert.p12
 
@@ -92,8 +92,8 @@ jobs:
           SIGN_IDENTITY: ${{ steps.cert.outputs.identity }}
         run: |
           xcodebuild \
-            -project OtterIsland.xcodeproj \
-            -scheme OtterIsland \
+            -project Bento.xcodeproj \
+            -scheme Bento \
             -configuration Release \
             -derivedDataPath build \
             CODE_SIGN_STYLE=Manual \
@@ -106,7 +106,7 @@ jobs:
 
       - name: Vérifier la signature obtenue
         run: |
-          APP_PATH="build/Build/Products/Release/OtterIsland.app"
+          APP_PATH="build/Build/Products/Release/Bento.app"
           codesign -dvv "$APP_PATH" 2>&1 || true
           # Une signature ad-hoc n'a pas d'« Authority » : le dire clairement
           # dans le log évite de découvrir le problème côté utilisateur.
@@ -123,24 +123,24 @@ jobs:
       #          sélectionne l'asset qui finit par .zip). Ne pas le retirer.
       - name: Empaqueter le .app en zip
         run: |
-          APP_PATH="build/Build/Products/Release/OtterIsland.app"
-          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" OtterIsland.zip
+          APP_PATH="build/Build/Products/Release/Bento.app"
+          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" Bento.zip
 
       - name: Construire l'installeur .dmg
         run: |
           chmod +x scripts/make_dmg.sh
-          ./scripts/make_dmg.sh "build/Build/Products/Release/OtterIsland.app" OtterIsland.dmg
+          ./scripts/make_dmg.sh "build/Build/Products/Release/Bento.app" Bento.dmg
 
       - name: Créer la Release GitHub
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "$RELEASE_TAG" OtterIsland.dmg OtterIsland.zip \
+          gh release create "$RELEASE_TAG" Bento.dmg Bento.zip \
             --target "${{ github.sha }}" \
-            --title "OtterIsland $RELEASE_TAG" \
+            --title "Bento $RELEASE_TAG" \
             --generate-notes \
-            --notes "**Nouvelle installation** : télécharge \`OtterIsland.dmg\`, ouvre-le, glisse la loutre sur Applications. L'app propose aussi de s'y déplacer toute seule au premier lancement.
+            --notes "**Nouvelle installation** : télécharge \`Bento.dmg\`, ouvre-le, glisse Bento sur Applications. L'app propose aussi de s'y déplacer toute seule au premier lancement.
 
           **Déjà installée** : Réglages › Mise à jour › Installer et redémarrer. Pas de zip à manipuler, pas de quarantaine Gatekeeper.
 
-          (\`OtterIsland.zip\` sert à la mise à jour intégrée — pas besoin de le télécharger.)"
+          (\`Bento.zip\` sert à la mise à jour intégrée — pas besoin de le télécharger.)"
