@@ -13,8 +13,8 @@ enum AIHookInstaller {
     private static let otterDir = home.appendingPathComponent(".otterisland", isDirectory: true)
     static let claudeScript = otterDir.appendingPathComponent("claude-notify.sh")
     static let codexScript = otterDir.appendingPathComponent("codex-notify.sh")
-    /// Réglages de Claude Code. Variable pour pouvoir tester sur une copie.
-    static var claudeSettings = home.appendingPathComponent(".claude/settings.json")
+    /// Réglages de Claude Code.
+    static let claudeSettings = home.appendingPathComponent(".claude/settings.json")
 
     /// Marqueur de nos entrées dans les réglages de Claude Code.
     private static let marker = "claude-notify.sh"

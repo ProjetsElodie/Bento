@@ -1,6 +1,7 @@
 import SwiftUI
 import AVFoundation
 import AppKit
+import Combine
 
 /// Panneau Miroir : aperçu de la caméra choisie. La session ne tourne que
 /// tant que l'onglet est affiché.
@@ -74,7 +75,9 @@ private struct MirrorDeniedHint: View {
 @MainActor
 final class CameraCatalog: ObservableObject {
     @Published private(set) var devices: [AVCaptureDevice] = []
-    private var observers: [NSObjectProtocol] = []
+    /// Lu dans `deinit`, qui n'est pas isolé au main actor. Sans risque : au
+    /// moment du deinit, plus personne d'autre ne tient l'objet.
+    nonisolated(unsafe) private var observers: [NSObjectProtocol] = []
 
     init() {
         refresh()
@@ -301,8 +304,8 @@ final class CameraPreviewNSView: NSView {
         guard deviceID != self.deviceID else { return }
         self.deviceID = deviceID
         AVCaptureDevice.requestAccess(for: .video) { [weak self] granted in
-            guard granted else { return }
-            DispatchQueue.main.async { self?.configureAndRun() }
+            guard granted, let self else { return }
+            Task { @MainActor in self.configureAndRun() }
         }
     }
 

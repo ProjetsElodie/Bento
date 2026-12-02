@@ -12,7 +12,9 @@ final class KeyboardLocker: ObservableObject {
     /// true si macOS a refusé la création du tap (permission manquante).
     @Published private(set) var permissionDenied = false
 
-    private var eventTap: CFMachPort?
+    /// Lu dans `deinit`, qui n'est pas isolé au main actor. Sans risque : au
+    /// moment du deinit, plus personne d'autre ne tient l'objet.
+    nonisolated(unsafe) private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
 
     func toggle() {

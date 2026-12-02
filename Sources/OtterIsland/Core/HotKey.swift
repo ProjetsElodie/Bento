@@ -1,5 +1,6 @@
 import AppKit
 import Carbon.HIToolbox
+import os
 
 /// Raccourci clavier global via Carbon (RegisterEventHotKey). Consomme la combinaison
 /// au niveau système. Le handler est appelé sur le thread principal.
@@ -15,7 +16,10 @@ final class HotKey {
     private let handler: () -> Void
     private let identifier: UInt32
 
-    private static var nextIdentifier: UInt32 = 1
+    /// Prochain identifiant libre, protégé par un verrou : un compteur global
+    /// partagé doit l'être pour Swift 6, même si on ne crée les raccourcis que
+    /// depuis le thread principal.
+    private static let nextIdentifier = OSAllocatedUnfairLock<UInt32>(initialState: 1)
 
     /// false si `RegisterEventHotKey` a échoué (combinaison déjà prise par une
     /// autre app/le système, par exemple) : jusque-là ignoré en silence, ce qui
@@ -24,8 +28,10 @@ final class HotKey {
 
     init(keyCode: UInt32, modifiers: UInt32, handler: @escaping () -> Void) {
         self.handler = handler
-        self.identifier = HotKey.nextIdentifier
-        HotKey.nextIdentifier += 1
+        self.identifier = HotKey.nextIdentifier.withLock { next in
+            defer { next += 1 }
+            return next
+        }
         install(keyCode: keyCode, modifiers: modifiers)
     }
 

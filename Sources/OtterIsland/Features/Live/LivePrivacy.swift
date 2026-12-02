@@ -1,5 +1,6 @@
 import AppKit
 import ApplicationServices
+import os
 
 /// Repère les secrets VISIBLES à l'écran (clés API, jetons, mots de passe en
 /// clair) et renvoie leur position pour les recouvrir.
@@ -28,8 +29,9 @@ import ApplicationServices
 enum SecretScanner {
 
     /// Processus à qui l'on a déjà demandé d'exposer leurs pages web. Lu et
-    /// écrit uniquement depuis la file de scan (série).
-    private static var webAccessibilityEnabled: Set<pid_t> = []
+    /// écrit depuis la file de scan (série) ; le verrou le garantit aussi pour
+    /// le compilateur, et ne coûte rien sans concurrence.
+    private static let webAccessibilityEnabled = OSAllocatedUnfairLock<Set<pid_t>>(initialState: [])
 
     /// Rectangles écran (repère AppKit) des secrets visibles.
     /// - Parameters:
@@ -49,8 +51,8 @@ enum SecretScanner {
         AXUIElementSetMessagingTimeout(app, 0.25)
         var pid: pid_t = 0
         AXUIElementGetPid(app, &pid)
-        if pid > 0, !webAccessibilityEnabled.contains(pid) {
-            webAccessibilityEnabled.insert(pid)
+        let appPID = pid
+        if appPID > 0, webAccessibilityEnabled.withLock({ $0.insert(appPID).inserted }) {
             // Chromium et Electron : publie l'arbre des pages web. Sans effet
             // (et sans erreur gênante) sur les autres apps.
             AXUIElementSetAttributeValue(app, "AXManualAccessibility" as CFString, kCFBooleanTrue)
@@ -85,7 +87,9 @@ final class AXScanNode: ScanNode {
     let descriptors: [String]
     let frame: CGRect?
 
-    private static let attributes = [
+    /// `CFArray` n'est pas `Sendable` pour le compilateur, mais ce tableau est
+    /// créé une fois et jamais modifié : le partager entre threads est sûr.
+    nonisolated(unsafe) private static let attributes = [
         kAXRoleAttribute, kAXSubroleAttribute, kAXValueAttribute, kAXChildrenAttribute,
         kAXPositionAttribute, kAXSizeAttribute,
         "AXPlaceholderValue", kAXDescriptionAttribute, kAXTitleAttribute, kAXHelpAttribute,
