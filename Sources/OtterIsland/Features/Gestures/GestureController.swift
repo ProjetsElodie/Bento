@@ -6,7 +6,9 @@ import AppKit
 @MainActor
 final class GestureController {
     private let viewModel: NotchViewModel
-    private var monitor: Any?
+    /// Lu dans `deinit`, qui n'est pas isolé au main actor. Sans risque : au
+    /// moment du deinit, plus personne d'autre ne tient l'objet.
+    nonisolated(unsafe) private var monitor: Any?
 
     init(viewModel: NotchViewModel) {
         self.viewModel = viewModel

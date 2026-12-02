@@ -10,7 +10,9 @@ final class BatteryMonitor: ObservableObject {
     /// Minutes restantes (décharge) ou jusqu'à pleine charge. nil si en calcul.
     @Published private(set) var minutesRemaining: Int?
 
-    private var runLoopSource: CFRunLoopSource?
+    /// Lu dans `deinit`, qui n'est pas isolé au main actor. Sans risque : au
+    /// moment du deinit, plus personne d'autre ne tient l'objet.
+    nonisolated(unsafe) private var runLoopSource: CFRunLoopSource?
 
     init() {
         refresh()

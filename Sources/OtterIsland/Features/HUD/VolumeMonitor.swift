@@ -12,8 +12,10 @@ final class VolumeMonitor: ObservableObject {
     @Published private(set) var isMuted = false
 
     private var deviceID = AudioObjectID(kAudioObjectUnknown)
-    private var listenerBlock: AudioObjectPropertyListenerBlock?
-    private var muteListenerBlock: AudioObjectPropertyListenerBlock?
+    /// Lus dans `deinit`, qui n'est pas isolé au main actor. Sans risque : au
+    /// moment du deinit, plus personne d'autre ne tient l'objet.
+    nonisolated(unsafe) private var listenerBlock: AudioObjectPropertyListenerBlock?
+    nonisolated(unsafe) private var muteListenerBlock: AudioObjectPropertyListenerBlock?
 
     private var muteAddress = AudioObjectPropertyAddress(
         mSelector: kAudioDevicePropertyMute,

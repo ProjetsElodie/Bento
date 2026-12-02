@@ -32,7 +32,9 @@ final class ClaudeCodeInbox: ObservableObject {
     private let outboxURL: URL
     private var source: DispatchSourceFileSystemObject?
     private var directoryHandle: CInt = -1
-    private var expiryTimer: Timer?
+    /// Lu dans `deinit`, qui n'est pas isolé au main actor. Sans risque : au
+    /// moment du deinit, plus personne d'autre ne tient l'objet.
+    nonisolated(unsafe) private var expiryTimer: Timer?
     /// Fichier de chaque demande, par identifiant : on retire le bon fichier
     /// sans avoir à tout relire (l'identifiant d'un message relayé vient de
     /// son nom de fichier).

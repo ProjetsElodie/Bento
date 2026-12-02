@@ -14,12 +14,11 @@ settings:
     CURRENT_PROJECT_VERSION: "14"
     CODE_SIGN_STYLE: Automatic
     ENABLE_HARDENED_RUNTIME: true
-    # complete : la quasi-totalité du code est vérifiée data-race-free. Restent
-    # 5 warnings côté xcodebuild (des `deinit` non isolés qui touchent des types
-    # non-Sendable : KeyboardLocker, VolumeMonitor, GestureController), annotés
-    # « this is an error in the Swift 6 language mode » — le projet n'est donc
-    # PAS encore compilable en mode langage Swift 6. Un swiftc -typecheck seul
-    # ne les remonte pas, il faut lire le log de build.
+    # complete : tout le code est vérifié data-race-free, sans aucun warning de
+    # concurrence côté xcodebuild. Le projet compile aussi en mode langage
+    # Swift 6 (SWIFT_VERSION=6) ; seuls deux `String(cString:)` dépréciés dans
+    # SystemMonitor y remontent. Un swiftc -typecheck seul ne voit pas tous les
+    # warnings : pour vérifier, il faut lire le log de build.
     SWIFT_STRICT_CONCURRENCY: complete
 
 targets:
