@@ -46,7 +46,9 @@ final class Updater: ObservableObject {
     @Published private(set) var lastCheck: Date?
 
     /// Dépôt interrogé. En dur : c'est la source de l'app, pas un réglage.
-    private let owner = "RoYaL63"
+    /// Ce fork publie ses propres versions : il ne doit jamais proposer
+    /// celles du projet d'origine (RoYaL63), qui écraseraient les siennes.
+    private let owner = "ProjetsElodie"
     private let repo = "OtterIsland"
 
     var currentVersion: String {
@@ -71,6 +73,10 @@ final class Updater: ObservableObject {
                 } else {
                     state = .upToDate
                 }
+            } catch UpdateError.noRelease {
+                // Aucune version publiée sur le dépôt : rien de plus récent.
+                lastCheck = Date()
+                state = .upToDate
             } catch {
                 state = .failed(error.localizedDescription)
             }
@@ -88,6 +94,8 @@ final class Updater: ObservableObject {
         guard let http = response as? HTTPURLResponse else {
             throw UpdateError.message("Réponse inattendue de GitHub.")
         }
+        // 404 = le dépôt n'a encore publié aucune version.
+        if http.statusCode == 404 { throw UpdateError.noRelease }
         guard http.statusCode == 200 else {
             throw UpdateError.message("GitHub a répondu \(http.statusCode). Réessaie plus tard.")
         }
@@ -261,9 +269,11 @@ final class Updater: ObservableObject {
 
     enum UpdateError: LocalizedError {
         case message(String)
+        case noRelease
         var errorDescription: String? {
             switch self {
             case .message(let text): return text
+            case .noRelease: return "Aucune version publiée pour l'instant."
             }
         }
     }
