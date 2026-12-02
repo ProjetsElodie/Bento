@@ -7,7 +7,7 @@ import Combine
 /// milieu de la barre, macOS cache SANS PRÉVENIR les icônes de droite qui ne
 /// tiennent plus. Ici, l'utilisateur choisit lesquelles peuvent disparaître :
 ///
-///     [icônes à cacher]  │  ‹  🍱  [icônes toujours visibles] [système]
+///     [icônes à cacher]  │  ‹  Bento  [icônes toujours visibles] [système]
 ///                        ↑  ↑
 ///                séparateur  flèche
 ///

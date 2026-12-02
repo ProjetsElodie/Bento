@@ -130,7 +130,7 @@ struct AIPanel: View {
                 OtterEmptyState(
                     icon: "bell",
                     title: "Aucune demande en attente",
-                    subtitle: "Quand Claude Code ou Codex attend quelque chose de toi, ça s'affiche ici — sans bloquer le reste de l'île."
+                    subtitle: "Quand Claude Code ou Codex attend quelque chose de toi, ça s'affiche ici — sans bloquer le reste du panneau."
                 )
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }

@@ -20,7 +20,7 @@ struct AISettingsView: View {
                 installStatus(.claudeCode)
                 VStack(alignment: .leading, spacing: 6) {
                     HStack {
-                        Text("Demandes dans l'île")
+                        Text("Demandes dans le panneau")
                         Spacer()
                         if claudeHookInstalled {
                             Label("branché", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
@@ -29,7 +29,7 @@ struct AISettingsView: View {
                             Button("Brancher") { run { try AIHookInstaller.installClaudeHook() } }
                         }
                     }
-                    caption("« Claude veut utiliser Bash », « Claude attend ta réponse » : ces messages apparaissent dans l'onglet Assistants IA (sous-menu Demandes, avec une pastille sur l'onglet), sans jamais bloquer le reste de l'île. Tu peux les approuver, les refuser ou les ignorer ; elles disparaissent seules après une heure. La loutre lève la tête. « Brancher » ajoute un hook Notification à ~/.claude/settings.json (une copie de sauvegarde est faite à côté, settings.json.bento-backup) ; il vaut pour les nouvelles sessions. Tu réponds toujours dans Claude Code, l'île te prévient.")
+                    caption("« Claude veut utiliser Bash », « Claude attend ta réponse » : ces messages apparaissent dans l'onglet Assistants IA (sous-menu Demandes, avec une pastille sur l'onglet), sans jamais bloquer le reste du panneau. Tu peux les approuver, les refuser ou les ignorer ; elles disparaissent seules après une heure. La mascotte lève la tête. « Brancher » ajoute un hook Notification à ~/.claude/settings.json (une copie de sauvegarde est faite à côté, settings.json.bento-backup) ; il vaut pour les nouvelles sessions. Tu réponds toujours dans Claude Code, le panneau te prévient.")
                 }
             } header: {
                 Text("Claude Code")
@@ -50,7 +50,7 @@ struct AISettingsView: View {
                 installStatus(.codex)
                 VStack(alignment: .leading, spacing: 6) {
                     HStack {
-                        Text("Fin de tâche dans l'île")
+                        Text("Fin de tâche dans le panneau")
                         Spacer()
                         if codexScriptReady {
                             Label("script prêt", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
@@ -77,7 +77,7 @@ struct AISettingsView: View {
             }
 
             Section {
-                caption("L'app ChatGPT ne laisse ni sa consommation ni ses demandes lisibles sur le Mac : impossible de la suivre depuis l'île.")
+                caption("L'app ChatGPT ne laisse ni sa consommation ni ses demandes lisibles sur le Mac : impossible de la suivre depuis le panneau.")
             } header: {
                 Text("ChatGPT")
             }
@@ -85,7 +85,7 @@ struct AISettingsView: View {
             Section {
                 Toggle(isOn: $settings.claudeCodeInboxEnabled) {
                     Text("Inbox par dossier")
-                    Text("Pour tes propres scripts : un fichier JSON déposé dans ~/.bento/inbox s'affiche dans l'île avec Approuver / Refuser. Format dans docs/CLAUDE_CODE.md.")
+                    Text("Pour tes propres scripts : un fichier JSON déposé dans ~/.bento/inbox s'affiche dans le panneau avec Approuver / Refuser. Format dans docs/CLAUDE_CODE.md.")
                 }
             } header: {
                 Text("Avancé")

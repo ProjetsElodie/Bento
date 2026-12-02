@@ -35,7 +35,7 @@ final class OtterAppearance: ObservableObject {
         var detail: String {
             switch self {
             case .otter: return "Le style d'origine : verre sombre et accent aqua de l'icône."
-            case .system: return "Suit Réglages Système › Apparence : mode clair ou sombre, Liquid Glass transparent ou teinté, couleur du thème. L'encoche repliée reste noire, comme l'encoche de l'écran."
+            case .system: return "Suit Réglages Système › Apparence : mode clair ou sombre, Liquid Glass transparent ou teinté, couleur du thème."
             case .custom: return "Accent, teinte, opacité et matériau réglés ci-dessous."
             }
         }

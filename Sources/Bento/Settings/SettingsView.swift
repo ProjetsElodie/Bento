@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Page des réglages, dans l'ordre du sommaire.
 enum SettingsTab: Hashable, CaseIterable, Identifiable {
-    case general, features, shortcuts, ai, appearance, notch, clipboard, screenshots, monitor, permissions, focus, update, about
+    case general, features, shortcuts, ai, appearance, clipboard, screenshots, monitor, permissions, focus, update, about
 
     var id: Self { self }
 
@@ -13,7 +13,6 @@ enum SettingsTab: Hashable, CaseIterable, Identifiable {
         case .shortcuts: return "Raccourcis et barre"
         case .ai: return "Assistants IA"
         case .appearance: return "Apparence"
-        case .notch: return "Encoche et écrans"
         case .clipboard: return "Presse-papier"
         case .screenshots: return "Captures d'écran"
         case .monitor: return "Moniteur"
@@ -31,7 +30,6 @@ enum SettingsTab: Hashable, CaseIterable, Identifiable {
         case .shortcuts: return "bolt.fill"
         case .ai: return "brain"
         case .appearance: return "paintpalette"
-        case .notch: return "macbook"
         case .clipboard: return "doc.on.clipboard"
         case .screenshots: return "camera.viewfinder"
         case .monitor: return "gauge.with.dots.needle.33percent"
@@ -63,10 +61,6 @@ struct SettingsView: View {
     @State private var launchAtLoginError: String?
     @State private var launchAtLoginNeedsApproval = LaunchAtLogin.needsApproval
     @State private var floatingThumbnail = SystemScreenshotSettings.floatingThumbnailEnabled
-    @State private var selectedScreenID: String = {
-        guard let screen = NSScreen.main else { return "built-in" }
-        return ScreenIdentifier.stableID(for: screen)
-    }()
 
     /// Sommaire à gauche, page à droite, comme les Réglages Système. Les
     /// onglets en haut ne tenaient plus dans la largeur : macOS en cachait la
@@ -106,7 +100,6 @@ struct SettingsView: View {
         case .shortcuts: ShortcutsSettingsView()
         case .ai: AISettingsView()
         case .appearance: AppearanceSettingsView()
-        case .notch: notch
         case .clipboard: clipboard
         case .screenshots: screenshots
         case .monitor: monitor
@@ -131,21 +124,6 @@ struct SettingsView: View {
                 } else if launchAtLoginNeedsApproval {
                     caption("Approuve Bento dans Réglages Système › Général › Éléments de connexion.", color: .orange)
                 }
-            }
-
-            // L'ouverture intempestive est le reproche n°1 : ces deux réglages
-            // vivent en haut de l'onglet, pas noyés en bas.
-            Section("Ouverture de l'île") {
-                Toggle("Ouvrir au survol de l'encoche", isOn: $settings.hoverToOpen)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Temps d'arrêt avant ouverture : \(String(format: "%.2f", settings.hoverOpenDelay)) s")
-                    Slider(value: $settings.hoverOpenDelay, in: 0.1...1.5, step: 0.05)
-                    caption("Le pointeur doit rester IMMOBILE sur l'encoche pendant ce temps. Traverser la zone pour aller cliquer ailleurs — un onglet de navigateur, par exemple — n'ouvre rien, quelle que soit la lenteur du geste. Et après une fermeture, il faut ressortir de la zone avant de pouvoir rouvrir.")
-                }
-                .disabled(!settings.hoverToOpen)
-                toggle("Contrôle à la molette",
-                       "Molette vers le bas au-dessus de l'encoche pour l'ouvrir, vers le haut pour fermer.",
-                       isOn: $settings.gestureControl)
             }
 
 
@@ -209,57 +187,6 @@ struct SettingsView: View {
         .formStyle(.grouped)
     }
 
-    private var notch: some View {
-        Form {
-            Section {
-                Picker("Afficher l'île sur", selection: $settings.islandScreenMode) {
-                    ForEach(IslandScreenMode.allCases) { mode in
-                        Text(mode.title).tag(mode)
-                    }
-                }
-                .pickerStyle(.radioGroup)
-                if settings.islandScreenMode == .fixed {
-                    Picker("Écran", selection: $settings.islandFixedScreenID) {
-                        Text("Écran du MacBook (par défaut)").tag("")
-                        ForEach(NSScreen.screens, id: \.self) { screen in
-                            Text(ScreenIdentifier.label(for: screen))
-                                .tag(ScreenIdentifier.stableID(for: screen))
-                        }
-                    }
-                }
-                Toggle(isOn: $settings.hideInFullscreen) {
-                    Text("Masquer l'onglet 🍱 en plein écran")
-                    Text("Film, présentation, jeu : sur un écran sans encoche, l'onglet disparaît et l'île ne s'ouvre plus au survol ni à la molette tant qu'une app y est en plein écran. Sans effet pendant un Live.")
-                }
-            } header: {
-                Text("Écran de l'île")
-            } footer: {
-                caption(settings.islandScreenMode.detail + " Sur un écran sans encoche, l'île se replie en un onglet 🍱 au milieu de la barre des menus : survole-le ou clique-le pour l'ouvrir.")
-            }
-
-            Section {
-                Picker("Écran à régler", selection: $selectedScreenID) {
-                    ForEach(NSScreen.screens, id: \.self) { screen in
-                        Text(ScreenIdentifier.label(for: screen))
-                            .tag(ScreenIdentifier.stableID(for: screen))
-                    }
-                }
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Ajustement largeur : \(Int(settings.widthOffset(for: selectedScreenID))) pt")
-                    Slider(value: widthBinding, in: -40...40, step: 1)
-                }
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Débordement carte étendue : \(Int(settings.dropOffset(for: selectedScreenID))) pt")
-                    Slider(value: dropBinding, in: 0...80, step: 1)
-                }
-            } header: {
-                Text("Taille de l'île")
-            } footer: {
-                caption("Ajuste la taille de l'île écran par écran ; pour choisir OÙ elle s'affiche, c'est la section du dessus. La largeur ne concerne que les écrans à encoche. Redémarre l'affichage après un changement de largeur.")
-            }
-        }
-        .formStyle(.grouped)
-    }
 
     /// Interrupteur avec son explication en sous-titre. Dans un formulaire
     /// groupé, macOS l'affiche sous le titre et la fait passer à la ligne ; en
@@ -293,23 +220,10 @@ struct SettingsView: View {
         )
     }
 
-    private var widthBinding: Binding<Double> {
-        Binding(
-            get: { settings.widthOffset(for: selectedScreenID) },
-            set: { settings.setWidthOffset($0, for: selectedScreenID) }
-        )
-    }
-
-    private var dropBinding: Binding<Double> {
-        Binding(
-            get: { settings.dropOffset(for: selectedScreenID) },
-            set: { settings.setDropOffset($0, for: selectedScreenID) }
-        )
-    }
 
     private var about: some View {
         // Guide complet (raccourcis, fonctionnement, permissions) — le même que
-        // la fenêtre « À propos » du menu de la loutre.
+        // la fenêtre « À propos » du menu de la mascotte.
         AboutView()
     }
 }

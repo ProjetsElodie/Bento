@@ -6,10 +6,10 @@ Chaque feature demandée, son état, et comment on l'aborde. Un module = un doss
 
 | Feature | État | Notes techniques |
 |---|---|---|
-| Fenêtre encoche | ✅ | `NSPanel` borderless non-activant, niveau statusBar, collé à l'encoche |
-| Détection taille encoche | ✅ | `NSScreen.safeAreaInsets` + `auxiliaryTopLeftArea/RightArea` |
+| Fenêtre encoche | ✅ → remplacée | `NSPanel` collé à l'encoche ; remplacé par le panneau de la barre des menus (Milestone 6) |
+| Détection taille encoche | retirée | Plus d'encoche : voir « Barre des menus seulement » |
 | Batterie + charge | ✅ | IOKit `IOPSCopyPowerSourcesInfo`, source de run loop |
-| Loutre pixel animée | ✅ | SpriteKit, texture générée en code (grille de pixels), idle + clignement |
+| Mascotte animée | ✅ | SpriteKit ; d'abord une loutre en pixel art générée en code, remplacée par la mascotte Bento (images) |
 | Inbox Claude Code | ✅ | Surveillance de dossier, JSON in/out, approuver/refuser |
 | Réglages | ✅ | Fenêtre SwiftUI `Settings`, persistance UserDefaults |
 
@@ -32,11 +32,11 @@ Chaque feature demandée, son état, et comment on l'aborde. Un module = un doss
 
 | Feature | Approche | État |
 |---|---|---|
-| 👆🏻 Gestes | Molette globale au-dessus de l'encoche pour ouvrir/fermer | ✅ `GestureController` (swipe/tap avancés à venir) |
-| 🖥️ Tailles d'encoche fines | Réglages largeur + débordement (par écran = à venir) | ⏳ partiel |
+| 👆🏻 Gestes | Molette au-dessus de l'encoche pour ouvrir/fermer | retiré avec l'encoche |
+| 🖥️ Tailles d'encoche fines | Réglages largeur + débordement par écran | retiré avec l'encoche |
 | 📷 Miroir | `AVCaptureSession` + preview layer dans l'onglet Miroir | ✅ `MirrorPanel` |
 | 🔋 Charge détaillée | Onglet Batterie du Moniteur : temps restant, capacité maximale, cycles, état, chargeur (IOKit `AppleSmartBattery` + `system_profiler`) ; alerte dans le diagnostic sous 80 % | ✅ `BatteryHealth` / `MonitorBatteryView` |
-| 🎚️ HUD volume | CoreAudio, HUD sous l'encoche | ✅ `VolumeMonitor` (n'écrase pas encore le HUD natif) |
+| 🎚️ HUD volume | CoreAudio, HUD sous l'encoche | retiré avec l'encoche (macOS a le sien) ; `VolumeMonitor` sert encore au curseur de l'onglet Musique |
 | 🚀 Lancement au démarrage | `SMAppService` | ✅ `LaunchAtLogin` |
 | 🍅 Pomodoro + actions vibe | Minuteur focus, lancer Claude Code | ✅ `PomodoroTimer` / `QuickActions` |
 | 📋 Presse-papier | Historique texte/image, raccourci global (Cmd+Shift+V par défaut), collage auto, **persistance disque** | ✅ `ClipboardManager` / `HotKey` / `Paster` / `Persistence` |
@@ -67,9 +67,10 @@ Chaque feature demandée, son état, et comment on l'aborde. Un module = un doss
 | Installation guidée | ✅ | `AppInstall.promptToInstallIfNeeded()` au premier lancement hors /Applications : déplace, nettoie la quarantaine de la copie, met l'original à la corbeille, relance. |
 | Mode langage Swift 6 | ✅ | `SWIFT_VERSION` 6.0 : toute course de données détectable est une erreur de compilation. |
 | Mises à jour indépendantes | ✅ | `Updater` interroge `ProjetsElodie/Bento`, plus jamais le projet d'origine (RoYaL63). Sans version publiée : « à jour ». |
-| Renommer l'app | ✅ | **Bento** : nom affiché, `com.projetselodie.bento`, dépôt `ProjetsElodie/Bento`, dossiers `Application Support/Bento` et `~/.bento`, icône bleu lagon (`icone.png`, source `docs/icone-bento.svg`), 🍱 dans la barre des menus. `LegacyMigration` recopie au premier lancement les réglages, données et le branchement Claude Code d'OtterIsland. |
+| Renommer l'app | ✅ | **Bento** : nom affiché, `com.projetselodie.bento`, dépôt `ProjetsElodie/Bento`, dossiers `Application Support/Bento` et `~/.bento`, icône bleu lagon (`icone.png`, source `docs/icone-bento.svg`), la mascotte dans la barre des menus. `LegacyMigration` recopie au premier lancement les réglages, données et le branchement Claude Code d'OtterIsland. |
 | Première version publiée | ⏳ | Passer `MARKETING_VERSION` à 2.0.0 (au-dessus de la 1.8.0 d'OtterIsland), puis Actions › Release › Run workflow. Tant qu'il n'y en a pas, l'app ne propose aucune mise à jour. |
-| Mascotte Bento | ⏳ | Remplacer la loutre de compagnie (pixel art généré dans `Sources/Bento/Otter/`, une dizaine d'humeurs) par un sushi ou une crevette. |
+| Mascotte Bento | ✅ | Un sushi dessiné remplace la loutre en pixel art : une pose par humeur (`MascotPose`), images dans `Assets.xcassets/Mascotte` découpées dans `docs/mascotte-bento.png` par `scripts/cut_mascot.swift`. Les animations et effets de `OtterScene` restent par-dessus. |
+| Barre des menus seulement | ✅ | Plus d'encoche : un clic sur la mascotte de la barre des menus ouvre le panneau juste en dessous (`MenuBarPanelController`), un clic ailleurs le ferme. Fichier glissé sur la mascotte → Étagère. Retirés avec l'encoche : survol, molette, choix d'écran, tailles par écran, HUD de volume. |
 | Couleurs de l'interface | ⏳ | L'accent aqua (`OtterTheme`) vient de l'ancienne icône : l'accorder au bleu lagon. |
 | Site web | ⏳ | `site/` et `pages.yml` présentent encore OtterIsland (site de RoYaL63) : à refaire pour Bento ou à retirer. |
 | Signature stable | ⏳ | Workflow prêt (secrets `MACOS_CERT_*`), reste à créer le certificat — `docs/SIGNING.md`. Condition pour que les permissions survivent aux mises à jour. |

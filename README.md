@@ -13,7 +13,7 @@ moniteur système, mode présentateur, agenda, musique…
 
 ### [⬇️ Télécharger Bento](https://github.com/ProjetsElodie/Bento/releases/latest)
 
-<sub>Gratuit et open source · macOS 14 ou plus récent · Mac à encoche ou non · <a href="https://github.com/ProjetsElodie/Bento/releases/latest/download/Bento.dmg">téléchargement direct du .dmg</a></sub>
+<sub>Gratuit et open source · macOS 14 ou plus récent · tout Mac · <a href="https://github.com/ProjetsElodie/Bento/releases/latest/download/Bento.dmg">téléchargement direct du .dmg</a></sub>
 
 <sub>macOS bloque le premier lancement ? C'est normal, l'app n'est pas notarisée : <a href="#installer">la section Installer explique comment la débloquer</a> en deux clics, sans Terminal ni mot de passe admin.</sub>
 
@@ -27,7 +27,7 @@ moniteur système, mode présentateur, agenda, musique…
 
 - [Installer](#installer)
 - [Fonctionnalités](#fonctionnalités)
-  - [L'île](#lîle) · [La loutre de compagnie](#la-loutre-de-compagnie) · [Presse-papier](#presse-papier) · [Captures d'écran](#captures-décran) · [Moniteur](#moniteur)
+  - [Le panneau](#le-panneau) · [La mascotte de compagnie](#la-mascotte-de-compagnie) · [Presse-papier](#presse-papier) · [Captures d'écran](#captures-décran) · [Moniteur](#moniteur)
   - [Live — mode présentateur](#live--mode-présentateur) · [Nettoyage du clavier](#nettoyage-du-clavier)
   - [Agenda, musique, étagère, miroir, Pomodoro](#agenda-musique-étagère-miroir-pomodoro) · [Raccourcis et barre des menus](#raccourcis-et-barre-des-menus) · [Assistants IA](#assistants-ia--claude-code-et-codex)
 - [Autorisations macOS](#autorisations-macos)
@@ -46,7 +46,7 @@ moniteur système, mode présentateur, agenda, musique…
    - Allez dans **Réglages Système › Confidentialité et sécurité** et descendez jusqu'à la section *Sécurité*.
    - À côté de « L'ouverture de "Bento" a été bloquée », cliquez sur **Ouvrir quand même**, validez avec Touch ID ou votre mot de passe, puis cliquez sur **Ouvrir**.
    - Pour les adeptes du Terminal, une ligne suffit : `xattr -dr com.apple.quarantine /Applications/Bento.app`
-4. **C'est parti** : Bento vit dans l’encoche et dans la barre des menus (🍱), sans icône dans le Dock. Survolez l'encoche pour ouvrir l'île.
+4. **C'est parti** : Bento vit dans la barre des menus (la petite mascotte), sans icône dans le Dock. Cliquez sur la mascotte pour ouvrir son panneau.
 5. **Autorisations, au fil de l'eau** : l'app ne demande un accès que quand une fonction en a besoin, et tous sont facultatifs. Ils se règlent dans Réglages Système › Confidentialité et sécurité :
    - **Accessibilité** : coller depuis l'historique du presse-papier, masquer les clés pendant le Live, afficher les touches.
    - **Surveillance des saisies** : verrouiller le clavier pour le nettoyer.
@@ -62,36 +62,35 @@ Le code est sous licence MIT : forks, idées et retours bienvenus, ici ou dans l
 
 ## Fonctionnalités
 
-### L'île
+### Le panneau
 
-- **Au survol**, l'encoche s'ouvre en carte : accueil (batterie, mémoire, prochain rendez-vous, Pomodoro), presse-papier, captures, moniteur, musique, agenda, étagère, miroir.
-- **Pas d'ouverture intempestive** : il faut que le pointeur s'**arrête** sur l'encoche (délai réglable). Traverser la zone pour cliquer un onglet de navigateur n'ouvre rien.
-- **Molette** au-dessus de l'encoche pour ouvrir ou fermer.
-- **HUD de volume** dans l'encoche (désactivable : macOS affiche déjà le sien).
+- **Un clic sur la mascotte** de la barre des menus ouvre le panneau juste en dessous : accueil (batterie, mémoire, prochain rendez-vous, Pomodoro), presse-papier, captures, moniteur, musique, agenda, étagère, miroir. Il rouvre sur le dernier onglet utilisé.
+- **Il se referme** d'un clic ailleurs, ou d'un nouveau clic sur la mascotte. Clic droit sur la mascotte : le menu (presse-papier en fenêtre, Live, réglages, quitter).
+- **Un fichier glissé sur la mascotte** ouvre le panneau sur l'Étagère et l'y range.
 - **Tout se règle** dans Réglages › Fonctionnalités : onglets affichés et leur ordre, éléments de l'accueil (Pomodoro, RAM, calendrier…), options de l'onglet Musique.
-- **Plusieurs écrans** : dans **Réglages › Encoche**, choisis où vit l'île — un écran fixe (celui du MacBook par défaut), l'écran sous le pointeur, ou tous les écrans. Sur un écran sans encoche, elle se replie en un petit onglet 🍱 au milieu de la barre des menus : survole-le ou clique-le pour l'ouvrir. L'onglet s'efface tant qu'une app est en plein écran sur cet écran (film, présentation, jeu), sauf pendant un Live.
-- **Loutre de compagnie** en option : voir [ci-dessous](#la-loutre-de-compagnie).
-- Design Liquid Glass, réglages fins de taille et de position par écran. **Apparence** (Réglages › Apparence) : style Bento, style **Système** qui suit le mode clair / sombre, le Liquid Glass transparent / teinté et la couleur du thème de macOS, ou Personnalisé : couleur d'accentuation (dont celle du système), teinte et opacité du verre, Liquid Glass / verre dépoli / opaque, contraste du texte — avec aperçu en direct.
+- **Mascotte de compagnie** en option : voir [ci-dessous](#la-mascotte-de-compagnie).
+- Design Liquid Glass. **Apparence** (Réglages › Apparence) : style Bento, style **Système** qui suit le mode clair / sombre, le Liquid Glass transparent / teinté et la couleur du thème de macOS, ou Personnalisé : couleur d'accentuation (dont celle du système), teinte et opacité du verre, Liquid Glass / verre dépoli / opaque, contraste du texte — avec aperçu en direct.
 
-### La loutre de compagnie
+### La mascotte de compagnie
 
-Une petite loutre en pixel-art qui réagit à ce qui se passe sur ton Mac. **Désactivée par défaut** : active-la dans **Réglages › Général › Loutre de compagnie** (menu 🍱 de la barre des menus).
+Un petit sushi dessiné qui réagit à ce qui se passe sur ton Mac. **Désactivée par défaut** : active-la dans **Réglages › Général › Mascotte de compagnie** (menu de la mascotte, dans la barre des menus).
 
-Une fois activée, elle se loge en version compacte dans la rangée des onglets de l'île, à gauche du bouton Live, sans prendre de place au contenu. Son animation suit ton contexte :
+Une fois activée, elle se loge dans la rangée des onglets du panneau, à gauche du bouton Live, sans prendre de place au contenu. Son animation suit ton contexte :
 
 | Elle… | Quand… |
 |---|---|
-| joue | tu ouvres l'île |
-| nage | de la musique joue (Spotify, Musique) |
+| te salue | tu ouvres le panneau |
+| danse | de la musique joue (Spotify, Musique) |
 | est contente | le Mac est en charge |
 | met son casque | un Pomodoro est en cours |
 | regarde l'heure | un rendez-vous commence dans moins de 5 min |
-| est curieuse | Claude Code attend ta réponse |
-| s'inquiète et se planque | la batterie est faible ou la mémoire sature |
-| passe un chiffon | le clavier est verrouillé pour le nettoyage |
-| s'endort, puis bâille sous la lune | tu es inactif, ou il fait nuit |
+| est surprise | Claude Code attend ta réponse |
+| se cache derrière un mur | la batterie est faible |
+| stresse | la mémoire sature |
+| passe un chiffon sur le clavier | le clavier est verrouillé pour le nettoyage |
+| somnole, puis s'allonge sous la lune | tu es inactif, ou il fait nuit |
 
-Et elle réagit sur le moment : coquillage lancé quand tu approuves une action Claude Code, flash à chaque capture d'écran, fichier attrapé au vol sur l'étagère, étirement de soulagement à la fin d'un Pomodoro. Elle s'efface pendant le Live.
+Et elle réagit sur le moment : liste cochée brandie quand tu approuves une action Claude Code, flash à chaque capture d'écran, fichier attrapé au vol sur l'étagère, clin d'œil à la fin d'un Pomodoro. Elle s'efface pendant le Live.
 
 ### Presse-papier
 
@@ -118,7 +117,7 @@ Et elle réagit sur le moment : coquillage lancé quand tu approuves une action 
 
 ### Live — mode présentateur
 
-Bouton **● Live** dans l'île, ou **⌃⌥L**. Le témoin ● apparaît sur lâicÃ´ne ð± de la barre des menus, et l'île devient une barre d'outils qui s'ouvre au survol.
+Bouton **● Live** dans le panneau, ou **⌃⌥L**. Le témoin ● apparaît devant la mascotte de la barre des menus, et le panneau devient une barre d'outils : un clic sur la mascotte l'ouvre.
 
 | | |
 |---|---|
@@ -136,13 +135,13 @@ Bouton **● Live** dans l'île, ou **⌃⌥L**. Le témoin ● apparaît sur l�
 
 ### Nettoyage du clavier
 
-Un bouton de l'accueil **verrouille tout le clavier** le temps de le nettoyer : aucune touche ne déclenche quoi que ce soit. Un clic dans l'île le déverrouille — jamais une touche, puisqu'elles sont bloquées.
+Un bouton de l'accueil **verrouille tout le clavier** le temps de le nettoyer : aucune touche ne déclenche quoi que ce soit. Un clic dans le panneau, qui reste ouvert, le déverrouille — jamais une touche, puisqu'elles sont bloquées.
 
 ### Agenda, musique, étagère, miroir, Pomodoro
 
-- **Agenda** : évènements des prochaines 24 h et rappels, à cocher depuis l'île.
+- **Agenda** : évènements des prochaines 24 h et rappels, à cocher depuis le panneau.
 - **Musique** : titre, pochette, progression et contrôles pour **Spotify** et **Apple Music**, volume et coupure du son, bouton pour ouvrir le lecteur (ou le lancer quand rien ne joue).
-- **Étagère** : glisse des fichiers sur l'encoche pour les garder sous la main, envoi **AirDrop**.
+- **Étagère** : glisse des fichiers sur la mascotte pour les garder sous la main (ils ne sont ni copiés ni déplacés), envoi **AirDrop**.
 - **Miroir** : la caméra, pour vérifier sa tête avant une visio. Choix de la caméra (intégrée, USB, iPhone), image en miroir ou telle que les autres te verront, cadrage plein ou complet. **Fond et effets…** ouvre le miroir en grand avec les effets vidéo de macOS — arrière-plan, mode Portrait, Lumière studio, Cadre centré — pour te préparer.
 - **Pomodoro** avec mode Concentration, pause de la musique et carillon.
 
@@ -156,7 +155,7 @@ Un bouton de l'accueil **verrouille tout le clavier** le temps de le nettoyer : 
 Dans **Réglages › Assistants IA**, choisis les assistants à suivre :
 
 - **Statistiques** dans l'onglet **Assistants IA**, sur la journée, 7 jours ou 30 jours : **temps actif**, **conversations**, **tokens** et **temps par projet** (un dépôt git = un projet, les worktrees de Claude Code sont rattachés à leur dépôt), avec le détail jour par jour. Le temps actif compte les échanges séparés de moins de 5 minutes. Lu dans les journaux de session sur ce Mac (`~/.claude/projects`, `~/.codex/sessions`), rien n'est envoyé nulle part. Les journaux ne sont relus **que quand tu ouvres l'onglet** (ou au clic sur ↻) : un premier relevé de 600 Mo prend moins de 2 secondes, les suivants ne lisent que ce qui a été ajouté.
-- **Demandes** : « Claude veut utiliser Bash », « Claude attend ta réponse », « Codex a terminé » s'affichent dans le sous-menu **Demandes** de cet onglet, avec une pastille sur l'onglet et la loutre qui lève la tête, **sans jamais bloquer le reste de l'île**. Tu peux approuver, refuser, **ignorer** une demande périmée, ou tout ignorer ; elles disparaissent seules après une heure. Pour Claude Code, un clic sur **Brancher** ajoute le hook nécessaire (avec copie de sauvegarde de `~/.claude/settings.json`) ; pour Codex, une ligne à coller dans `~/.codex/config.toml`.
+- **Demandes** : « Claude veut utiliser Bash », « Claude attend ta réponse », « Codex a terminé » s'affichent dans le sous-menu **Demandes** de cet onglet, avec une pastille sur l'onglet et la mascotte qui lève la tête, **sans jamais bloquer le reste du panneau**. Tu peux approuver, refuser, **ignorer** une demande périmée, ou tout ignorer ; elles disparaissent seules après une heure. Pour Claude Code, un clic sur **Brancher** ajoute le hook nécessaire (avec copie de sauvegarde de `~/.claude/settings.json`) ; pour Codex, une ligne à coller dans `~/.codex/config.toml`.
 
 Le suivi de Codex est écrit d'après sa documentation, sans avoir pu l'essayer. L'app ChatGPT ne laisse rien de lisible sur le Mac : elle ne peut pas être suivie.
 
@@ -207,7 +206,7 @@ Les réglages sont dans les préférences macOS (`com.projetselodie.bento`). **A
 
 **Mettre à jour** : Réglages › Mise à jour › **Installer et redémarrer**. L'app se remplace elle-même, sans zip ni nouveau passage par Gatekeeper.
 
-**Désinstaller** : quitte Bento (menu 🍱 › Quitter), mets l'app à la corbeille, puis supprime si tu veux ses données :
+**Désinstaller** : quitte Bento (menu de la mascotte › Quitter), mets l'app à la corbeille, puis supprime si tu veux ses données :
 
 ```bash
 rm -rf ~/Library/Application\ Support/Bento ~/.bento

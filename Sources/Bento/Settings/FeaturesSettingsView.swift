@@ -13,9 +13,9 @@ struct FeaturesSettingsView: View {
                     tabRow(tab, index: index, count: settings.orderedTabs.count)
                 }
             } header: {
-                Text("Onglets de l'île")
+                Text("Onglets du panneau")
             } footer: {
-                caption("Décoche un onglet pour le retirer de la barre ; les flèches le déplacent. Le presse-papier (⌥V) et l'étagère (fichier glissé sur l'encoche) restent accessibles même masqués. L'onglet Assistants IA n'apparaît que si un assistant est suivi, l'onglet Raccourcis que s'il est activé (Réglages › Raccourcis et barre). S'il y a plus d'onglets que de place, une flèche › affiche la suite.")
+                caption("Décoche un onglet pour le retirer de la barre ; les flèches le déplacent. Le presse-papier (⌥V) et l'étagère (fichier glissé sur la mascotte) restent accessibles même masqués. L'onglet Assistants IA n'apparaît que si un assistant est suivi, l'onglet Raccourcis que s'il est activé (Réglages › Raccourcis et barre). S'il y a plus d'onglets que de place, une flèche › affiche la suite.")
             }
 
             Section {
@@ -43,17 +43,14 @@ struct FeaturesSettingsView: View {
                 toggle("Bouton pour ouvrir l'app",
                        "Ouvre Spotify ou Musique depuis l'onglet ; quand rien ne joue, propose de les lancer.",
                        isOn: $settings.musicShowOpenApp)
-                toggle("Suivi musique (la loutre nage)",
+                toggle("Suivi musique (la mascotte danse)",
                        "Lit l'état de Spotify / Apple Music. macOS demandera l'autorisation Automatisation.",
                        isOn: $settings.musicFollow)
             }
 
-            Section("Dans l'île") {
-                toggle("Bulle de volume",
-                       "Affiche le volume dans l'encoche quand il change. macOS affiche déjà la sienne : coupe celle-ci pour éviter le doublon.",
-                       isOn: $settings.volumeHUDEnabled)
-                toggle("Loutre de compagnie",
-                       "Une petite loutre animée dans la rangée des onglets, qui réagit à ce qui se passe sur ton Mac.",
+            Section("Dans le panneau") {
+                toggle("Mascotte de compagnie",
+                       "Un petit sushi animé dans la rangée des onglets, qui réagit à ce qui se passe sur ton Mac.",
                        isOn: $settings.otterEnabled)
             }
         }

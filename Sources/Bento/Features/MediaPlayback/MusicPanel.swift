@@ -42,7 +42,7 @@ struct MusicPanel: View {
                     OtterEmptyState(
                         icon: "music.note",
                         title: "Rien en lecture",
-                        subtitle: "Lance Spotify ou Apple Music, la loutre se met à nager."
+                        subtitle: "Lance Spotify ou Apple Music, la mascotte se met à danser."
                     )
                     if settings.musicShowOpenApp {
                         launchButtons

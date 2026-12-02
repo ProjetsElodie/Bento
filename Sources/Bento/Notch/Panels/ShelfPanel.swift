@@ -16,7 +16,7 @@ struct ShelfPanel: View {
                 OtterEmptyState(
                     icon: "arrow.down.doc",
                     title: "Dépose des fichiers ici",
-                    subtitle: "Ou glisse-les sur l'encoche repliée."
+                    subtitle: "Ou glisse-les sur la mascotte de la barre des menus."
                 )
                 .padding(.horizontal, 10)
                 .padding(.vertical, 8)

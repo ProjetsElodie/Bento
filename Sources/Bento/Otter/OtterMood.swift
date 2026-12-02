@@ -1,28 +1,35 @@
 import Foundation
 
-/// Humeur de la loutre, pilotée par le contexte (survol, charge, demande Claude Code, inactivité).
+/// Humeur de la mascotte, pilotée par le contexte (survol, charge, demande Claude Code, inactivité).
 enum OtterMood: String {
     case idle     // au repos, respire doucement
     case happy    // en charge, contente
     case curious  // une demande Claude Code arrive
     case playful  // l'utilisateur ouvre l'encoche
-    case swimming // musique en cours
-    case worried    // batterie faible, elle se planque
+    case swimming // musique en cours : elle danse
+    case worried    // batterie faible, elle se cache derrière un mur
     case sleepy     // inactivité prolongée
     case cleaning   // clavier verrouillé, elle passe un chiffon
     case overloaded // pression mémoire : la RAM sature, elle s'essouffle
     case focused    // Pomodoro en cours : casque sur les oreilles, elle bosse
     case meetingSoon // un RDV commence dans moins de 5 min : elle regarde l'heure
-    case night       // il fait nuit et rien ne se passe : lune et bâillements
+    case night       // il fait nuit et rien ne se passe : allongée sous la lune
 
-    /// Expression du visage associée.
-    var face: OtterFace {
+    /// Pose dessinée associée.
+    var pose: MascotPose {
         switch self {
-        case .idle, .swimming, .focused: return .neutral
-        case .happy, .playful, .cleaning: return .happy
-        case .curious, .meetingSoon: return .curious
-        case .worried, .overloaded: return .worried
-        case .sleepy, .night: return .sleepy
+        case .idle: return .repos
+        case .happy: return .contente
+        case .curious: return .surprise
+        case .playful: return .salut
+        case .swimming: return .danse
+        case .worried: return .cachee
+        case .sleepy: return .somnole
+        case .cleaning: return .nettoie
+        case .overloaded: return .stress
+        case .focused: return .concentree
+        case .meetingSoon: return .interroge
+        case .night: return .allongee
         }
     }
 
@@ -45,13 +52,26 @@ enum OtterMood: String {
     }
 }
 
-/// Événement ponctuel joué par la loutre (distinct d'une humeur persistante).
+/// Pose de la mascotte : une image de `Assets.xcassets/Mascotte`, découpée
+/// dans `docs/mascotte-bento.png` par `scripts/cut_mascot.swift`.
+enum MascotPose: String {
+    case repos, contente, surprise, salut, danse, cachee, somnole, nettoie
+    case stress, concentree, interroge, allongee
+    case yeuxFermes = "yeux-fermes" // clignement
+    case approuve   // action Claude Code approuvée
+    case clinOeil = "clin-oeil" // Pomodoro terminé
+    case etincelle  // capture d'écran
+
+    var assetName: String { "mascotte-\(rawValue)" }
+}
+
+/// Événement ponctuel joué par la mascotte (distinct d'une humeur persistante).
 ///
 /// Une humeur dit « voilà où on en est » ; un événement dit « ça vient de se
-/// passer ». C'est la deuxième catégorie qui rend la loutre vivante : sans
+/// passer ». C'est la deuxième catégorie qui rend la mascotte vivante : sans
 /// elle, rien ne réagit à ce que fait l'utilisateur dans la seconde.
 enum OtterEvent {
-    case celebrate // elle lance un coquillage en l'air
+    case celebrate // une action Claude Code est approuvée : elle brandit sa liste cochée
     case snapshot  // une capture d'écran vient d'être prise
     case caught    // un fichier vient d'être déposé sur l'étagère
     case pomodoroDone // une session de travail est allée au bout

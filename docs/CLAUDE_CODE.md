@@ -28,7 +28,7 @@ Un fichier `<id>.json` :
 }
 ```
 
-`id` doit être unique. `title` est ce que la loutre affiche. `detail` et `kind` sont optionnels.
+`id` doit être unique. `title` est ce que l'île affiche. `detail` et `kind` sont optionnels.
 
 ## Format d'une réponse (outbox)
 
