@@ -35,7 +35,7 @@ Chaque feature demandée, son état, et comment on l'aborde. Un module = un doss
 | 👆🏻 Gestes | Molette globale au-dessus de l'encoche pour ouvrir/fermer | ✅ `GestureController` (swipe/tap avancés à venir) |
 | 🖥️ Tailles d'encoche fines | Réglages largeur + débordement (par écran = à venir) | ⏳ partiel |
 | 📷 Miroir | `AVCaptureSession` + preview layer dans l'onglet Miroir | ✅ `MirrorPanel` |
-| 🔋 Charge détaillée | Temps restant, cycles, santé (IOKit `AppleSmartBattery`) | ⏳ à venir |
+| 🔋 Charge détaillée | Onglet Batterie du Moniteur : temps restant, capacité maximale, cycles, état, chargeur (IOKit `AppleSmartBattery` + `system_profiler`) ; alerte dans le diagnostic sous 80 % | ✅ `BatteryHealth` / `MonitorBatteryView` |
 | 🎚️ HUD volume | CoreAudio, HUD sous l'encoche | ✅ `VolumeMonitor` (n'écrase pas encore le HUD natif) |
 | 🚀 Lancement au démarrage | `SMAppService` | ✅ `LaunchAtLogin` |
 | 🍅 Pomodoro + actions vibe | Minuteur focus, lancer Claude Code | ✅ `PomodoroTimer` / `QuickActions` |
