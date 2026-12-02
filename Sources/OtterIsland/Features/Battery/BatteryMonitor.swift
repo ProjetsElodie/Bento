@@ -9,6 +9,13 @@ final class BatteryMonitor: ObservableObject {
     @Published private(set) var isPluggedIn = false
     /// Minutes restantes (décharge) ou jusqu'à pleine charge. nil si en calcul.
     @Published private(set) var minutesRemaining: Int?
+    /// Usure, cycles, état et chargeur. nil tant que la première lecture n'est
+    /// pas faite, ou sur un Mac sans batterie (voir `hasBattery`).
+    @Published private(set) var health: BatteryHealth?
+    /// false sur un Mac de bureau, une fois la première lecture faite.
+    @Published private(set) var hasBattery = true
+
+    private var isReadingHealth = false
 
     /// Lu dans `deinit`, qui n'est pas isolé au main actor. Sans risque : au
     /// moment du deinit, plus personne d'autre ne tient l'objet.
@@ -17,6 +24,20 @@ final class BatteryMonitor: ObservableObject {
     init() {
         refresh()
         startObserving()
+        refreshHealth()
+    }
+
+    /// Relit la santé de la batterie en arrière-plan : `system_profiler` prend
+    /// une fraction de seconde, l'île ne doit jamais l'attendre.
+    func refreshHealth() {
+        guard !isReadingHealth else { return }
+        isReadingHealth = true
+        Task {
+            let health = await Task.detached(priority: .utility) { BatteryHealth.read() }.value
+            self.health = health
+            self.hasBattery = health != nil
+            self.isReadingHealth = false
+        }
     }
 
     private func startObserving() {
@@ -46,7 +67,12 @@ final class BatteryMonitor: ObservableObject {
                 percentage = Int((Double(current) / Double(max)) * 100.0)
             }
             if let state = desc[kIOPSPowerSourceStateKey] as? String {
-                isPluggedIn = (state == kIOPSACPowerValue)
+                let plugged = (state == kIOPSACPowerValue)
+                // Chargeur branché ou retiré : la ligne « chargeur » change.
+                if plugged != isPluggedIn {
+                    isPluggedIn = plugged
+                    refreshHealth()
+                }
             }
             if let charging = desc[kIOPSIsChargingKey] as? Bool {
                 isCharging = charging

@@ -130,6 +130,7 @@ Et elle réagit sur le moment : coquillage lancé quand tu approuves une action 
 - **Un verdict en une ligne** : « Tout va bien », « Redémarrage conseillé », « Fais de la place sur le disque »… et pour chaque constat, sa cause et l'action en un clic.
 - **Mémoire détaillée** : apps, système, compressée, cache, libre, swap — avec ce que chaque part veut dire.
 - **Chaleur** : température de la puce et ventilateurs (lus dans le SMC), charge sur 1/5/15 min, qui fait chauffer.
+- **Batterie** : capacité maximale (le même chiffre que Réglages Système), cycles de charge, état, autonomie restante et puissance du chargeur branché. Le diagnostic prévient quand la batterie passe sous 80 %.
 - **Applications** regroupées (les 30 processus de Chrome comptent comme une app), processus système expliqués (Spotlight qui indexe, iCloud qui synchronise…), quitter ou forcer l'arrêt.
 - **Historique sur 14 jours** : les apps — et les pages web — qui ralentissent ton Mac **régulièrement**.
 - **Rapport Markdown** exportable.
