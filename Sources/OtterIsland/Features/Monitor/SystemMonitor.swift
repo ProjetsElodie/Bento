@@ -259,22 +259,21 @@ final class SystemMonitor: ObservableObject {
     // MARK: Matériel
 
     /// Identifiant machine (« Mac15,3 ») — utile dans un rapport qu'on envoie.
-    static var hardwareModel: String {
-        var size = 0
-        sysctlbyname("hw.model", nil, &size, nil, 0)
-        guard size > 0 else { return "inconnu" }
-        var value = [CChar](repeating: 0, count: size)
-        sysctlbyname("hw.model", &value, &size, nil, 0)
-        return String(cString: value)
-    }
+    static var hardwareModel: String { sysctlString("hw.model") }
 
-    static var chip: String {
+    static var chip: String { sysctlString("machdep.cpu.brand_string") }
+
+    /// Valeur texte d'une clé sysctl, ou « inconnu ». Le noyau renvoie une
+    /// chaîne C terminée par un zéro : on coupe au premier zéro avant de
+    /// décoder.
+    private static func sysctlString(_ name: String) -> String {
         var size = 0
-        sysctlbyname("machdep.cpu.brand_string", nil, &size, nil, 0)
+        sysctlbyname(name, nil, &size, nil, 0)
         guard size > 0 else { return "inconnu" }
-        var value = [CChar](repeating: 0, count: size)
-        sysctlbyname("machdep.cpu.brand_string", &value, &size, nil, 0)
-        return String(cString: value)
+        var value = [UInt8](repeating: 0, count: size)
+        guard sysctlbyname(name, &value, &size, nil, 0) == 0 else { return "inconnu" }
+        let bytes = value.prefix(min(size, value.count)).prefix { $0 != 0 }
+        return String(decoding: bytes, as: UTF8.self)
     }
 }
 

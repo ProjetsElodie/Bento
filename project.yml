@@ -9,16 +9,16 @@ options:
 
 settings:
   base:
-    SWIFT_VERSION: "5.9"
+    # Mode langage Swift 6 : toute course de données détectable est une
+    # erreur de compilation, plus un simple warning.
+    SWIFT_VERSION: "6.0"
     MARKETING_VERSION: "1.8.0"
     CURRENT_PROJECT_VERSION: "14"
     CODE_SIGN_STYLE: Automatic
     ENABLE_HARDENED_RUNTIME: true
-    # complete : tout le code est vérifié data-race-free, sans aucun warning de
-    # concurrence côté xcodebuild. Le projet compile aussi en mode langage
-    # Swift 6 (SWIFT_VERSION=6) ; seuls deux `String(cString:)` dépréciés dans
-    # SystemMonitor y remontent. Un swiftc -typecheck seul ne voit pas tous les
-    # warnings : pour vérifier, il faut lire le log de build.
+    # Déjà implicite en Swift 6, gardé explicite pour la lisibilité. Un
+    # swiftc -typecheck seul ne voit pas tous les diagnostics : pour vérifier,
+    # il faut lire le log de build xcodebuild.
     SWIFT_STRICT_CONCURRENCY: complete
 
 targets:
