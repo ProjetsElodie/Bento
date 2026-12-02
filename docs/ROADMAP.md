@@ -65,7 +65,10 @@ Chaque feature demandée, son état, et comment on l'aborde. Un module = un doss
 | Mise à jour intégrée | ✅ | `Features/Update/Updater.swift` + onglet Réglages. Sans quarantaine. |
 | Installeur .dmg | ✅ | `scripts/make_dmg.sh` : fenêtre avec flèche vers Applications, fond généré par `make_dmg_background.swift`, mise en page persistée dans le .DS_Store. Repli sans mise en page si le Finder n'est pas scriptable. |
 | Installation guidée | ✅ | `AppInstall.promptToInstallIfNeeded()` au premier lancement hors /Applications : déplace, nettoie la quarantaine de la copie, met l'original à la corbeille, relance. |
-| Mode langage Swift 6 | ⏳ | 5 warnings `deinit` non isolés (KeyboardLocker, VolumeMonitor, GestureController) — bloquants pour Swift 6. |
+| Mode langage Swift 6 | ✅ | `SWIFT_VERSION` 6.0 : toute course de données détectable est une erreur de compilation. |
+| Mises à jour indépendantes | ✅ | `Updater` interroge `ProjetsElodie/OtterIsland`, plus jamais le projet d'origine (RoYaL63). Sans version publiée : « à jour ». |
+| Première version publiée | ⏳ | Actions › Release › Run workflow (activer les Actions du fork si besoin). Tant qu'il n'y en a pas, l'app ne propose aucune mise à jour. |
+| Renommer l'app | ⏳ | Nouveau nom à choisir. Nom affiché (`CFBundleDisplayName`, `PRODUCT_NAME`), identifiant `com.otterwise.otterisland` (le changer = réglages et autorisations remis à zéro), dossiers `~/Library/Application Support/OtterIsland` et `~/.otterisland` (hooks Claude Code), dépôt GitHub. Remplacer aussi les liens vers RoYaL63 du README, du site (`site/`) et de `pages.yml`. |
 | Signature stable | ⏳ | Workflow prêt (secrets `MACOS_CERT_*`), reste à créer le certificat — `docs/SIGNING.md`. Condition pour que les permissions survivent aux mises à jour. |
 
 ## Modules stubés dès maintenant

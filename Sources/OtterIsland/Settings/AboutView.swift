@@ -54,7 +54,7 @@ struct AboutView: View {
                     row("arrow.clockwise", "Après avoir coché : relancer l'app", "Une permission n'est lue qu'au lancement. Et après une mise à jour (signature ad-hoc), macOS peut re-décocher : − puis + dans le panneau concerné.")
                 }
 
-                Text("Open source (MIT) — github.com/RoYaL63/OtterIsland")
+                Text("Open source (MIT) — github.com/ProjetsElodie/OtterIsland")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .center)
