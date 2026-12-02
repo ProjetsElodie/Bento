@@ -26,7 +26,7 @@ ce qui compte pour TCC, c'est que l'identité ne change plus.
 Trousseaux d'accès › menu **Trousseaux d'accès** › *Assistant de certification*
 › **Créer un certificat…**
 
-- Nom : `OtterIsland Signing`
+- Nom : `Bento Signing`
 - Type d'identité : **Auto-signée racine**
 - Type de certificat : **Signature de code**
 - Cocher **Laisser moi maîtriser les réglages**, puis mettre une validité longue
@@ -41,28 +41,28 @@ Trousseaux d'accès › menu **Trousseaux d'accès** › *Assistant de certifica
 > commande plutôt que de partir chercher un réglage de confiance inexistant :
 >
 > ```bash
-> cp /bin/echo /tmp/sigtest && codesign -s "OtterIsland Signing" -f /tmp/sigtest \
+> cp /bin/echo /tmp/sigtest && codesign -s "Bento Signing" -f /tmp/sigtest \
 >   && codesign -dvv /tmp/sigtest 2>&1 | grep Authority
 > ```
 >
-> Si la sortie affiche `Authority=OtterIsland Signing`, le certificat est bon.
+> Si la sortie affiche `Authority=Bento Signing`, le certificat est bon.
 
 ### 2. Exporter en .p12
 
 Dans Trousseaux d'accès, catégorie **Mes certificats**, clic droit sur
-`OtterIsland Signing` › **Exporter…** › format `.p12`, avec un mot de passe.
+`Bento Signing` › **Exporter…** › format `.p12`, avec un mot de passe.
 
 Puis encoder en base64 pour le transporter dans un secret GitHub :
 
 ```bash
-base64 -i OtterIsland-Signing.p12 | pbcopy
+base64 -i Bento-Signing.p12 | pbcopy
 ```
 
 L'export marche aussi en ligne de commande — le mot de passe est demandé
 interactivement, il ne traîne donc pas dans l'historique du shell :
 
 ```bash
-security export -k login.keychain-db -t identities -f pkcs12 -o ~/Desktop/OtterIsland-Signing.p12
+security export -k login.keychain-db -t identities -f pkcs12 -o ~/Desktop/Bento-Signing.p12
 ```
 
 ### 3. Renseigner les secrets GitHub
@@ -71,9 +71,9 @@ Depuis le terminal, avec `gh` (les valeurs ne passent pas par le presse-papier
 ni par l'historique) :
 
 ```bash
-base64 -i ~/Desktop/OtterIsland-Signing.p12 | gh secret set MACOS_CERT_P12
+base64 -i ~/Desktop/Bento-Signing.p12 | gh secret set MACOS_CERT_P12
 gh secret set MACOS_CERT_PASSWORD          # demande le mot de passe du .p12
-gh secret set MACOS_CERT_IDENTITY --body "OtterIsland Signing"
+gh secret set MACOS_CERT_IDENTITY --body "Bento Signing"
 ```
 
 Ou par l'interface : dépôt › Settings › Secrets and variables › Actions ›
@@ -83,7 +83,7 @@ Ou par l'interface : dépôt › Settings › Secrets and variables › Actions 
 |---|---|
 | `MACOS_CERT_P12` | le base64 collé à l'étape 2 |
 | `MACOS_CERT_PASSWORD` | le mot de passe du `.p12` |
-| `MACOS_CERT_IDENTITY` | `OtterIsland Signing` (le nom exact du certificat) |
+| `MACOS_CERT_IDENTITY` | `Bento Signing` (le nom exact du certificat) |
 
 Le workflow les détecte tout seul : sans eux il continue en ad-hoc, avec eux il
 signe avec l'identité stable. L'étape « Vérifier la signature obtenue » l'écrit

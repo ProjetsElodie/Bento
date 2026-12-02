@@ -2,7 +2,7 @@
 //
 //   swiftc -swift-version 5 -target arm64-apple-macos14.0 \
 //     -sdk $(xcrun --show-sdk-path) -parse-as-library \
-//     $(find Sources -name '*.swift' ! -name 'OtterIslandApp.swift') \
+//     $(find Sources -name '*.swift' ! -name 'BentoApp.swift') \
 //     scripts/render_card.swift -o /tmp/render_card && /tmp/render_card <dossier>
 //
 // Sert à juger le design (espacements, contrastes, hiérarchie) sans build Xcode
