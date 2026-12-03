@@ -47,15 +47,18 @@ struct EventAlarmMenu<Label: View>: View {
     private func choice(_ minutes: Int, title: String) -> some View {
         let date = event.start.addingTimeInterval(TimeInterval(-minutes * 60))
         let isCurrent = store.alarm(for: event)?.alarm == date
-        Button {
-            store.setAlarm(for: event, minutesBefore: minutes)
-        } label: {
-            if isCurrent {
-                SwiftUI.Label(title, systemImage: "checkmark")
-            } else {
-                Text(title)
+        // Un Toggle, pas un Button avec Label : dans un menu macOS, c'est lui
+        // qui affiche la coche ✓ du délai déjà choisi.
+        Toggle(title, isOn: Binding(
+            get: { isCurrent },
+            set: { on in
+                if on {
+                    store.setAlarm(for: event, minutesBefore: minutes)
+                } else {
+                    store.removeAlarm(for: event)
+                }
             }
-        }
+        ))
         // Trop tard pour ce délai : l'heure du réveil est déjà passée.
         .disabled(date <= Date())
     }
