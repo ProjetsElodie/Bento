@@ -133,7 +133,7 @@ Bouton **● Live** dans le panneau, ou **⌃⌥L**. Le témoin ● apparaît de
 
 ### Agenda, musique, étagère, miroir, Pomodoro
 
-- **Agenda** : évènements des prochaines 24 h. **Clique sur un rendez-vous** (dans l'Agenda ou sur l'accueil) pour régler un réveil : 15 min avant par défaut, ou 5 min, 30 min, 1 h, à l'heure pile. Une petite 🔔 apparaît à côté de l'heure, et le réveil rejoint le Pense-bête. S'il y a un lien de visio, le même menu propose de la rejoindre.
+- **Agenda** : évènements des prochaines 24 h. **Clique sur un rendez-vous** (dans l'Agenda ou sur l'accueil) pour régler un réveil : 15 min avant par défaut, ou 5 min, 30 min, 1 h, à l'heure pile. Une petite 🔔 apparaît à côté de l'heure, et le réveil rejoint le Pense-bête. S'il y a un lien de visio, le même menu propose de la rejoindre : Bento le cherche dans le lien du rendez-vous, ses notes et son lieu (un lieu qui n'est qu'un lien web, comme la page d'une salle en ligne, compte comme une visio).
 - **Pense-bête** : note une chose à faire, coche-la quand c'est fait. Ajoute une heure avec 🔔 : à l'heure dite, Bento sonne, affiche une notification, la mascotte fait signe et le panneau s'ouvre sur ta note. Si l'heure est déjà passée aujourd'hui, le réveil sonne demain. Tout reste sur le Mac.
 - **Musique** : titre, pochette, progression et contrôles pour **Spotify** et **Apple Music**, volume et coupure du son, bouton pour ouvrir le lecteur (ou le lancer quand rien ne joue).
 - **Étagère** : glisse des fichiers sur la mascotte pour les garder sous la main (ils ne sont ni copiés ni déplacés), envoi **AirDrop**.
