@@ -1,8 +1,8 @@
 import SwiftUI
 import AppKit
 
-/// Panneau Agenda : mini calendrier navigable à gauche, prochains RDV et
-/// rappels à droite. Les évènements terminés sortent de la liste (fenêtre
+/// Panneau Agenda : mini calendrier navigable à gauche, prochains RDV à
+/// droite. Les évènements terminés sortent de la liste (fenêtre
 /// glissante rechargée par le provider).
 struct AgendaPanel: View {
     @ObservedObject var calendar: CalendarProvider
@@ -49,32 +49,23 @@ struct AgendaPanel: View {
                         eventRow(event)
                     }
                 }
-            } else if calendar.events.isEmpty && calendar.reminders.isEmpty {
+            } else if calendar.events.isEmpty {
                 OtterEmptyState(
                     icon: "checkmark.circle",
                     title: "Rien de prévu",
                     subtitle: "Profites-en."
                 )
             } else {
-                if !calendar.events.isEmpty {
-                    sectionHeader("À venir")
-                    ForEach(calendar.events.prefix(3)) { event in
-                        eventRow(event)
-                    }
-                }
-                if !calendar.reminders.isEmpty {
-                    sectionHeader("Rappels")
-                        .padding(.top, 2)
-                    ForEach(calendar.reminders.prefix(2)) { reminder in
-                        reminderRow(reminder)
-                    }
+                sectionHeader("À venir")
+                // Cinq RDV : la place des deux rappels d'avant leur revient.
+                ForEach(calendar.events.prefix(5)) { event in
+                    eventRow(event)
                 }
             }
         }
     }
 
-    /// Sépare visuellement RDV et rappels — ils étaient empilés sans rien pour
-    /// dire où l'un s'arrêtait et où l'autre commençait.
+    /// Titre de section, en petites capitales discrètes.
     private func sectionHeader(_ title: String) -> some View {
         Text(title.uppercased())
             .font(.otterMicro)
@@ -93,7 +84,7 @@ struct AgendaPanel: View {
                     .font(.otterBody)
                     .foregroundStyle(Otter.textPrimary)
             }
-            Text("Bento a besoin de l'accès Calendrier et Rappels pour afficher ta journée.")
+            Text("Bento a besoin de l'accès Calendrier pour afficher ta journée.")
                 .font(.otterMeta)
                 .foregroundStyle(Otter.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -133,29 +124,6 @@ struct AgendaPanel: View {
         return f
     }()
 
-    private func reminderRow(_ reminder: AgendaReminder) -> some View {
-        HStack(spacing: 8) {
-            Button {
-                calendar.complete(reminder.id)
-            } label: {
-                Image(systemName: "circle")
-                    .font(.system(size: 10, weight: .medium))
-                    .foregroundStyle(Otter.accent)
-                    .frame(width: Otter.iconColumn)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .help("Marquer comme fait")
-            Text(reminder.title)
-                .font(.otterBody)
-                .foregroundStyle(Otter.textPrimary)
-                .lineLimit(1)
-            Spacer(minLength: 6)
-            Text(reminder.dueText)
-                .font(.otterMeta)
-                .foregroundStyle(Otter.textSecondary)
-        }
-    }
 
     /// Cliquable si un lien de visio est associé : l'ouvre directement.
     private func eventRow(_ event: AgendaEvent) -> some View {

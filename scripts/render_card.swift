@@ -127,7 +127,7 @@ enum RenderCard {
                 OtterStatusPanel(
                     battery: battery, pomodoro: pomodoro, calendar: calendar,
                     nowPlaying: nowPlaying, memory: memory, showBattery: true,
-                    onToggleCleanup: {}, onOpenMirror: {}, onOpenAgenda: {}
+                    onOpenMirror: {}, onOpenAgenda: {}
                 )
             },
             to: "\(dir)/card-accueil.png"

@@ -25,7 +25,7 @@ Chaque feature demandée, son état, et comment on l'aborde. Un module = un doss
 | Feature | Approche | État |
 |---|---|---|
 | 📆 Calendrier | EventKit, `EKEventStore`, prochains évènements (24 h) dans l'onglet Agenda | ✅ `CalendarProvider` |
-| ☑️ Rappels | EventKit rappels non terminés dans l'onglet Agenda | ✅ (affichage ; cocher = à venir) |
+| ☑️ Rappels | EventKit rappels dans l'onglet Agenda | retiré : un autre système viendra (Notion ?) |
 | 📚 Shelf + AirDrop | Onglet Étagère : dépôt drag & drop, re-glisser, `NSSharingService` .sendViaAirDrop | ✅ `ShelfModel` / `ShelfPanel` |
 
 ## Milestone 4 — Interaction et écran
@@ -71,6 +71,7 @@ Chaque feature demandée, son état, et comment on l'aborde. Un module = un doss
 | Première version publiée | ⏳ | Passer `MARKETING_VERSION` à 2.0.0 (au-dessus de la 1.8.0 d'OtterIsland), puis Actions › Release › Run workflow. Tant qu'il n'y en a pas, l'app ne propose aucune mise à jour. |
 | Mascotte Bento | ✅ | Un sushi dessiné remplace la loutre en pixel art : une pose par humeur (`MascotPose`), images dans `Assets.xcassets/Mascotte` découpées dans `docs/mascotte-bento.png` par `scripts/cut_mascot.swift`. Les animations et effets de `OtterScene` restent par-dessus. |
 | Barre des menus seulement | ✅ | Plus d'encoche : un clic sur la mascotte de la barre des menus ouvre le panneau juste en dessous (`MenuBarPanelController`), un clic ailleurs le ferme. Fichier glissé sur la mascotte → Étagère. Retirés avec l'encoche : survol, molette, choix d'écran, tailles par écran, HUD de volume. |
+| Retrait du nettoyage clavier et des Rappels | ✅ | Le verrouillage du clavier (et l'autorisation Surveillance des saisies) et les Rappels Apple (et leur autorisation) sont retirés. Moins d'autorisations demandées. |
 | Couleurs de l'interface | ⏳ | L'accent aqua (`OtterTheme`) vient de l'ancienne icône : l'accorder au bleu lagon. |
 | Site web | ⏳ | `site/` et `pages.yml` présentent encore OtterIsland (site de RoYaL63) : à refaire pour Bento ou à retirer. |
 | Signature stable | ⏳ | Workflow prêt (secrets `MACOS_CERT_*`), reste à créer le certificat — `docs/SIGNING.md`. Condition pour que les permissions survivent aux mises à jour. |

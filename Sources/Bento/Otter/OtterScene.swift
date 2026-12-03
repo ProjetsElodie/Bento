@@ -118,8 +118,6 @@ final class OtterScene: SKScene {
             startWorried()
         case .sleepy:
             startZzz()
-        case .cleaning:
-            startCleaning()
         case .overloaded:
             startOverloaded()
         case .focused:
@@ -280,39 +278,6 @@ final class OtterScene: SKScene {
         ]))
     }
 
-    /// Va-et-vient façon "coup de chiffon", avec de petites étincelles de propreté.
-    private func startCleaning() {
-        guard let otter else { return }
-        let wipe = SKAction.sequence([
-            .moveBy(x: 9 * u, y: 0, duration: 0.16),
-            .moveBy(x: -18 * u, y: 0, duration: 0.32),
-            .moveBy(x: 9 * u, y: 0, duration: 0.16),
-        ])
-        wipe.timingMode = .easeInEaseOut
-        otter.run(.repeatForever(wipe), withKey: "clean")
-
-        let spawn = SKAction.run { [weak self] in self?.spawnCleanMark() }
-        run(.repeatForever(.sequence([spawn, .wait(forDuration: 0.3)])), withKey: "cleanmarks")
-    }
-
-    private func spawnCleanMark() {
-        // Alterne étincelles de propreté et bulles de savon.
-        let label = SKLabelNode(text: Bool.random() ? "✨" : "🫧")
-        label.name = "fx"
-        label.fontSize = fs(9)
-        label.alpha = 0
-        label.position = CGPoint(
-            x: size.width * 0.5 + CGFloat.random(in: -14...14) * u,
-            y: size.height * 0.32
-        )
-        addChild(label)
-        label.run(.sequence([
-            .fadeIn(withDuration: 0.1),
-            .wait(forDuration: 0.15),
-            .fadeOut(withDuration: 0.2),
-            .removeFromParent(),
-        ]))
-    }
 
     // MARK: RAM saturée : elle halète, s'évente et transpire
 
@@ -415,12 +380,11 @@ final class OtterScene: SKScene {
     // MARK: Effets (nodes nommés "fx")
 
     private func clearEffects() {
-        for key in ["zzz", "sparkle", "drops", "cleanmarks", "notes", "sweat", "clock", "signature", "reaction"] {
+        for key in ["zzz", "sparkle", "drops", "notes", "sweat", "clock", "signature", "reaction"] {
             removeAction(forKey: key)
         }
         otter?.removeAction(forKey: "swim")
         otter?.removeAction(forKey: "shiver")
-        otter?.removeAction(forKey: "clean")
         otter?.removeAction(forKey: "jitter")
         otter?.removeAction(forKey: "lean")
         otter?.removeAction(forKey: "look")

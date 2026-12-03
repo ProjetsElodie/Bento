@@ -13,7 +13,7 @@ BentoApp (@main, SwiftUI App)
               │     └── NSHostingView
               │           └── MenuBarPanelView (SwiftUI)
               │                 ├── PanelGlassBackground (Liquid Glass)
-              │                 └── IslandContentView (onglets, Live, nettoyage)
+              │                 └── IslandContentView (onglets, Live)
               │                       └── OtterSceneView (mascotte SpriteKit)
               └── NotchViewModel (agrège les providers : batterie, musique,
                                   agenda, presse-papier, inbox Claude Code…)

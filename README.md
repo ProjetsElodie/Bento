@@ -28,7 +28,7 @@ moniteur système, mode présentateur, agenda, musique…
 - [Installer](#installer)
 - [Fonctionnalités](#fonctionnalités)
   - [Le panneau](#le-panneau) · [La mascotte de compagnie](#la-mascotte-de-compagnie) · [Presse-papier](#presse-papier) · [Captures d'écran](#captures-décran) · [Moniteur](#moniteur)
-  - [Live — mode présentateur](#live--mode-présentateur) · [Nettoyage du clavier](#nettoyage-du-clavier)
+  - [Live — mode présentateur](#live--mode-présentateur)
   - [Agenda, musique, étagère, miroir, Pomodoro](#agenda-musique-étagère-miroir-pomodoro) · [Raccourcis et barre des menus](#raccourcis-et-barre-des-menus) · [Assistants IA](#assistants-ia--claude-code-et-codex)
 - [Autorisations macOS](#autorisations-macos)
 - [Confidentialité : clés, comptes, données personnelles](#confidentialité--clés-comptes-données-personnelles)
@@ -49,8 +49,7 @@ moniteur système, mode présentateur, agenda, musique…
 4. **C'est parti** : Bento vit dans la barre des menus (la petite mascotte), sans icône dans le Dock. Cliquez sur la mascotte pour ouvrir son panneau.
 5. **Autorisations, au fil de l'eau** : l'app ne demande un accès que quand une fonction en a besoin, et tous sont facultatifs. Ils se règlent dans Réglages Système › Confidentialité et sécurité :
    - **Accessibilité** : coller depuis l'historique du presse-papier, masquer les clés pendant le Live, afficher les touches.
-   - **Surveillance des saisies** : verrouiller le clavier pour le nettoyer.
-   - **Calendriers / Rappels** : agenda et prochain rendez-vous.
+   - **Calendriers** : agenda et prochain rendez-vous.
    - **Caméra** : le miroir.
    - **Automatisation** : piloter Spotify ou Musique.
    - Rien d'autre : pas d'enregistrement de l'écran, pas de micro, pas de localisation.
@@ -87,7 +86,6 @@ Une fois activée, elle se loge dans la rangée des onglets du panneau, à gauch
 | est surprise | Claude Code attend ta réponse |
 | se cache derrière un mur | la batterie est faible |
 | stresse | la mémoire sature |
-| passe un chiffon sur le clavier | le clavier est verrouillé pour le nettoyage |
 | somnole, puis s'allonge sous la lune | tu es inactif, ou il fait nuit |
 
 Et elle réagit sur le moment : liste cochée brandie quand tu approuves une action Claude Code, flash à chaque capture d'écran, fichier attrapé au vol sur l'étagère, clin d'œil à la fin d'un Pomodoro. Elle s'efface pendant le Live.
@@ -133,13 +131,9 @@ Bouton **● Live** dans le panneau, ou **⌃⌥L**. Le témoin ● apparaît de
 > **Partage l'écran entier**, pas une seule fenêtre : sinon les participants ne voient ni les dessins ni les masques.
 > Le Live ne capture **aucun** raccourci des apps (⌘Z, ⌘V, Échap continuent de marcher partout) et reste sous 2 % de processeur.
 
-### Nettoyage du clavier
-
-Un bouton de l'accueil **verrouille tout le clavier** le temps de le nettoyer : aucune touche ne déclenche quoi que ce soit. Un clic dans le panneau, qui reste ouvert, le déverrouille — jamais une touche, puisqu'elles sont bloquées.
-
 ### Agenda, musique, étagère, miroir, Pomodoro
 
-- **Agenda** : évènements des prochaines 24 h et rappels, à cocher depuis le panneau.
+- **Agenda** : évènements des prochaines 24 h.
 - **Musique** : titre, pochette, progression et contrôles pour **Spotify** et **Apple Music**, volume et coupure du son, bouton pour ouvrir le lecteur (ou le lancer quand rien ne joue).
 - **Étagère** : glisse des fichiers sur la mascotte pour les garder sous la main (ils ne sont ni copiés ni déplacés), envoi **AirDrop**.
 - **Miroir** : la caméra, pour vérifier sa tête avant une visio. Choix de la caméra (intégrée, USB, iPhone), image en miroir ou telle que les autres te verront, cadrage plein ou complet. **Fond et effets…** ouvre le miroir en grand avec les effets vidéo de macOS — arrière-plan, mode Portrait, Lumière studio, Cadre centré — pour te préparer.
@@ -168,8 +162,7 @@ Bento ne demande une autorisation **qu'au moment où une fonction en a besoin**.
 | Autorisation | Pourquoi | Fonctions concernées | Où l'activer |
 |---|---|---|---|
 | **Accessibilité** | Simuler ⌘V, lire le texte affiché et les titres de fenêtres | Collage depuis le presse-papier, masquage des clés pendant le Live, touches affichées, titres de pages dans le Moniteur | Réglages Système › Confidentialité et sécurité › Accessibilité |
-| **Surveillance des saisies** (avec l'Accessibilité) | Bloquer le clavier | Nettoyage du clavier | … › Surveillance des saisies |
-| **Calendriers** et **Rappels** | Lire tes évènements et rappels | Agenda, prochain rendez-vous de l'accueil | … › Calendriers / Rappels |
+| **Calendriers** | Lire tes évènements | Agenda, prochain rendez-vous de l'accueil | … › Calendriers |
 | **Caméra** | Afficher l'image de la caméra | Miroir | … › Caméra |
 | **Automatisation** (Spotify, Musique, System Events) | Lire le morceau en cours, piloter la lecture, demander un redémarrage | Musique, bouton « Redémarrer » du Moniteur | … › Automatisation |
 | **Ouverture au démarrage** | Se lancer à l'ouverture de session | Réglages › Général | Réglages Système › Général › Ouverture |

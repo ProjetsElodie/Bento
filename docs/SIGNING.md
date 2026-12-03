@@ -2,8 +2,7 @@
 
 ## Le problème
 
-Les permissions macOS (Accessibilité, Surveillance des saisies, Automatisation,
-Calendrier) ne sont pas liées au **chemin** de l'app, mais à son **identité de
+Les permissions macOS (Accessibilité, Automatisation, Calendrier) ne sont pas liées au **chemin** de l'app, mais à son **identité de
 signature**. Aujourd'hui les builds sont signées en `ad-hoc` (`codesign -s -`) :
 l'identité est recalculée à chaque build, donc à chaque version macOS voit
 littéralement une autre application et remet les compteurs à zéro.

@@ -57,7 +57,7 @@ enum NotchTab: String, CaseIterable, Identifiable {
 /// (Réglages › Fonctionnalités). La batterie garde son réglage historique,
 /// `showBattery`.
 enum HomeItem: String, CaseIterable, Identifiable {
-    case memory, nextEvent, pomodoro, calendar, music, shortcuts, cleanup, mirror
+    case memory, nextEvent, pomodoro, calendar, music, shortcuts, mirror
 
     var id: String { rawValue }
 
@@ -69,7 +69,6 @@ enum HomeItem: String, CaseIterable, Identifiable {
         case .calendar: return "Mini calendrier"
         case .music: return "Lecture en cours"
         case .shortcuts: return "Raccourcis"
-        case .cleanup: return "Bouton Nettoyage du clavier"
         case .mirror: return "Bouton Miroir (si l'onglet Miroir est masqué)"
         }
     }
@@ -82,7 +81,6 @@ enum HomeItem: String, CaseIterable, Identifiable {
         case .calendar: return "calendar"
         case .music: return "music.note"
         case .shortcuts: return "bolt.fill"
-        case .cleanup: return "keyboard"
         case .mirror: return "camera.fill"
         }
     }

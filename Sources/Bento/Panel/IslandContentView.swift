@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Contenu du panneau : rangée des onglets (mascotte, bouton Live, onglets) et
 /// l'onglet choisi. Pendant un Live, la barre d'outils du présentateur prend
-/// sa place ; pendant le nettoyage du clavier, la carte de déverrouillage.
+/// sa place.
 struct IslandContentView: View {
     @ObservedObject var viewModel: NotchViewModel
     @EnvironmentObject var settings: OtterSettings
@@ -10,13 +10,7 @@ struct IslandContentView: View {
     var body: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 9) {
-                if viewModel.keyboardLocker.isLocked || viewModel.keyboardLocker.permissionDenied {
-                    // Le nettoyage passe devant tout : le clavier est bloqué, la
-                    // seule sortie doit être visible immédiatement.
-                    CleaningCard(permissionDenied: viewModel.keyboardLocker.permissionDenied) {
-                        viewModel.unlockCleanup()
-                    }
-                } else if viewModel.live.isActive, viewModel.liveDetour != nil {
+                if viewModel.live.isActive, viewModel.liveDetour != nil {
                     HStack {
                         OtterActionLink(title: "Barre Live", icon: "chevron.left", tint: Otter.textSecondary) {
                             viewModel.liveDetour = nil
@@ -105,7 +99,6 @@ struct IslandContentView: View {
                 nowPlaying: viewModel.nowPlaying,
                 memory: viewModel.memory,
                 showBattery: settings.showBattery,
-                onToggleCleanup: { viewModel.toggleCleanup() },
                 onOpenMirror: { viewModel.selectedTab = .mirror },
                 onOpenAgenda: { viewModel.selectedTab = .agenda },
                 onShowAllShortcuts: { viewModel.selectedTab = .shortcuts },

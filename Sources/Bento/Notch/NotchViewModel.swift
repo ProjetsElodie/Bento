@@ -44,7 +44,6 @@ final class NotchViewModel: ObservableObject {
     let pomodoro: PomodoroTimer
     let clipboard = ClipboardManager()
     let screenshot = ScreenshotWatcher()
-    let keyboardLocker = KeyboardLocker()
     let memory = MemoryMonitor()
     /// Relevé CPU / thermique de l'onglet Moniteur. Ne tourne que pendant que
     /// l'onglet est affiché (voir `MonitorPanel`).
@@ -125,15 +124,6 @@ final class NotchViewModel: ObservableObject {
             .sink { [weak self] in self?.objectWillChange.send() }
             .store(in: &cancellables)
 
-        // IMPORTANT : la vue lit keyboardLocker À TRAVERS le view model — sans
-        // cette republication, un changement de isLocked/permissionDenied ne
-        // rafraîchissait jamais l'UI (recomputeMood masquait le problème pour
-        // isLocked, mais permissionDenied ne change pas l'humeur : la carte
-        // « Verrouillage impossible » restait figée et son bouton Fermer
-        // semblait mort).
-        keyboardLocker.objectWillChange
-            .sink { [weak self] in self?.objectWillChange.send() }
-            .store(in: &cancellables)
 
         // L'île change de taille et de contenu avec le Live : elle doit
         // l'entendre à travers le view model.
@@ -351,9 +341,7 @@ final class NotchViewModel: ObservableObject {
         let musicPlaying = settings.musicFollow && (nowPlaying.current?.isPlaying ?? false)
 
         let mood: OtterMood
-        if keyboardLocker.isLocked {
-            mood = .cleaning
-        } else if inbox.pending != nil {
+        if inbox.pending != nil {
             mood = .curious
         } else if lowBattery {
             mood = .worried
@@ -414,31 +402,8 @@ final class NotchViewModel: ObservableObject {
         }
     }
 
-    /// Verrouille/déverrouille le clavier pour le nettoyage. On force l'encoche
-    /// ouverte au verrouillage pour que le bouton de déverrouillage reste visible.
-    func toggleCleanup() {
-        keyboardLocker.toggle()
-        // Grande encoche dans les deux cas : verrouillé (le bouton Déverrouiller
-        // doit rester visible) comme refusé (l'explication des permissions aussi).
-        if keyboardLocker.isLocked || keyboardLocker.permissionDenied {
-            setExpanded(true)
-        }
-        recomputeMood()
-    }
-
-    func unlockCleanup() {
-        keyboardLocker.unlock()
-        recomputeMood()
-        setExpanded(false)
-    }
 
     func setExpanded(_ expanded: Bool) {
-        // Clavier verrouillé pour le nettoyage : l'encoche RESTE grande, quoi
-        // qu'il arrive (survol, poller, molette). Le bouton Déverrouiller doit
-        // être visible en permanence — c'est la seule sortie.
-        if !expanded && (keyboardLocker.isLocked || keyboardLocker.permissionDenied) {
-            return
-        }
         // Valeurs que ship Apple pour un tiroir / une feuille (« Designing
         // Fluid Interfaces ») : amortissement 0,8 et réponse 0,3 s. L'île EST
         // un tiroir. Le réglage d'avant (0,68 / 0,40) rebondissait plus et

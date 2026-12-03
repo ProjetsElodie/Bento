@@ -9,7 +9,6 @@ enum OtterMood: String {
     case swimming // musique en cours : elle danse
     case worried    // batterie faible, elle se cache derrière un mur
     case sleepy     // inactivité prolongée
-    case cleaning   // clavier verrouillé, elle passe un chiffon
     case overloaded // pression mémoire : la RAM sature, elle s'essouffle
     case focused    // Pomodoro en cours : casque sur les oreilles, elle bosse
     case meetingSoon // un RDV commence dans moins de 5 min : elle regarde l'heure
@@ -25,7 +24,6 @@ enum OtterMood: String {
         case .swimming: return .danse
         case .worried: return .cachee
         case .sleepy: return .somnole
-        case .cleaning: return .nettoie
         case .overloaded: return .stress
         case .focused: return .concentree
         case .meetingSoon: return .interroge
@@ -43,7 +41,6 @@ enum OtterMood: String {
         case .swimming: return 1.2
         case .worried: return 0.5
         case .sleepy: return 2.8
-        case .cleaning: return 0.4
         case .overloaded: return 0.35 // respiration courte : elle halète
         case .focused: return 2.4     // ample et régulière : elle est posée
         case .meetingSoon: return 0.7 // un peu pressée
@@ -55,7 +52,7 @@ enum OtterMood: String {
 /// Pose de la mascotte : une image de `Assets.xcassets/Mascotte`, découpée
 /// dans `docs/mascotte-bento.png` par `scripts/cut_mascot.swift`.
 enum MascotPose: String {
-    case repos, contente, surprise, salut, danse, cachee, somnole, nettoie
+    case repos, contente, surprise, salut, danse, cachee, somnole
     case stress, concentree, interroge, allongee
     case yeuxFermes = "yeux-fermes" // clignement
     case approuve   // action Claude Code approuvée
