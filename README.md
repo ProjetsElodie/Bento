@@ -134,6 +134,7 @@ Bouton **● Live** dans le panneau, ou **⌃⌥L**. Le témoin ● apparaît de
 ### Agenda, musique, étagère, miroir, Pomodoro
 
 - **Agenda** : évènements des prochaines 24 h.
+- **Pense-bête** : note une chose à faire, coche-la quand c'est fait. Ajoute une heure avec 🔔 : à l'heure dite, Bento sonne, affiche une notification, la mascotte fait signe et le panneau s'ouvre sur ta note. Si l'heure est déjà passée aujourd'hui, le réveil sonne demain. Tout reste sur le Mac.
 - **Musique** : titre, pochette, progression et contrôles pour **Spotify** et **Apple Music**, volume et coupure du son, bouton pour ouvrir le lecteur (ou le lancer quand rien ne joue).
 - **Étagère** : glisse des fichiers sur la mascotte pour les garder sous la main (ils ne sont ni copiés ni déplacés), envoi **AirDrop**.
 - **Miroir** : la caméra, pour vérifier sa tête avant une visio. Choix de la caméra (intégrée, USB, iPhone), image en miroir ou telle que les autres te verront, cadrage plein ou complet. **Fond et effets…** ouvre le miroir en grand avec les effets vidéo de macOS — arrière-plan, mode Portrait, Lumière studio, Cadre centré — pour te préparer.
@@ -165,6 +166,7 @@ Bento ne demande une autorisation **qu'au moment où une fonction en a besoin**.
 | **Calendriers** | Lire tes évènements | Agenda, prochain rendez-vous de l'accueil | … › Calendriers |
 | **Caméra** | Afficher l'image de la caméra | Miroir | … › Caméra |
 | **Automatisation** (Spotify, Musique, System Events) | Lire le morceau en cours, piloter la lecture, demander un redémarrage | Musique, bouton « Redémarrer » du Moniteur | … › Automatisation |
+| **Notifications** | Afficher une bannière quand un réveil sonne | Pense-bête (demandée au premier réveil ; sans elle, Bento sonne quand même) | Réglages Système › Notifications › Bento |
 | **Ouverture au démarrage** | Se lancer à l'ouverture de session | Réglages › Général | Réglages Système › Général › Ouverture |
 
 **Aucune autre autorisation** : pas d'enregistrement de l'écran, pas de micro, pas de localisation, pas de contacts.
@@ -188,6 +190,7 @@ Bento ne demande une autorisation **qu'au moment où une fonction en a besoin**.
 |---|---|---|
 | `clipboard.json` | Les 30 derniers éléments copiés (hors mots de passe des gestionnaires) | Presse-papier › Vider |
 | `screenshots.json` | Chemins des 40 dernières captures | Captures › Vider |
+| `memos.json` | Tes notes du Pense-bête et leurs heures de réveil | Pense-bête › ✕ ou Effacer les terminés |
 | `shelf.json` | Chemins des fichiers posés sur l'étagère | Étagère |
 | `usage-history.json` | Consommation des apps sur 14 jours, et titres des pages web lors des emballements du navigateur | Moniteur › Historique › Effacer (désactivable) |
 

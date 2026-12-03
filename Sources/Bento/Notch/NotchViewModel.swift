@@ -39,6 +39,8 @@ final class NotchViewModel: ObservableObject {
     let nowPlaying = AppleScriptNowPlaying()
     let calendar = CalendarProvider()
     let shelf = ShelfModel()
+    /// Notes à cocher et réveils de l'onglet Pense-bête.
+    let memos = MemoStore()
     let volume = VolumeMonitor()
     /// Construit dans `init` : il lit ses durées dans les réglages.
     let pomodoro: PomodoroTimer
@@ -116,6 +118,7 @@ final class NotchViewModel: ObservableObject {
             .store(in: &cancellables)
         wireMood()
         wireCelebrations()
+        wireMemos()
         wireInboxBadge()
         wireScreenshot()
 
@@ -240,6 +243,19 @@ final class NotchViewModel: ObservableObject {
             .receive(on: RunLoop.main)
             .sink { [weak self] has in self?.settings.inboxHasPending = has }
             .store(in: &cancellables)
+    }
+
+    /// Un réveil sonne : la mascotte réagit et le panneau s'ouvre sur le
+    /// Pense-bête, pour voir de quoi il s'agit (sauf pendant un Live, où l'on
+    /// ne couvre pas l'écran partagé).
+    private func wireMemos() {
+        memos.onAlarm = { [weak self] _ in
+            guard let self else { return }
+            self.otterEvent = OtterEventToken(event: .alarm)
+            guard !self.live.isActive, self.settings.isTabVisible(.memos) else { return }
+            self.selectedTab = .memos
+            self.setExpanded(true)
+        }
     }
 
     /// Une approbation d'action Claude Code déclenche la petite fête.

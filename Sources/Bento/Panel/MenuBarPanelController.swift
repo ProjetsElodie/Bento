@@ -5,8 +5,8 @@ import Combine
 /// Le panneau de Bento, accroché sous la mascotte de la barre des menus.
 ///
 /// `NotchViewModel.isExpanded` reste la seule vérité « ouvert / fermé » : un
-/// clic sur la mascotte, le raccourci du presse-papier ou le verrouillage du
-/// clavier la changent, et ce contrôleur montre ou cache la fenêtre en
+/// clic sur la mascotte, le raccourci du presse-papier ou un réveil du
+/// Pense-bête la changent, et ce contrôleur montre ou cache la fenêtre en
 /// conséquence. Il se referme au clic en dehors, comme un menu.
 @MainActor
 final class MenuBarPanelController {
@@ -53,6 +53,25 @@ final class MenuBarPanelController {
         .receive(on: RunLoop.main)
         .sink { [weak self] in self?.reposition() }
         .store(in: &cancellables)
+        // Le clavier n'est prêté au panneau que sur le Pense-bête.
+        viewModel.$selectedTab
+            .removeDuplicates()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] tab in self?.updateKeyAllowance(for: tab) }
+            .store(in: &cancellables)
+    }
+
+    /// Sur le Pense-bête, un clic dans la zone de saisie rend le panneau key.
+    /// En quittant l'onglet, on lâche le clavier : le panneau se cache puis
+    /// réapparaît aussitôt, ce qui rend la saisie à l'app d'où l'on vient.
+    private func updateKeyAllowance(for tab: NotchTab) {
+        let allows = tab == .memos
+        guard let window else { return }
+        window.allowsKey = allows
+        if !allows, window.isKeyWindow, window.isVisible {
+            window.orderOut(nil)
+            window.orderFrontRegardless()
+        }
     }
 
     /// Clic sur la mascotte : ouvre ou ferme.
@@ -82,6 +101,7 @@ final class MenuBarPanelController {
     private func show() {
         let win = window ?? makeWindow()
         window = win
+        win.allowsKey = viewModel.selectedTab == .memos
         win.setFrame(frame(), display: true)
         // Ombre de la fenêtre, qui suit la forme arrondie du verre. Le réglage
         // Apparence › Ombre portée la coupe à 0.

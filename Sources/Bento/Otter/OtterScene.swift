@@ -473,6 +473,7 @@ final class OtterScene: SKScene {
         case .snapshot: snapshot()
         case .caught: caught()
         case .pomodoroDone: pomodoroDone()
+        case .alarm: alarm()
         }
     }
 
@@ -555,5 +556,26 @@ final class OtterScene: SKScene {
     private func celebrate() {
         showPose(.approuve, for: 1.6)
         hop()
+    }
+
+    /// Réveil du Pense-bête : elle fait signe et une cloche s'agite au-dessus.
+    private func alarm() {
+        showPose(.salut, for: 2.4)
+        hop()
+        let bell = SKLabelNode(text: "🔔")
+        bell.name = "fx"
+        bell.fontSize = fs(14)
+        bell.position = CGPoint(x: size.width * 0.5, y: size.height * 0.76)
+        addChild(bell)
+        let ring = SKAction.sequence([
+            .rotate(toAngle: 0.35, duration: 0.08),
+            .rotate(toAngle: -0.35, duration: 0.08),
+        ])
+        bell.run(.sequence([
+            .repeat(ring, count: 8),
+            .rotate(toAngle: 0, duration: 0.06),
+            .fadeOut(withDuration: 0.3),
+            .removeFromParent(),
+        ]))
     }
 }
