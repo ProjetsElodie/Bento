@@ -67,4 +67,6 @@ extension Notification.Name {
     static let otterOpenSettings = Notification.Name("BentoOpenSettings")
     /// Plie ou déplie la barre des menus (`MenuBarManager`), depuis l'île.
     static let otterToggleMenuBar = Notification.Name("BentoToggleMenuBar")
+    /// « Voir la fête » des Réglages : joue l'anniversaire quelques instants.
+    static let bentoBirthdayPreview = Notification.Name("BentoBirthdayPreview")
 }

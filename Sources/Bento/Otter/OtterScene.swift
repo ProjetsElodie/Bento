@@ -126,6 +126,8 @@ final class OtterScene: SKScene {
             startMeetingSoon()
         case .night:
             startNight()
+        case .birthday:
+            startBirthday()
         case .idle:
             // Au repos, elle regarde de temps en temps autour d'elle : sans ça
             // elle ne faisait que respirer, et passait pour figée.
@@ -380,7 +382,8 @@ final class OtterScene: SKScene {
     // MARK: Effets (nodes nommés "fx")
 
     private func clearEffects() {
-        for key in ["zzz", "sparkle", "drops", "notes", "sweat", "clock", "signature", "reaction"] {
+        otter?.childNode(withName: "hat")?.removeFromParent()
+        for key in ["zzz", "sparkle", "drops", "notes", "sweat", "clock", "signature", "reaction", "confetti"] {
             removeAction(forKey: key)
         }
         otter?.removeAction(forKey: "swim")
@@ -577,5 +580,103 @@ final class OtterScene: SKScene {
             .fadeOut(withDuration: 0.3),
             .removeFromParent(),
         ]))
+    }
+
+    // MARK: Anniversaire
+
+    /// Jour J : chapeau de fête sur la tête, elle danse, des confettis tombent.
+    private func startBirthday() {
+        guard let otter else { return }
+        otter.addChild(makePartyHat())
+        startSwim() // le même pas de danse qu'en musique
+        confettiBurst(count: 14)
+        let rain = SKAction.run { [weak self] in self?.confettiBurst(count: 4) }
+        run(.repeatForever(.sequence([.wait(forDuration: 2.5, withRange: 1.0), rain])), withKey: "confetti")
+        loop(every: 3.2) { $0.hop() }
+    }
+
+    /// Cône rayé et pompon, posé sur le saumon de la pose « danse » (réglé
+    /// sur un aperçu de l'image : un peu à droite du centre, 7 % au-dessus),
+    /// penché vers la droite comme sa tête. Enfant de la mascotte : il suit
+    /// sa respiration, ses sauts et son balancement.
+    private func makePartyHat() -> SKNode {
+        let side = otterSide
+        let width = side * 0.2
+        let height = side * 0.24
+        let hat = SKNode()
+        hat.name = "hat"
+        hat.position = CGPoint(x: 0.02 * side, y: 0.07 * side)
+        hat.zRotation = -0.12
+        hat.zPosition = 2
+
+        let cone = CGMutablePath()
+        cone.move(to: CGPoint(x: -width / 2, y: 0))
+        cone.addLine(to: CGPoint(x: width / 2, y: 0))
+        cone.addLine(to: CGPoint(x: 0, y: height))
+        cone.closeSubpath()
+        let body = SKShapeNode(path: cone)
+        body.fillColor = NSColor(red: 1.0, green: 0.42, blue: 0.62, alpha: 1)
+        body.strokeColor = NSColor(white: 0.2, alpha: 0.9)
+        body.lineWidth = max(0.6, side * 0.012)
+        body.lineJoin = .round
+        hat.addChild(body)
+
+        // Deux rayures jaunes, coupées au bord du cône.
+        let crop = SKCropNode()
+        let mask = SKShapeNode(path: cone)
+        mask.fillColor = .white
+        mask.strokeColor = .clear
+        crop.maskNode = mask
+        for fraction in [0.25, 0.58] {
+            let stripe = SKSpriteNode(
+                color: NSColor(red: 1.0, green: 0.85, blue: 0.3, alpha: 1),
+                size: CGSize(width: width * 1.4, height: height * 0.11)
+            )
+            stripe.position = CGPoint(x: 0, y: height * fraction)
+            stripe.zRotation = -0.35
+            crop.addChild(stripe)
+        }
+        hat.addChild(crop)
+
+        let pompom = SKShapeNode(circleOfRadius: side * 0.035)
+        pompom.position = CGPoint(x: 0, y: height)
+        pompom.fillColor = NSColor(red: 1.0, green: 0.85, blue: 0.3, alpha: 1)
+        pompom.strokeColor = NSColor(white: 0.2, alpha: 0.9)
+        pompom.lineWidth = max(0.6, side * 0.012)
+        hat.addChild(pompom)
+        return hat
+    }
+
+    /// Petits confettis de couleur qui tombent en tournoyant.
+    private func confettiBurst(count: Int) {
+        let colors: [NSColor] = [
+            NSColor(red: 1.0, green: 0.42, blue: 0.62, alpha: 1),
+            NSColor(red: 1.0, green: 0.85, blue: 0.3, alpha: 1),
+            NSColor(red: 0.35, green: 0.85, blue: 0.8, alpha: 1),
+            NSColor(red: 0.55, green: 0.6, blue: 1.0, alpha: 1),
+        ]
+        for _ in 0..<count {
+            let piece = SKSpriteNode(
+                color: colors.randomElement() ?? .white,
+                size: CGSize(width: max(2, 3 * u), height: max(1.5, 1.8 * u))
+            )
+            piece.name = "fx"
+            piece.zPosition = 5
+            piece.position = CGPoint(
+                x: CGFloat.random(in: 0...size.width),
+                y: size.height + CGFloat.random(in: 0...(6 * u))
+            )
+            piece.zRotation = CGFloat.random(in: 0...(.pi))
+            addChild(piece)
+            let duration = TimeInterval.random(in: 1.2...2.0)
+            piece.run(.sequence([
+                .group([
+                    .moveBy(x: CGFloat.random(in: -8...8) * u, y: -size.height - 8 * u, duration: duration),
+                    .rotate(byAngle: .pi * CGFloat.random(in: 2...4), duration: duration),
+                    .sequence([.wait(forDuration: duration * 0.7), .fadeOut(withDuration: duration * 0.3)]),
+                ]),
+                .removeFromParent(),
+            ]))
+        }
     }
 }

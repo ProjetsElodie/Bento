@@ -28,6 +28,7 @@ Chaque feature demandée, son état, et comment on l'aborde. Un module = un doss
 | ☑️ Rappels | EventKit rappels dans l'onglet Agenda | retiré, remplacé par le Pense-bête |
 | 🔔 Pense-bête | Notes à cocher, réveil facultatif (son, notification, mascotte), `memos.json` | ✅ `MemoStore` / `MemosPanel` |
 | ⏰ Réveil de rendez-vous | Clic sur un RDV (accueil, Agenda) : réveil 15 min avant par défaut, autres délais, lien visio | ✅ `EventAlarmMenu` |
+| 🎂 Anniversaire | Date dans Réglages › Général ; le jour J : danse, chapeau, confettis, petit mot, notification du matin | ✅ `Birthday` / humeur `.birthday` |
 | 📚 Shelf + AirDrop | Onglet Étagère : dépôt drag & drop, re-glisser, `NSSharingService` .sendViaAirDrop | ✅ `ShelfModel` / `ShelfPanel` |
 
 ## Milestone 4 — Interaction et écran

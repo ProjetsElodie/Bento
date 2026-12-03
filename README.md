@@ -139,6 +139,7 @@ Bouton **● Live** dans le panneau, ou **⌃⌥L**. Le témoin ● apparaît de
 - **Étagère** : glisse des fichiers sur la mascotte pour les garder sous la main (ils ne sont ni copiés ni déplacés), envoi **AirDrop**.
 - **Miroir** : la caméra, pour vérifier sa tête avant une visio. Choix de la caméra (intégrée, USB, iPhone), image en miroir ou telle que les autres te verront, cadrage plein ou complet. **Fond et effets…** ouvre le miroir en grand avec les effets vidéo de macOS — arrière-plan, mode Portrait, Lumière studio, Cadre centré — pour te préparer.
 - **Pomodoro** avec mode Concentration, pause de la musique et carillon.
+- **Anniversaire** : donne ta date (jour et mois) dans Réglages › Général. Le jour J, la mascotte danse avec un chapeau de fête, des confettis tombent, un petit mot t'attend sur l'accueil et une notification te le souhaite le matin. « Voir la fête » permet d'essayer tout de suite.
 
 ### Raccourcis et barre des menus
 
@@ -166,7 +167,7 @@ Bento ne demande une autorisation **qu'au moment où une fonction en a besoin**.
 | **Calendriers** | Lire tes évènements | Agenda, prochain rendez-vous de l'accueil | … › Calendriers |
 | **Caméra** | Afficher l'image de la caméra | Miroir | … › Caméra |
 | **Automatisation** (Spotify, Musique, System Events) | Lire le morceau en cours, piloter la lecture, demander un redémarrage | Musique, bouton « Redémarrer » du Moniteur | … › Automatisation |
-| **Notifications** | Afficher une bannière quand un réveil sonne | Pense-bête (demandée au premier réveil ; sans elle, Bento sonne quand même) | Réglages Système › Notifications › Bento |
+| **Notifications** | Afficher une bannière quand un réveil sonne, ou le matin de ton anniversaire | Pense-bête (demandée au premier réveil ; sans elle, Bento sonne quand même), anniversaire | Réglages Système › Notifications › Bento |
 | **Ouverture au démarrage** | Se lancer à l'ouverture de session | Réglages › Général | Réglages Système › Général › Ouverture |
 
 **Aucune autre autorisation** : pas d'enregistrement de l'écran, pas de micro, pas de localisation, pas de contacts.

@@ -13,6 +13,7 @@ enum OtterMood: String {
     case focused    // Pomodoro en cours : casque sur les oreilles, elle bosse
     case meetingSoon // un RDV commence dans moins de 5 min : elle regarde l'heure
     case night       // il fait nuit et rien ne se passe : allongée sous la lune
+    case birthday    // jour d'anniversaire : chapeau de fête, danse et confettis
 
     /// Pose dessinée associée.
     var pose: MascotPose {
@@ -28,6 +29,7 @@ enum OtterMood: String {
         case .focused: return .concentree
         case .meetingSoon: return .interroge
         case .night: return .allongee
+        case .birthday: return .danse
         }
     }
 
@@ -45,6 +47,7 @@ enum OtterMood: String {
         case .focused: return 2.4     // ample et régulière : elle est posée
         case .meetingSoon: return 0.7 // un peu pressée
         case .night: return 3.2       // encore plus lente que sleepy
+        case .birthday: return 0.8    // entraînante
         }
     }
 }

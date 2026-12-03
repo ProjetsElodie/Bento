@@ -41,6 +41,18 @@ struct IslandContentView: View {
                         )
                     }
                     panel
+                        // Le petit mot d'anniversaire, posé sur l'accueil.
+                        .overlay(alignment: .bottom) {
+                            if viewModel.selectedTab == .home, viewModel.birthdayBannerVisible {
+                                BirthdayBanner(
+                                    name: settings.displayFirstName,
+                                    year: Calendar.current.component(.year, from: Date()),
+                                    onClose: { viewModel.dismissBirthdayBanner() }
+                                )
+                                .transition(.move(edge: .bottom).combined(with: .opacity))
+                            }
+                        }
+                        .animation(.spring(response: 0.35, dampingFraction: 0.85), value: viewModel.birthdayBannerVisible)
                 }
             }
             // Pas de Spacer ici : la colonne de contenu et un Spacer sont tous

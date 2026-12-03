@@ -11,6 +11,21 @@ final class OtterSettings: ObservableObject {
         didSet { defaults.set(otterEnabled, forKey: Keys.otterEnabled) }
     }
 
+    /// Anniversaire : mois (1-12) et jour. 0 = pas de date, pas de fête.
+    /// Pas d'année : on fête le jour, on ne compte pas les bougies.
+    @Published var birthdayMonth: Int {
+        didSet { defaults.set(birthdayMonth, forKey: Keys.birthdayMonth) }
+    }
+
+    @Published var birthdayDay: Int {
+        didSet { defaults.set(birthdayDay, forKey: Keys.birthdayDay) }
+    }
+
+    /// Prénom du petit mot d'anniversaire. Vide : celui du compte macOS.
+    @Published var firstName: String {
+        didSet { defaults.set(firstName, forKey: Keys.firstName) }
+    }
+
     @Published var showBattery: Bool {
         didSet { defaults.set(showBattery, forKey: Keys.showBattery) }
     }
@@ -332,6 +347,31 @@ final class OtterSettings: ObservableObject {
         shortcutsTabEnabled = defaults.bool(forKey: Keys.shortcutsTab)
         menuBarCollapseAtLaunch = defaults.bool(forKey: Keys.menuBarCollapseAtLaunch)
         menuBarAutoCollapseDelay = defaults.double(forKey: Keys.menuBarAutoCollapse)
+        birthdayMonth = defaults.integer(forKey: Keys.birthdayMonth)
+        birthdayDay = defaults.integer(forKey: Keys.birthdayDay)
+        firstName = defaults.string(forKey: Keys.firstName) ?? ""
+    }
+
+    /// Prénom à utiliser : celui des Réglages, sinon le premier mot du nom
+    /// du compte macOS.
+    var displayFirstName: String {
+        let typed = firstName.trimmingCharacters(in: .whitespaces)
+        if !typed.isEmpty { return typed }
+        return NSFullUserName().split(separator: " ").first.map(String.init) ?? ""
+    }
+
+    /// C'est le jour J ? (le 29 février se fête le 28 les années non
+    /// bissextiles, pour ne pas sauter trois anniversaires sur quatre).
+    func isBirthday(on date: Date = Date()) -> Bool {
+        guard birthdayMonth > 0, birthdayDay > 0 else { return false }
+        let calendar = Calendar.current
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        if parts.month == birthdayMonth && parts.day == birthdayDay { return true }
+        if birthdayMonth == 2, birthdayDay == 29, parts.month == 2, parts.day == 28,
+           let year = parts.year, !(year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)) {
+            return true
+        }
+        return false
     }
 
     private enum Keys {
@@ -370,5 +410,8 @@ final class OtterSettings: ObservableObject {
         static let shortcutsTab = "shortcutsTabEnabled"
         static let menuBarCollapseAtLaunch = "menuBarCollapseAtLaunch"
         static let menuBarAutoCollapse = "menuBarAutoCollapseDelay"
+        static let birthdayMonth = "birthdayMonth"
+        static let birthdayDay = "birthdayDay"
+        static let firstName = "firstName"
     }
 }
