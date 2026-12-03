@@ -31,7 +31,6 @@ let poses: [(String, (Int, Int, Int, Int))] = [
     ("mascotte-allongee",     (1312, 550, 1494, 664)),
     ("mascotte-danse",        (261, 733,  424, 874)),
     ("mascotte-concentree",   (882, 719, 1079, 880)),
-    ("mascotte-nettoie",      (1126, 728, 1330, 884)),
 ]
 let iconPose = "mascotte-repos"
 let iconHeight = 18 // points

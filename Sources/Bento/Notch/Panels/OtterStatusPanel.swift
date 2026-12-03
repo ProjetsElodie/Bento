@@ -7,14 +7,14 @@ import AppKit
 /// │ (RAM, batterie, RDV) │ │   navigable    │
 /// └──────────────────────┘ └────────────────┘
 /// ┌───────────────────────────────────────┐
-/// │ lecteur musique     [nettoyage][miroir]│
+/// │ lecteur musique              [miroir]│
 /// └───────────────────────────────────────┘
 /// Ce qui séparait ces trois blocs était un filet vertical et un filet
 /// horizontal ; ce sont maintenant des tuiles de verre distinctes. Un trait dit
 /// « ça s'arrête ici » ; une tuile dit « ceci est un objet » — et c'est la
 /// grammaire du système, du Centre de contrôle aux réglages.
 /// La loutre reste à gauche de la carte et sert d'indicateur vivant façon
-/// RunCat : nage = musique, halètement = RAM saturée, chiffon = nettoyage…
+/// RunCat : nage = musique, halètement = RAM saturée, casque = Pomodoro…
 ///
 /// Les quatre indicateurs passent par `OtterStatRow` : icône alignée sur la
 /// même colonne, libellé secondaire, valeur à droite. Avant, chacun était écrit
@@ -27,7 +27,6 @@ struct OtterStatusPanel: View {
     @ObservedObject var nowPlaying: AppleScriptNowPlaying
     @ObservedObject var memory: MemoryMonitor
     let showBattery: Bool
-    let onToggleCleanup: () -> Void
     let onOpenMirror: () -> Void
     /// Clic sur un jour du mini calendrier : bascule sur l'onglet Agenda,
     /// déjà positionné sur ce jour.
@@ -48,7 +47,7 @@ struct OtterStatusPanel: View {
     }
 
     private var hasBottomRow: Bool {
-        shows(.music) || shows(.shortcuts) || shows(.cleanup) || showsMirrorButton
+        shows(.music) || shows(.shortcuts) || showsMirrorButton
     }
 
     /// Le miroir a déjà son onglet en haut : le bouton de l'accueil ferait
@@ -96,14 +95,6 @@ struct OtterStatusPanel: View {
                                 store: QuickShortcutStore.shared,
                                 onShowAll: onShowAllShortcuts,
                                 onAdd: onAddShortcuts
-                            )
-                        }
-                        if shows(.cleanup) {
-                            OtterIconButton(
-                                icon: "keyboard",
-                                emoji: "🧹",
-                                help: "Verrouiller le clavier pour nettoyer",
-                                action: onToggleCleanup
                             )
                         }
                         if showsMirrorButton {

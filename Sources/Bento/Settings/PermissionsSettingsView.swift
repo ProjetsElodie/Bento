@@ -102,7 +102,7 @@ private struct PermissionRow: View {
 
 /// Les accès que l'app peut demander, avec leur panneau des Réglages Système.
 enum Permission: String, CaseIterable, Identifiable {
-    case accessibility, inputMonitoring, calendars, reminders, camera, automation, loginItems
+    case accessibility, calendars, camera, automation, loginItems
 
     enum Status { case granted, denied, notAsked, unknown }
 
@@ -111,9 +111,7 @@ enum Permission: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .accessibility: return "Accessibilité"
-        case .inputMonitoring: return "Surveillance des saisies"
         case .calendars: return "Calendriers"
-        case .reminders: return "Rappels"
         case .camera: return "Caméra"
         case .automation: return "Automatisation"
         case .loginItems: return "Ouverture au démarrage"
@@ -123,9 +121,7 @@ enum Permission: String, CaseIterable, Identifiable {
     var icon: String {
         switch self {
         case .accessibility: return "accessibility"
-        case .inputMonitoring: return "keyboard"
         case .calendars: return "calendar"
-        case .reminders: return "checklist"
         case .camera: return "camera"
         case .automation: return "gearshape.2"
         case .loginItems: return "power"
@@ -135,9 +131,7 @@ enum Permission: String, CaseIterable, Identifiable {
     var purpose: String {
         switch self {
         case .accessibility: return "Coller depuis l'historique du presse-papier, masquer les clés pendant le Live, afficher les touches, titres de pages dans le Moniteur."
-        case .inputMonitoring: return "Verrouiller le clavier pour le nettoyer (avec l'Accessibilité)."
         case .calendars: return "Agenda et prochain rendez-vous de l'accueil."
-        case .reminders: return "Rappels à cocher depuis l'agenda."
         case .camera: return "Le miroir."
         case .automation: return "Lire et piloter Spotify ou Musique, bouton « Redémarrer » du Moniteur. Coche Spotify, Musique et Événements Système sous Bento."
         case .loginItems: return "Lancer Bento à l'ouverture de session (Réglages › Général)."
@@ -156,9 +150,7 @@ enum Permission: String, CaseIterable, Identifiable {
         let anchor: String
         switch self {
         case .accessibility: anchor = "Privacy_Accessibility"
-        case .inputMonitoring: anchor = "Privacy_ListenEvent"
         case .calendars: anchor = "Privacy_Calendars"
-        case .reminders: anchor = "Privacy_Reminders"
         case .camera: anchor = "Privacy_Camera"
         case .automation: anchor = "Privacy_Automation"
         case .loginItems:
@@ -168,11 +160,10 @@ enum Permission: String, CaseIterable, Identifiable {
     }
 
     func openSettings() {
-        // Pour ces deux-là, la demande système ajoute d'abord Bento à la
+        // Pour l'Accessibilité, la demande système ajoute d'abord Bento à la
         // liste : sinon l'utilisateur ouvre le panneau et ne l'y trouve pas.
         switch self {
         case .accessibility: _ = Paster.ensureAccessibility()
-        case .inputMonitoring: _ = CGRequestListenEventAccess()
         default: break
         }
         if let url = settingsURL { NSWorkspace.shared.open(url) }
@@ -182,12 +173,8 @@ enum Permission: String, CaseIterable, Identifiable {
         switch self {
         case .accessibility:
             return Paster.hasAccessibility ? .granted : .denied
-        case .inputMonitoring:
-            return CGPreflightListenEventAccess() ? .granted : .denied
         case .calendars:
             return Self.status(EKEventStore.authorizationStatus(for: .event))
-        case .reminders:
-            return Self.status(EKEventStore.authorizationStatus(for: .reminder))
         case .camera:
             switch AVCaptureDevice.authorizationStatus(for: .video) {
             case .authorized: return .granted

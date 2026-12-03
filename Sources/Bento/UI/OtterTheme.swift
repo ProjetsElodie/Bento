@@ -350,12 +350,12 @@ struct OtterStatRow<Trailing: View>: View {
     }
 }
 
-/// Petit bouton rond posé sur le verre (nettoyage, miroir…).
+/// Petit bouton rond posé sur le verre (miroir…).
 struct OtterIconButton: View {
     let icon: String
     var tint: Color = Otter.textPrimary
     /// Emoji à la place du symbole, quand aucun symbole système ne convient
-    /// (le balai du nettoyage : il n'y en a pas dans SF Symbols).
+    /// dans SF Symbols.
     var emoji: String? = nil
     let help: String
     let action: () -> Void
