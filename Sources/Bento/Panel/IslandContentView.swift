@@ -108,6 +108,8 @@ struct IslandContentView: View {
             MusicPanel(provider: viewModel.nowPlaying, volume: viewModel.volume)
         case .agenda:
             AgendaPanel(calendar: viewModel.calendar)
+        case .memos:
+            MemosPanel(store: viewModel.memos)
         case .shelf:
             ShelfPanel(shelf: viewModel.shelf)
         case .clipboard:

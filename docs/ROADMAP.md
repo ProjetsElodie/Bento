@@ -25,7 +25,8 @@ Chaque feature demandée, son état, et comment on l'aborde. Un module = un doss
 | Feature | Approche | État |
 |---|---|---|
 | 📆 Calendrier | EventKit, `EKEventStore`, prochains évènements (24 h) dans l'onglet Agenda | ✅ `CalendarProvider` |
-| ☑️ Rappels | EventKit rappels dans l'onglet Agenda | retiré : un autre système viendra (Notion ?) |
+| ☑️ Rappels | EventKit rappels dans l'onglet Agenda | retiré, remplacé par le Pense-bête |
+| 🔔 Pense-bête | Notes à cocher, réveil facultatif (son, notification, mascotte), `memos.json` | ✅ `MemoStore` / `MemosPanel` |
 | 📚 Shelf + AirDrop | Onglet Étagère : dépôt drag & drop, re-glisser, `NSSharingService` .sendViaAirDrop | ✅ `ShelfModel` / `ShelfPanel` |
 
 ## Milestone 4 — Interaction et écran

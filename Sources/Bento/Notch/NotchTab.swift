@@ -15,6 +15,7 @@ enum NotchTab: String, CaseIterable, Identifiable {
     case monitor
     case music
     case agenda
+    case memos
     case shelf
     case mirror
     case shortcuts
@@ -28,6 +29,7 @@ enum NotchTab: String, CaseIterable, Identifiable {
         case .monitor: return "gauge.with.dots.needle.50percent"
         case .music: return "music.note"
         case .agenda: return "calendar"
+        case .memos: return "checklist"
         case .shelf: return "tray.full.fill"
         case .clipboard: return "doc.on.clipboard"
         case .mirror: return "camera.fill"
@@ -43,6 +45,7 @@ enum NotchTab: String, CaseIterable, Identifiable {
         case .monitor: return "Moniteur"
         case .music: return "Musique"
         case .agenda: return "Agenda"
+        case .memos: return "Pense-bête"
         case .shelf: return "Étagère"
         case .clipboard: return "Presse-papier"
         case .mirror: return "Miroir"
