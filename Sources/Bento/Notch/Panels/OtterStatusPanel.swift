@@ -26,6 +26,8 @@ struct OtterStatusPanel: View {
     @ObservedObject var calendar: CalendarProvider
     @ObservedObject var nowPlaying: AppleScriptNowPlaying
     @ObservedObject var memory: MemoryMonitor
+    /// Réveils posés sur le prochain rendez-vous.
+    let memos: MemoStore
     let showBattery: Bool
     let onOpenMirror: () -> Void
     /// Clic sur un jour du mini calendrier : bascule sur l'onglet Agenda,
@@ -203,25 +205,22 @@ struct OtterStatusPanel: View {
         return battery.percentage <= 15 ? Otter.danger : Otter.textPrimary
     }
 
-    /// Prochain évènement du jour, cliquable s'il a un lien de visio.
+    /// Prochain évènement du jour. Un clic ouvre le menu du réveil (et de
+    /// la visio, s'il y a un lien).
     private func nextEventRow(_ event: AgendaEvent) -> some View {
         let hasCall = event.meetingURL != nil
-        let content = OtterStatRow(
-            icon: hasCall ? "video.fill" : "calendar",
-            iconTint: hasCall ? Otter.accent : event.color,
-            label: event.title
-        ) {
-            Text(event.timeText)
-                .font(.otterMeta)
-                .foregroundStyle(Otter.textSecondary)
-        }
-        return Group {
-            if let url = event.meetingURL {
-                Button { NSWorkspace.shared.open(url) } label: { content.contentShape(Rectangle()) }
-                    .buttonStyle(.plain)
-                    .help("Rejoindre la visio")
-            } else {
-                content
+        return EventAlarmMenu(event: event, store: memos) {
+            OtterStatRow(
+                icon: hasCall ? "video.fill" : "calendar",
+                iconTint: hasCall ? Otter.accent : event.color,
+                label: event.title
+            ) {
+                HStack(spacing: 3) {
+                    EventAlarmBadge(event: event, store: memos)
+                    Text(event.timeText)
+                        .font(.otterMeta)
+                        .foregroundStyle(Otter.textSecondary)
+                }
             }
         }
     }

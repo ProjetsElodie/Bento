@@ -120,13 +120,14 @@ enum RenderCard {
         let calendar = CalendarProvider()
         let nowPlaying = AppleScriptNowPlaying()
         let memory = MemoryMonitor()
+        let memos = MemoStore()
         memory.start() // relevé mémoire : aucune permission
 
         snapshot(
             card(tab: .home) {
                 OtterStatusPanel(
                     battery: battery, pomodoro: pomodoro, calendar: calendar,
-                    nowPlaying: nowPlaying, memory: memory, showBattery: true,
+                    nowPlaying: nowPlaying, memory: memory, memos: memos, showBattery: true,
                     onOpenMirror: {}, onOpenAgenda: {}
                 )
             },
@@ -142,7 +143,7 @@ enum RenderCard {
         )
 
         snapshot(
-            card(tab: .agenda) { AgendaPanel(calendar: calendar) },
+            card(tab: .agenda) { AgendaPanel(calendar: calendar, memos: memos) },
             to: "\(dir)/card-agenda.png"
         )
 
