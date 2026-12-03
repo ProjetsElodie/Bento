@@ -13,6 +13,9 @@ struct AgendaEvent: Identifiable {
 
     var color: Color { cgColor.map { Color($0) } ?? .blue }
     var timeText: String { AgendaFormat.time.string(from: start) }
+    /// Identifie UNE occurrence : un évènement répété garde le même
+    /// identifiant d'une fois sur l'autre, l'heure de début les distingue.
+    var alarmKey: String { "\(id)@\(Int(start.timeIntervalSince1970))" }
 }
 
 /// Accès EventKit aux évènements (24 h).

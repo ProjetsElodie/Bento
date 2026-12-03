@@ -6,6 +6,8 @@ import AppKit
 /// glissante rechargée par le provider).
 struct AgendaPanel: View {
     @ObservedObject var calendar: CalendarProvider
+    /// Réveils posés sur les rendez-vous.
+    let memos: MemoStore
 
     var body: some View {
         Group {
@@ -151,19 +153,13 @@ struct AgendaPanel: View {
                 .foregroundStyle(Otter.textPrimary)
                 .lineLimit(1)
             Spacer(minLength: 6)
+            EventAlarmBadge(event: event, store: memos)
             Text(event.timeText)
                 .font(.otterMeta)
                 .foregroundStyle(Otter.textSecondary)
         }
 
-        return Group {
-            if let url = event.meetingURL {
-                Button { NSWorkspace.shared.open(url) } label: { content.contentShape(Rectangle()) }
-                    .buttonStyle(.plain)
-                    .help("Rejoindre la visio")
-            } else {
-                content
-            }
-        }
+        // Un clic : réveil avant le rendez-vous, ou visio s'il y a un lien.
+        return EventAlarmMenu(event: event, store: memos) { content }
     }
 }

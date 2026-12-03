@@ -98,6 +98,7 @@ struct IslandContentView: View {
                 calendar: viewModel.calendar,
                 nowPlaying: viewModel.nowPlaying,
                 memory: viewModel.memory,
+                memos: viewModel.memos,
                 showBattery: settings.showBattery,
                 onOpenMirror: { viewModel.selectedTab = .mirror },
                 onOpenAgenda: { viewModel.selectedTab = .agenda },
@@ -107,7 +108,7 @@ struct IslandContentView: View {
         case .music:
             MusicPanel(provider: viewModel.nowPlaying, volume: viewModel.volume)
         case .agenda:
-            AgendaPanel(calendar: viewModel.calendar)
+            AgendaPanel(calendar: viewModel.calendar, memos: viewModel.memos)
         case .memos:
             MemosPanel(store: viewModel.memos)
         case .shelf:

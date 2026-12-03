@@ -12,6 +12,9 @@ struct Memo: Codable, Identifiable, Equatable {
     var done = false
     /// Le réveil a déjà sonné : on ne le rejoue pas au relancement.
     var rang = false
+    /// Rendez-vous de l'agenda auquel ce réveil est lié (voir
+    /// `AgendaEvent.alarmKey`). `nil` pour une note écrite à la main.
+    var eventKey: String?
 
     /// Réveil encore à venir (ni sonné, ni coché).
     var hasPendingAlarm: Bool { alarm != nil && !rang && !done }
@@ -75,6 +78,32 @@ final class MemoStore: ObservableObject {
     }
 
     var hasDone: Bool { memos.contains(where: \.done) }
+
+    // MARK: Réveils de rendez-vous
+
+    /// Réveil déjà réglé pour ce rendez-vous, s'il y en a un.
+    func alarm(for event: AgendaEvent) -> Memo? {
+        memos.first { $0.eventKey == event.alarmKey && !$0.done }
+    }
+
+    /// Règle (ou remplace) le réveil d'un rendez-vous, `minutesBefore` avant
+    /// son début. Rien si cette heure est déjà passée.
+    func setAlarm(for event: AgendaEvent, minutesBefore: Int) {
+        let date = event.start.addingTimeInterval(TimeInterval(-minutesBefore * 60))
+        guard date > Date() else { return }
+        memos.removeAll { $0.eventKey == event.alarmKey }
+        let time = event.start.formatted(date: .omitted, time: .shortened)
+        var memo = Memo(text: "\(event.title) à \(time)", alarm: date)
+        memo.eventKey = event.alarmKey
+        memos.insert(memo, at: 0)
+        notifications.requestAuthorization()
+        changed()
+    }
+
+    func removeAlarm(for event: AgendaEvent) {
+        memos.removeAll { $0.eventKey == event.alarmKey }
+        changed()
+    }
 
     /// Prochaine occurrence de l'heure choisie : aujourd'hui si elle n'est pas
     /// encore passée, sinon demain.
