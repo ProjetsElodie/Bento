@@ -40,8 +40,7 @@ targets:
         INFOPLIST_KEY_NSHumanReadableCopyright: "Copyright © 2026 ProjetsElodie. D'après OtterIsland, © 2026 Otterwise Solutions."
         INFOPLIST_KEY_CFBundleDisplayName: Bento
         INFOPLIST_KEY_NSCalendarsUsageDescription: "Bento affiche tes évènements à venir dans son onglet Agenda."
-        INFOPLIST_KEY_NSCameraUsageDescription: "Bento utilise la caméra pour le mode miroir."
-        INFOPLIST_KEY_NSAppleEventsUsageDescription: "Bento lit l'état de lecture de Spotify et Apple Music pour afficher le morceau en cours."
+        INFOPLIST_KEY_NSAppleEventsUsageDescription: "Bento demande à Événements Système de redémarrer le Mac quand tu cliques « Redémarrer » dans le Moniteur."
         INFOPLIST_KEY_LSMinimumSystemVersion: "14.0"
         COMBINE_HIDPI_IMAGES: true
     scheme: {}

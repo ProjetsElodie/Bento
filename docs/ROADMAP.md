@@ -17,7 +17,7 @@ Chaque feature demandée, son état, et comment on l'aborde. Un module = un doss
 
 | Feature | Approche | Piège connu |
 |---|---|---|
-| 🎧 Playback live activity | Now Playing | ✅ titre/artiste/état, contrôles, **pochette d'album** (téléchargée) et **barre de progression** interpolée (AppleScript Spotify + Apple Music). Reste: pochette Apple Music (URL indispo en AppleScript), affichage état pause, secours `MediaRemote`. |
+| 🎧 Playback live activity | Now Playing | retiré : Bento n'a plus d'onglet Musique. |
 | 🎚️💡⌨️ HUD système (volume, luminosité, clavier) | Intercepter les touches média, masquer le HUD natif, redessiner dans l'encoche | Masquer le HUD Apple demande de tuer/relancer `OSDUIHelper` ou d'utiliser un overlay par-dessus. Gestion des touches via `CGEventTap` (demande accessibilité). |
 
 ## Milestone 3 — Productivité
@@ -28,6 +28,7 @@ Chaque feature demandée, son état, et comment on l'aborde. Un module = un doss
 | ☑️ Rappels | EventKit rappels dans l'onglet Agenda | retiré, remplacé par le Pense-bête |
 | 🔔 Pense-bête | Notes à cocher, réveil facultatif (son, notification, mascotte), `memos.json` | ✅ `MemoStore` / `MemosPanel` |
 | ⏰ Réveil de rendez-vous | Clic sur un RDV (accueil, Agenda) : réveil 15 min avant par défaut, autres délais, lien visio | ✅ `EventAlarmMenu` |
+| 🎂 Anniversaire | Date dans Réglages › Général ; le jour J : danse, chapeau, confettis, petit mot, notification du matin | ✅ `Birthday` / humeur `.birthday` |
 | 📚 Shelf + AirDrop | Onglet Étagère : dépôt drag & drop, re-glisser, `NSSharingService` .sendViaAirDrop | ✅ `ShelfModel` / `ShelfPanel` |
 
 ## Milestone 4 — Interaction et écran
@@ -36,9 +37,9 @@ Chaque feature demandée, son état, et comment on l'aborde. Un module = un doss
 |---|---|---|
 | 👆🏻 Gestes | Molette au-dessus de l'encoche pour ouvrir/fermer | retiré avec l'encoche |
 | 🖥️ Tailles d'encoche fines | Réglages largeur + débordement par écran | retiré avec l'encoche |
-| 📷 Miroir | `AVCaptureSession` + preview layer dans l'onglet Miroir | ✅ `MirrorPanel` |
+| 📷 Miroir | `AVCaptureSession` + preview layer dans l'onglet Miroir | retiré (plus d'accès caméra) |
 | 🔋 Charge détaillée | Onglet Batterie du Moniteur : temps restant, capacité maximale, cycles, état, chargeur (IOKit `AppleSmartBattery` + `system_profiler`) ; alerte dans le diagnostic sous 80 % | ✅ `BatteryHealth` / `MonitorBatteryView` |
-| 🎚️ HUD volume | CoreAudio, HUD sous l'encoche | retiré avec l'encoche (macOS a le sien) ; `VolumeMonitor` sert encore au curseur de l'onglet Musique |
+| 🎚️ HUD volume | CoreAudio, HUD sous l'encoche | retiré avec l'encoche (macOS a le sien) ; `VolumeMonitor` retiré avec l'onglet Musique |
 | 🚀 Lancement au démarrage | `SMAppService` | ✅ `LaunchAtLogin` |
 | 🍅 Pomodoro + actions vibe | Minuteur focus, lancer Claude Code | ✅ `PomodoroTimer` / `QuickActions` |
 | 📋 Presse-papier | Historique texte/image, raccourci global (Cmd+Shift+V par défaut), collage auto, **persistance disque** | ✅ `ClipboardManager` / `HotKey` / `Paster` / `Persistence` |
@@ -51,7 +52,7 @@ Chaque feature demandée, son état, et comment on l'aborde. Un module = un doss
 | Humeurs de la loutre | ✅ fait: idle/happy/curious/playful/swimming/worried/sleepy, expressions, respiration, queue animée, pose de nage dédiée. Effets: Zzz endormie, étincelles curieuse, bulles en nage, gouttes de stress. |
 | Réactions Claude Code | ✅ fait: elle lance un coquillage 🐚 quand tu approuves une action. |
 | Batterie faible | ✅ fait: sous 15% et débranchée, elle se planque et tremble (mood `worried`). |
-| Nage sur la musique | ✅ fait: `AppleScriptNowPlaying` détecte Spotify/Music, la loutre passe en pose de nage. |
+| Nage sur la musique | retiré avec l'onglet Musique (la danse reste pour l'anniversaire). |
 | Actions rapides vibe coder | Raccourcis: lancer Claude Code, coller le presse-papier vers un prompt, timer pomodoro, snippet launcher |
 | Réactions Claude Code | La loutre apporte physiquement la carte de demande, animation dédiée |
 | Animations compactes | ✅ fait: loutre de 30 pt dans la rangée des onglets (plus de colonne de 56 pt), tous les déplacements et effets proportionnels à sa taille (`OtterScene.u`, `fs`, polices ≥ 7 pt). |

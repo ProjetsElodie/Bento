@@ -15,6 +15,10 @@ final class NotchViewModel: ObservableObject {
     /// Pendant le Live, un onglet affiché « par-dessus » la barre d'outils —
     /// le presse-papier ouvert par son raccourci. Effacé à la fermeture.
     @Published var liveDetour: NotchTab?
+    /// C'est le jour J (ou l'aperçu « Voir la fête » des Réglages).
+    @Published private(set) var isBirthday = false
+    /// Le petit mot d'anniversaire est affiché sur l'accueil.
+    @Published private(set) var birthdayBannerVisible = false
 
     /// Taille du panneau. Partagée entre la vue et le contrôleur, qui pose la
     /// fenêtre : les deux DOIVENT voir la même géométrie.
@@ -36,12 +40,10 @@ final class NotchViewModel: ObservableObject {
     let live: LiveController
     let battery = BatteryMonitor()
     let inbox = ClaudeCodeInbox()
-    let nowPlaying = AppleScriptNowPlaying()
     let calendar = CalendarProvider()
     let shelf = ShelfModel()
     /// Notes à cocher et réveils de l'onglet Pense-bête.
     let memos = MemoStore()
-    let volume = VolumeMonitor()
     /// Construit dans `init` : il lit ses durées dans les réglages.
     let pomodoro: PomodoroTimer
     let clipboard = ClipboardManager()
@@ -70,6 +72,11 @@ final class NotchViewModel: ObservableObject {
     private var sleepTimer: Timer?
     private var isSleepy = false
     private var cancellables = Set<AnyCancellable>()
+    /// Vérifie une fois par minute si l'on a changé de jour (minuit, réveil
+    /// du Mac) : l'anniversaire commence et finit tout seul.
+    private var birthdayTimer: Timer?
+    /// Fin de l'aperçu « Voir la fête ».
+    private var birthdayPreviewUntil: Date?
 
     init(settings: OtterSettings) {
         self.settings = settings
@@ -87,11 +94,7 @@ final class NotchViewModel: ObservableObject {
             .filter { $0 || $1 }
             .sink { [weak self] _, _ in self?.inbox.start() }
             .store(in: &cancellables)
-        if settings.musicFollow {
-            nowPlaying.start()
-        }
         calendar.start()
-        volume.start()
         memory.start()
         if settings.clipboardEnabled {
             clipboard.start()
@@ -119,13 +122,9 @@ final class NotchViewModel: ObservableObject {
         wireMood()
         wireCelebrations()
         wireMemos()
+        wireBirthday()
         wireInboxBadge()
         wireScreenshot()
-
-        // Rafraîchit la vue quand le morceau change (même si l'humeur ne bouge pas).
-        nowPlaying.objectWillChange
-            .sink { [weak self] in self?.objectWillChange.send() }
-            .store(in: &cancellables)
 
 
         // L'île change de taille et de contenu avec le Live : elle doit
@@ -163,16 +162,6 @@ final class NotchViewModel: ObservableObject {
             .store(in: &cancellables)
     }
 
-    /// Fenêtre Miroir, créée à la première ouverture.
-    private lazy var mirrorWindow = MirrorWindowController(settings: settings)
-
-    /// Ouvre le miroir en grand, pour se préparer avant une visio ;
-    /// `withEffects` affiche aussi les effets vidéo de macOS (fond, Portrait…).
-    func openMirrorWindow(withEffects: Bool) {
-        setExpanded(false)
-        mirrorWindow.show(withEffects: withEffects)
-    }
-
     /// Tokens et sessions des assistants IA suivis (onglet IA).
     let aiUsage: AIUsageMonitor
 
@@ -196,8 +185,8 @@ final class NotchViewModel: ObservableObject {
             inbox.$requests.map { !$0.isEmpty }.removeDuplicates(),
             $isExpanded
         )
-        core.combineLatest(nowPlaying.$current)
-            .sink { [weak self] _, _ in
+        core
+            .sink { [weak self] _ in
                 guard let self else { return }
                 self.resetSleepTimer()
                 self.recomputeMood()
@@ -205,19 +194,13 @@ final class NotchViewModel: ObservableObject {
             .store(in: &cancellables)
     }
 
-    /// Branche le Pomodoro sur le reste du monde : Concentration système,
-    /// musique, humeur de la loutre. Le minuteur ne connaît aucun de ces
+    /// Branche le Pomodoro sur le reste du monde : Concentration système et
+    /// humeur de la loutre. Le minuteur ne connaît aucun de ces
     /// modules — il se contente de dire « ça commence » et « ça se termine ».
     private func wirePomodoro() {
         pomodoro.onWorkStart = { [weak self] in
             guard let self else { return }
             FocusMode.trigger(self.settings.pomodoroFocusShortcutOn)
-            // Couper la musique fait partie de « se mettre au travail » pour
-            // certains, pas pour tous : d'où le réglage. On ne coupe que si ça
-            // joue vraiment, sinon la bascule play/pause RELANCERAIT la lecture.
-            if self.settings.pomodoroPauseMusic, self.nowPlaying.current?.isPlaying == true {
-                self.nowPlaying.togglePlayPause()
-            }
             self.recomputeMood()
         }
         pomodoro.onWorkEnd = { [weak self] completed in
@@ -256,6 +239,86 @@ final class NotchViewModel: ObservableObject {
             self.selectedTab = .memos
             self.setExpanded(true)
         }
+    }
+
+    // MARK: Anniversaire
+
+    private func wireBirthday() {
+        checkBirthday()
+        let timer = Timer(timeInterval: 60, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.checkBirthday() }
+        }
+        timer.tolerance = 10
+        RunLoop.main.add(timer, forMode: .common)
+        birthdayTimer = timer
+        Publishers.CombineLatest(settings.$birthdayMonth, settings.$birthdayDay)
+            .dropFirst()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _, _ in self?.checkBirthday() }
+            .store(in: &cancellables)
+        NotificationCenter.default.publisher(for: .bentoBirthdayPreview)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in self?.previewBirthday() }
+            .store(in: &cancellables)
+    }
+
+    private enum BirthdayKeys {
+        /// Jour (« 2026-12-03 ») de la dernière notification envoyée : une
+        /// seule le jour J. Par jour et pas par an : une date réglée par
+        /// erreur sur aujourd'hui ne prive pas du vrai jour.
+        static let notifiedDay = "birthdayNotifiedDay"
+        /// Jour où le petit mot a été rangé.
+        static let dismissedDay = "birthdayBannerDismissedDay"
+    }
+
+    private static func dayStamp(_ date: Date) -> String {
+        let parts = Calendar.current.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+    }
+
+    private func checkBirthday() {
+        let now = Date()
+        let calendar = Calendar.current
+        let year = calendar.component(.year, from: now)
+        let defaults = UserDefaults.standard
+        let today = settings.isBirthday(on: now)
+        let previewing = (birthdayPreviewUntil ?? .distantPast) > now
+
+        let stamp = Self.dayStamp(now)
+        if today, calendar.component(.hour, from: now) >= Birthday.morningHour,
+           defaults.string(forKey: BirthdayKeys.notifiedDay) != stamp {
+            defaults.set(stamp, forKey: BirthdayKeys.notifiedDay)
+            BirthdayNotifications.post(name: settings.displayFirstName, year: year)
+        }
+
+        let active = today || previewing
+        if active != isBirthday {
+            isBirthday = active
+            recomputeMood()
+        }
+        let dismissed = defaults.string(forKey: BirthdayKeys.dismissedDay) == stamp
+        birthdayBannerVisible = previewing || (today && !dismissed)
+    }
+
+    /// « Voir la fête » : 15 secondes d'anniversaire, panneau ouvert sur
+    /// l'accueil, sans toucher à la notification ni au petit mot du vrai jour.
+    func previewBirthday() {
+        birthdayPreviewUntil = Date().addingTimeInterval(15)
+        checkBirthday()
+        selectedTab = .home
+        setExpanded(true)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 15.5) { [weak self] in
+            self?.birthdayPreviewUntil = nil
+            self?.checkBirthday()
+        }
+    }
+
+    /// La croix du petit mot : rangé pour la journée.
+    func dismissBirthdayBanner() {
+        if (birthdayPreviewUntil ?? .distantPast) <= Date() {
+            UserDefaults.standard.set(Self.dayStamp(Date()), forKey: BirthdayKeys.dismissedDay)
+        }
+        birthdayBannerVisible = false
     }
 
     /// Une approbation d'action Claude Code déclenche la petite fête.
@@ -350,11 +413,10 @@ final class NotchViewModel: ObservableObject {
     /// Ordre de priorité, du plus urgent au plus ambiant. Les ALERTES passent
     /// devant tout : une batterie à 8 % doit se voir même en pleine session de
     /// concentration. Vient ensuite ce que l'utilisateur a explicitement lancé
-    /// (Pomodoro), puis ce qui approche (un RDV), puis l'ambiance (musique,
-    /// charge, nuit, inactivité).
+    /// (Pomodoro), puis ce qui approche (un RDV), puis l'ambiance (charge,
+    /// nuit, inactivité).
     private func recomputeMood() {
         let lowBattery = battery.percentage <= lowBatteryThreshold && !battery.isCharging
-        let musicPlaying = settings.musicFollow && (nowPlaying.current?.isPlaying ?? false)
 
         let mood: OtterMood
         if inbox.pending != nil {
@@ -371,11 +433,9 @@ final class NotchViewModel: ObservableObject {
             mood = .focused
         } else if meetingIsImminent {
             mood = .meetingSoon
-        } else if musicPlaying {
-            // Avant l'île ouverte : la loutre ne se voit QUE dans l'île
-            // ouverte. Si « ouverte → elle joue » passait devant, on ne la
-            // voyait jamais nager.
-            mood = .swimming
+        } else if isBirthday {
+            // Toute la journée, sauf alerte ou rendez-vous imminent.
+            mood = .birthday
         } else if isExpanded {
             mood = .playful
         } else if battery.isCharging {

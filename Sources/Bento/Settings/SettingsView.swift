@@ -126,6 +126,55 @@ struct SettingsView: View {
                 }
             }
 
+            Section {
+                Toggle("Fêter mon anniversaire", isOn: Binding(
+                    get: { settings.birthdayMonth > 0 },
+                    set: { on in
+                        if on {
+                            // 1er janvier, pas aujourd'hui : sinon la fête
+                            // démarrerait avant qu'on ait choisi sa vraie date.
+                            settings.birthdayMonth = 1
+                            settings.birthdayDay = 1
+                            BirthdayNotifications.requestAuthorization()
+                        } else {
+                            settings.birthdayMonth = 0
+                            settings.birthdayDay = 0
+                        }
+                    }
+                ))
+                if settings.birthdayMonth > 0 {
+                    LabeledContent("Date") {
+                        HStack(spacing: 6) {
+                            Picker("Jour", selection: $settings.birthdayDay) {
+                                ForEach(1...Birthday.daysIn(month: settings.birthdayMonth), id: \.self) { day in
+                                    Text("\(day)").tag(day)
+                                }
+                            }
+                            .labelsHidden()
+                            .fixedSize()
+                            Picker("Mois", selection: $settings.birthdayMonth) {
+                                ForEach(1...12, id: \.self) { month in
+                                    Text(Birthday.monthName(month)).tag(month)
+                                }
+                            }
+                            .labelsHidden()
+                            .fixedSize()
+                        }
+                    }
+                    .onChange(of: settings.birthdayMonth) { _, month in
+                        settings.birthdayDay = min(settings.birthdayDay, Birthday.daysIn(month: month))
+                    }
+                    TextField("Prénom", text: $settings.firstName, prompt: Text(settings.displayFirstName))
+                    Button("Voir la fête") {
+                        NotificationCenter.default.post(name: .bentoBirthdayPreview, object: nil)
+                    }
+                }
+            } header: {
+                Text("Anniversaire")
+            } footer: {
+                caption("Le jour J, la mascotte danse avec un chapeau de fête, des confettis tombent et un petit mot t'attend dans le panneau. Une notification te le souhaite le matin. La date reste sur ton Mac, sans l'année. « Voir la fête » la montre quelques secondes, pour essayer.")
+            }
+
 
         }
         .formStyle(.grouped)

@@ -6,13 +6,13 @@ enum OtterMood: String {
     case happy    // en charge, contente
     case curious  // une demande Claude Code arrive
     case playful  // l'utilisateur ouvre l'encoche
-    case swimming // musique en cours : elle danse
     case worried    // batterie faible, elle se cache derrière un mur
     case sleepy     // inactivité prolongée
     case overloaded // pression mémoire : la RAM sature, elle s'essouffle
     case focused    // Pomodoro en cours : casque sur les oreilles, elle bosse
     case meetingSoon // un RDV commence dans moins de 5 min : elle regarde l'heure
     case night       // il fait nuit et rien ne se passe : allongée sous la lune
+    case birthday    // jour d'anniversaire : chapeau de fête, danse et confettis
 
     /// Pose dessinée associée.
     var pose: MascotPose {
@@ -21,13 +21,13 @@ enum OtterMood: String {
         case .happy: return .contente
         case .curious: return .surprise
         case .playful: return .salut
-        case .swimming: return .danse
         case .worried: return .cachee
         case .sleepy: return .somnole
         case .overloaded: return .stress
         case .focused: return .concentree
         case .meetingSoon: return .interroge
         case .night: return .allongee
+        case .birthday: return .danse
         }
     }
 
@@ -38,13 +38,13 @@ enum OtterMood: String {
         case .happy: return 0.9
         case .curious: return 0.6
         case .playful: return 1.0
-        case .swimming: return 1.2
         case .worried: return 0.5
         case .sleepy: return 2.8
         case .overloaded: return 0.35 // respiration courte : elle halète
         case .focused: return 2.4     // ample et régulière : elle est posée
         case .meetingSoon: return 0.7 // un peu pressée
         case .night: return 3.2       // encore plus lente que sleepy
+        case .birthday: return 0.8    // entraînante
         }
     }
 }

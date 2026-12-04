@@ -1,8 +1,7 @@
 import SwiftUI
 
 /// Page « Fonctionnalités » : ce que l'île affiche, et dans quel ordre.
-/// Onglets (visibles, ordre), éléments de l'accueil, options de l'onglet
-/// Musique, bulle de volume, loutre…
+/// Onglets (visibles, ordre), éléments de l'accueil, loutre…
 struct FeaturesSettingsView: View {
     @EnvironmentObject var settings: OtterSettings
 
@@ -31,21 +30,6 @@ struct FeaturesSettingsView: View {
                 Text("Accueil")
             } footer: {
                 caption("Ce qui s'affiche sur l'onglet Accueil. Un module retiré laisse sa place aux autres.")
-            }
-
-            Section("Musique") {
-                toggle("Bouton couper le son",
-                       "Coupe ou rétablit le son du Mac en un clic, à gauche des commandes de lecture.",
-                       isOn: $settings.musicShowMuteButton)
-                toggle("Curseur de volume",
-                       "Règle le volume du Mac depuis l'onglet, à côté du bouton couper le son.",
-                       isOn: $settings.musicShowVolumeSlider)
-                toggle("Bouton pour ouvrir l'app",
-                       "Ouvre Spotify ou Musique depuis l'onglet ; quand rien ne joue, propose de les lancer.",
-                       isOn: $settings.musicShowOpenApp)
-                toggle("Suivi musique (la mascotte danse)",
-                       "Lit l'état de Spotify / Apple Music. macOS demandera l'autorisation Automatisation.",
-                       isOn: $settings.musicFollow)
             }
 
             Section("Dans le panneau") {

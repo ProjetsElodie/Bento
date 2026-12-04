@@ -11,17 +11,27 @@ final class OtterSettings: ObservableObject {
         didSet { defaults.set(otterEnabled, forKey: Keys.otterEnabled) }
     }
 
+    /// Anniversaire : mois (1-12) et jour. 0 = pas de date, pas de fête.
+    /// Pas d'année : on fête le jour, on ne compte pas les bougies.
+    @Published var birthdayMonth: Int {
+        didSet { defaults.set(birthdayMonth, forKey: Keys.birthdayMonth) }
+    }
+
+    @Published var birthdayDay: Int {
+        didSet { defaults.set(birthdayDay, forKey: Keys.birthdayDay) }
+    }
+
+    /// Prénom du petit mot d'anniversaire. Vide : celui du compte macOS.
+    @Published var firstName: String {
+        didSet { defaults.set(firstName, forKey: Keys.firstName) }
+    }
+
     @Published var showBattery: Bool {
         didSet { defaults.set(showBattery, forKey: Keys.showBattery) }
     }
 
     @Published var claudeCodeInboxEnabled: Bool {
         didSet { defaults.set(claudeCodeInboxEnabled, forKey: Keys.claudeInbox) }
-    }
-
-    /// Suivi de la musique : fait nager la loutre quand un morceau joue.
-    @Published var musicFollow: Bool {
-        didSet { defaults.set(musicFollow, forKey: Keys.musicFollow) }
     }
 
     /// Historique du presse-papier accessible par raccourci.
@@ -103,31 +113,9 @@ final class OtterSettings: ObservableObject {
         didSet { defaults.set(pomodoroFocusShortcutOff, forKey: Keys.pomodoroFocusOff) }
     }
 
-    /// Met la musique en pause pendant une session de travail.
-    @Published var pomodoroPauseMusic: Bool {
-        didSet { defaults.set(pomodoroPauseMusic, forKey: Keys.pomodoroPauseMusic) }
-    }
-
     /// Son système à la fin d'une phase.
     @Published var pomodoroChime: Bool {
         didSet { defaults.set(pomodoroChime, forKey: Keys.pomodoroChime) }
-    }
-
-    /// Caméra du miroir (`AVCaptureDevice.uniqueID`). Vide = la caméra
-    /// frontale du Mac, ou à défaut la première trouvée.
-    @Published var mirrorCameraID: String {
-        didSet { defaults.set(mirrorCameraID, forKey: Keys.mirrorCameraID) }
-    }
-
-    /// Image inversée comme dans un miroir (ce que tu vois de toi), ou telle
-    /// que les autres la verront en visio.
-    @Published var mirrorFlipped: Bool {
-        didSet { defaults.set(mirrorFlipped, forKey: Keys.mirrorFlipped) }
-    }
-
-    /// Remplir le cadre (recadré) plutôt que montrer tout le champ (bandes).
-    @Published var mirrorFill: Bool {
-        didSet { defaults.set(mirrorFill, forKey: Keys.mirrorFill) }
     }
 
     // MARK: Fonctionnalités (Réglages › Fonctionnalités)
@@ -141,22 +129,6 @@ final class OtterSettings: ObservableObject {
     /// Onglets masqués de la barre de l'île.
     @Published var hiddenTabs: [String] {
         didSet { defaults.set(hiddenTabs, forKey: Keys.hiddenTabs) }
-    }
-
-    /// Onglet Musique : curseur de volume. Garde la clé de la 1.5.0, où il
-    /// allait de pair avec le bouton couper : le réglage existant est conservé.
-    @Published var musicShowVolumeSlider: Bool {
-        didSet { defaults.set(musicShowVolumeSlider, forKey: Keys.musicShowVolume) }
-    }
-
-    /// Onglet Musique : bouton couper / rétablir le son.
-    @Published var musicShowMuteButton: Bool {
-        didSet { defaults.set(musicShowMuteButton, forKey: Keys.musicShowMute) }
-    }
-
-    /// Onglet Musique : bouton pour ouvrir Spotify ou Musique.
-    @Published var musicShowOpenApp: Bool {
-        didSet { defaults.set(musicShowOpenApp, forKey: Keys.musicShowOpenApp) }
     }
 
     /// Éléments de l'accueil masqués (`HomeItem.rawValue`).
@@ -268,7 +240,6 @@ final class OtterSettings: ObservableObject {
             Keys.otterEnabled: false,
             Keys.showBattery: true,
             Keys.claudeInbox: true,
-            Keys.musicFollow: true,
             Keys.clipboardEnabled: true,
             Keys.clipboardHotKeyCode: Int(kVK_ANSI_V),
             Keys.clipboardHotKeyModifiers: Int(optionKey),
@@ -282,25 +253,17 @@ final class OtterSettings: ObservableObject {
             Keys.pomodoroAutoBreak: true,
             Keys.pomodoroFocusOn: "",
             Keys.pomodoroFocusOff: "",
-            Keys.pomodoroPauseMusic: false,
             Keys.pomodoroChime: true,
-            Keys.mirrorCameraID: "",
-            Keys.mirrorFlipped: true,
-            Keys.mirrorFill: false,
-            Keys.musicShowVolume: true,
-            Keys.musicShowMute: true,
             Keys.aiClaudeCode: false,
             Keys.aiCodex: false,
             Keys.menuBarManager: false,
             Keys.shortcutsTab: false,
             Keys.menuBarCollapseAtLaunch: true,
             Keys.menuBarAutoCollapse: 15.0,
-            Keys.musicShowOpenApp: true,
         ])
         otterEnabled = defaults.bool(forKey: Keys.otterEnabled)
         showBattery = defaults.bool(forKey: Keys.showBattery)
         claudeCodeInboxEnabled = defaults.bool(forKey: Keys.claudeInbox)
-        musicFollow = defaults.bool(forKey: Keys.musicFollow)
         clipboardEnabled = defaults.bool(forKey: Keys.clipboardEnabled)
         clipboardHotKeyCode = defaults.integer(forKey: Keys.clipboardHotKeyCode)
         clipboardHotKeyModifiers = defaults.integer(forKey: Keys.clipboardHotKeyModifiers)
@@ -314,16 +277,9 @@ final class OtterSettings: ObservableObject {
         pomodoroAutoStartBreak = defaults.bool(forKey: Keys.pomodoroAutoBreak)
         pomodoroFocusShortcutOn = defaults.string(forKey: Keys.pomodoroFocusOn) ?? ""
         pomodoroFocusShortcutOff = defaults.string(forKey: Keys.pomodoroFocusOff) ?? ""
-        pomodoroPauseMusic = defaults.bool(forKey: Keys.pomodoroPauseMusic)
         pomodoroChime = defaults.bool(forKey: Keys.pomodoroChime)
-        mirrorCameraID = defaults.string(forKey: Keys.mirrorCameraID) ?? ""
-        mirrorFlipped = defaults.bool(forKey: Keys.mirrorFlipped)
-        mirrorFill = defaults.bool(forKey: Keys.mirrorFill)
         tabOrder = defaults.stringArray(forKey: Keys.tabOrder) ?? NotchTab.allCases.map(\.rawValue)
         hiddenTabs = defaults.stringArray(forKey: Keys.hiddenTabs) ?? []
-        musicShowVolumeSlider = defaults.bool(forKey: Keys.musicShowVolume)
-        musicShowMuteButton = defaults.bool(forKey: Keys.musicShowMute)
-        musicShowOpenApp = defaults.bool(forKey: Keys.musicShowOpenApp)
         hiddenHomeItems = defaults.stringArray(forKey: Keys.hiddenHomeItems) ?? []
         aiClaudeCodeEnabled = defaults.bool(forKey: Keys.aiClaudeCode)
         aiCodexEnabled = defaults.bool(forKey: Keys.aiCodex)
@@ -332,13 +288,37 @@ final class OtterSettings: ObservableObject {
         shortcutsTabEnabled = defaults.bool(forKey: Keys.shortcutsTab)
         menuBarCollapseAtLaunch = defaults.bool(forKey: Keys.menuBarCollapseAtLaunch)
         menuBarAutoCollapseDelay = defaults.double(forKey: Keys.menuBarAutoCollapse)
+        birthdayMonth = defaults.integer(forKey: Keys.birthdayMonth)
+        birthdayDay = defaults.integer(forKey: Keys.birthdayDay)
+        firstName = defaults.string(forKey: Keys.firstName) ?? ""
+    }
+
+    /// Prénom à utiliser : celui des Réglages, sinon le premier mot du nom
+    /// du compte macOS.
+    var displayFirstName: String {
+        let typed = firstName.trimmingCharacters(in: .whitespaces)
+        if !typed.isEmpty { return typed }
+        return NSFullUserName().split(separator: " ").first.map(String.init) ?? ""
+    }
+
+    /// C'est le jour J ? (le 29 février se fête le 28 les années non
+    /// bissextiles, pour ne pas sauter trois anniversaires sur quatre).
+    func isBirthday(on date: Date = Date()) -> Bool {
+        guard birthdayMonth > 0, birthdayDay > 0 else { return false }
+        let calendar = Calendar.current
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        if parts.month == birthdayMonth && parts.day == birthdayDay { return true }
+        if birthdayMonth == 2, birthdayDay == 29, parts.month == 2, parts.day == 28,
+           let year = parts.year, !(year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)) {
+            return true
+        }
+        return false
     }
 
     private enum Keys {
         static let otterEnabled = "otterEnabled"
         static let showBattery = "showBattery"
         static let claudeInbox = "claudeCodeInboxEnabled"
-        static let musicFollow = "musicFollow"
         static let clipboardEnabled = "clipboardEnabled"
         static let clipboardHotKeyCode = "clipboardHotKeyCode"
         static let clipboardHotKeyModifiers = "clipboardHotKeyModifiers"
@@ -352,16 +332,9 @@ final class OtterSettings: ObservableObject {
         static let pomodoroAutoBreak = "pomodoroAutoStartBreak"
         static let pomodoroFocusOn = "pomodoroFocusShortcutOn"
         static let pomodoroFocusOff = "pomodoroFocusShortcutOff"
-        static let pomodoroPauseMusic = "pomodoroPauseMusic"
         static let pomodoroChime = "pomodoroChime"
-        static let mirrorCameraID = "mirrorCameraID"
-        static let mirrorFlipped = "mirrorFlipped"
-        static let mirrorFill = "mirrorFill"
         static let tabOrder = "tabOrder"
         static let hiddenTabs = "hiddenTabs"
-        static let musicShowVolume = "musicShowVolume"
-        static let musicShowMute = "musicShowMuteButton"
-        static let musicShowOpenApp = "musicShowOpenApp"
         static let hiddenHomeItems = "hiddenHomeItems"
         static let aiClaudeCode = "aiClaudeCodeEnabled"
         static let aiCodex = "aiCodexEnabled"
@@ -370,5 +343,8 @@ final class OtterSettings: ObservableObject {
         static let shortcutsTab = "shortcutsTabEnabled"
         static let menuBarCollapseAtLaunch = "menuBarCollapseAtLaunch"
         static let menuBarAutoCollapse = "menuBarAutoCollapseDelay"
+        static let birthdayMonth = "birthdayMonth"
+        static let birthdayDay = "birthdayDay"
+        static let firstName = "firstName"
     }
 }
