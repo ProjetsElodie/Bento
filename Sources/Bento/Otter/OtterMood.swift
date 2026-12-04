@@ -6,7 +6,6 @@ enum OtterMood: String {
     case happy    // en charge, contente
     case curious  // une demande Claude Code arrive
     case playful  // l'utilisateur ouvre l'encoche
-    case swimming // musique en cours : elle danse
     case worried    // batterie faible, elle se cache derrière un mur
     case sleepy     // inactivité prolongée
     case overloaded // pression mémoire : la RAM sature, elle s'essouffle
@@ -22,7 +21,6 @@ enum OtterMood: String {
         case .happy: return .contente
         case .curious: return .surprise
         case .playful: return .salut
-        case .swimming: return .danse
         case .worried: return .cachee
         case .sleepy: return .somnole
         case .overloaded: return .stress
@@ -40,7 +38,6 @@ enum OtterMood: String {
         case .happy: return 0.9
         case .curious: return 0.6
         case .playful: return 1.0
-        case .swimming: return 1.2
         case .worried: return 0.5
         case .sleepy: return 2.8
         case .overloaded: return 0.35 // respiration courte : elle halète

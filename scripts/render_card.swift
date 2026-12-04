@@ -118,7 +118,6 @@ enum RenderCard {
         let battery = BatteryMonitor()
         let pomodoro = PomodoroTimer(settings: OtterSettings())
         let calendar = CalendarProvider()
-        let nowPlaying = AppleScriptNowPlaying()
         let memory = MemoryMonitor()
         let memos = MemoStore()
         memory.start() // relevé mémoire : aucune permission
@@ -127,8 +126,8 @@ enum RenderCard {
             card(tab: .home) {
                 OtterStatusPanel(
                     battery: battery, pomodoro: pomodoro, calendar: calendar,
-                    nowPlaying: nowPlaying, memory: memory, memos: memos, showBattery: true,
-                    onOpenMirror: {}, onOpenAgenda: {}
+                    memory: memory, memos: memos, showBattery: true,
+                    onOpenAgenda: {}
                 )
             },
             to: "\(dir)/card-accueil.png"

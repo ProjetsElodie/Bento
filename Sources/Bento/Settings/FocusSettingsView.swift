@@ -3,7 +3,7 @@ import SwiftUI
 /// Onglet « Concentration » : durées du Pomodoro et ce qu'il déclenche.
 ///
 /// Le minuteur ne faisait que décompter. Cet onglet est l'endroit où on décide
-/// ce qu'une session PROVOQUE — mise en Concentration du Mac, musique coupée,
+/// ce qu'une session PROVOQUE — mise en Concentration du Mac,
 /// son de fin — parce que c'est là que se trouve la vraie valeur d'un Pomodoro :
 /// pas dans le chiffre qui descend, dans le silence qu'il installe.
 struct FocusSettingsView: View {
@@ -44,7 +44,6 @@ struct FocusSettingsView: View {
                     selection: $settings.pomodoroFocusShortcutOff
                 )
                 explanation
-                Toggle("Mettre la musique en pause", isOn: $settings.pomodoroPauseMusic)
                 Toggle("Son à la fin de chaque phase", isOn: $settings.pomodoroChime)
                 Text("Un son plutôt qu'une notification : une bannière percerait justement la Concentration que la session vient d'activer.")
                     .font(.caption)

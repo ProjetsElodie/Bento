@@ -40,12 +40,10 @@ final class NotchViewModel: ObservableObject {
     let live: LiveController
     let battery = BatteryMonitor()
     let inbox = ClaudeCodeInbox()
-    let nowPlaying = AppleScriptNowPlaying()
     let calendar = CalendarProvider()
     let shelf = ShelfModel()
     /// Notes à cocher et réveils de l'onglet Pense-bête.
     let memos = MemoStore()
-    let volume = VolumeMonitor()
     /// Construit dans `init` : il lit ses durées dans les réglages.
     let pomodoro: PomodoroTimer
     let clipboard = ClipboardManager()
@@ -96,11 +94,7 @@ final class NotchViewModel: ObservableObject {
             .filter { $0 || $1 }
             .sink { [weak self] _, _ in self?.inbox.start() }
             .store(in: &cancellables)
-        if settings.musicFollow {
-            nowPlaying.start()
-        }
         calendar.start()
-        volume.start()
         memory.start()
         if settings.clipboardEnabled {
             clipboard.start()
@@ -131,11 +125,6 @@ final class NotchViewModel: ObservableObject {
         wireBirthday()
         wireInboxBadge()
         wireScreenshot()
-
-        // Rafraîchit la vue quand le morceau change (même si l'humeur ne bouge pas).
-        nowPlaying.objectWillChange
-            .sink { [weak self] in self?.objectWillChange.send() }
-            .store(in: &cancellables)
 
 
         // L'île change de taille et de contenu avec le Live : elle doit
@@ -173,16 +162,6 @@ final class NotchViewModel: ObservableObject {
             .store(in: &cancellables)
     }
 
-    /// Fenêtre Miroir, créée à la première ouverture.
-    private lazy var mirrorWindow = MirrorWindowController(settings: settings)
-
-    /// Ouvre le miroir en grand, pour se préparer avant une visio ;
-    /// `withEffects` affiche aussi les effets vidéo de macOS (fond, Portrait…).
-    func openMirrorWindow(withEffects: Bool) {
-        setExpanded(false)
-        mirrorWindow.show(withEffects: withEffects)
-    }
-
     /// Tokens et sessions des assistants IA suivis (onglet IA).
     let aiUsage: AIUsageMonitor
 
@@ -206,8 +185,8 @@ final class NotchViewModel: ObservableObject {
             inbox.$requests.map { !$0.isEmpty }.removeDuplicates(),
             $isExpanded
         )
-        core.combineLatest(nowPlaying.$current)
-            .sink { [weak self] _, _ in
+        core
+            .sink { [weak self] _ in
                 guard let self else { return }
                 self.resetSleepTimer()
                 self.recomputeMood()
@@ -215,19 +194,13 @@ final class NotchViewModel: ObservableObject {
             .store(in: &cancellables)
     }
 
-    /// Branche le Pomodoro sur le reste du monde : Concentration système,
-    /// musique, humeur de la loutre. Le minuteur ne connaît aucun de ces
+    /// Branche le Pomodoro sur le reste du monde : Concentration système et
+    /// humeur de la loutre. Le minuteur ne connaît aucun de ces
     /// modules — il se contente de dire « ça commence » et « ça se termine ».
     private func wirePomodoro() {
         pomodoro.onWorkStart = { [weak self] in
             guard let self else { return }
             FocusMode.trigger(self.settings.pomodoroFocusShortcutOn)
-            // Couper la musique fait partie de « se mettre au travail » pour
-            // certains, pas pour tous : d'où le réglage. On ne coupe que si ça
-            // joue vraiment, sinon la bascule play/pause RELANCERAIT la lecture.
-            if self.settings.pomodoroPauseMusic, self.nowPlaying.current?.isPlaying == true {
-                self.nowPlaying.togglePlayPause()
-            }
             self.recomputeMood()
         }
         pomodoro.onWorkEnd = { [weak self] completed in
@@ -440,11 +413,10 @@ final class NotchViewModel: ObservableObject {
     /// Ordre de priorité, du plus urgent au plus ambiant. Les ALERTES passent
     /// devant tout : une batterie à 8 % doit se voir même en pleine session de
     /// concentration. Vient ensuite ce que l'utilisateur a explicitement lancé
-    /// (Pomodoro), puis ce qui approche (un RDV), puis l'ambiance (musique,
-    /// charge, nuit, inactivité).
+    /// (Pomodoro), puis ce qui approche (un RDV), puis l'ambiance (charge,
+    /// nuit, inactivité).
     private func recomputeMood() {
         let lowBattery = battery.percentage <= lowBatteryThreshold && !battery.isCharging
-        let musicPlaying = settings.musicFollow && (nowPlaying.current?.isPlaying ?? false)
 
         let mood: OtterMood
         if inbox.pending != nil {
@@ -464,11 +436,6 @@ final class NotchViewModel: ObservableObject {
         } else if isBirthday {
             // Toute la journée, sauf alerte ou rendez-vous imminent.
             mood = .birthday
-        } else if musicPlaying {
-            // Avant l'île ouverte : la loutre ne se voit QUE dans l'île
-            // ouverte. Si « ouverte → elle joue » passait devant, on ne la
-            // voyait jamais nager.
-            mood = .swimming
         } else if isExpanded {
             mood = .playful
         } else if battery.isCharging {

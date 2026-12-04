@@ -7,14 +7,14 @@ import AppKit
 /// │ (RAM, batterie, RDV) │ │   navigable    │
 /// └──────────────────────┘ └────────────────┘
 /// ┌───────────────────────────────────────┐
-/// │ lecteur musique              [miroir]│
+/// │ raccourcis                            │
 /// └───────────────────────────────────────┘
 /// Ce qui séparait ces trois blocs était un filet vertical et un filet
 /// horizontal ; ce sont maintenant des tuiles de verre distinctes. Un trait dit
 /// « ça s'arrête ici » ; une tuile dit « ceci est un objet » — et c'est la
 /// grammaire du système, du Centre de contrôle aux réglages.
 /// La loutre reste à gauche de la carte et sert d'indicateur vivant façon
-/// RunCat : nage = musique, halètement = RAM saturée, casque = Pomodoro…
+/// RunCat : halètement = RAM saturée, casque = Pomodoro…
 ///
 /// Les quatre indicateurs passent par `OtterStatRow` : icône alignée sur la
 /// même colonne, libellé secondaire, valeur à droite. Avant, chacun était écrit
@@ -24,12 +24,10 @@ struct OtterStatusPanel: View {
     @ObservedObject var battery: BatteryMonitor
     @ObservedObject var pomodoro: PomodoroTimer
     @ObservedObject var calendar: CalendarProvider
-    @ObservedObject var nowPlaying: AppleScriptNowPlaying
     @ObservedObject var memory: MemoryMonitor
     /// Réveils posés sur le prochain rendez-vous.
     let memos: MemoStore
     let showBattery: Bool
-    let onOpenMirror: () -> Void
     /// Clic sur un jour du mini calendrier : bascule sur l'onglet Agenda,
     /// déjà positionné sur ce jour.
     let onOpenAgenda: () -> Void
@@ -49,13 +47,7 @@ struct OtterStatusPanel: View {
     }
 
     private var hasBottomRow: Bool {
-        shows(.music) || shows(.shortcuts) || showsMirrorButton
-    }
-
-    /// Le miroir a déjà son onglet en haut : le bouton de l'accueil ferait
-    /// doublon. Il ne revient que si l'onglet est masqué.
-    private var showsMirrorButton: Bool {
-        shows(.mirror) && !settings.visibleTabs.contains(.mirror)
+        shows(.shortcuts)
     }
 
     var body: some View {
@@ -88,22 +80,11 @@ struct OtterStatusPanel: View {
             if hasBottomRow {
                 OtterTile(verticalPadding: 6) {
                     HStack(alignment: .center, spacing: 8) {
-                        if shows(.music) {
-                            musicRow
-                        }
-                        Spacer(minLength: 6)
                         if shows(.shortcuts) {
                             HomeShortcutsStrip(
                                 store: QuickShortcutStore.shared,
                                 onShowAll: onShowAllShortcuts,
                                 onAdd: onAddShortcuts
-                            )
-                        }
-                        if showsMirrorButton {
-                            OtterIconButton(
-                                icon: "camera.fill",
-                                help: "Mode miroir (caméra)",
-                                action: onOpenMirror
                             )
                         }
                     }
@@ -249,33 +230,6 @@ struct OtterStatusPanel: View {
         .help(pomodoro.isRunning
               ? "Mettre en pause (la Concentration se coupe)"
               : "Démarrer une session de \(pomodoro.workMinutes) min")
-    }
-
-    // MARK: Lecteur
-
-    /// Titre + contrôles. Le titre défile s'il est trop long : avant, il passait
-    /// SOUS les boutons (le `scaleEffect` rétrécissait le rendu mais pas la
-    /// place réservée, les contrôles débordaient donc sur le texte).
-    @ViewBuilder
-    private var musicRow: some View {
-        if let track = nowPlaying.current {
-            HStack(spacing: 8) {
-                OtterIconBadge(
-                    icon: track.isPlaying ? "waveform" : "pause.fill",
-                    tint: track.isPlaying ? Otter.accent : Otter.textSecondary
-                )
-                MarqueeText(text: "\(track.title) — \(track.artist)", font: .otterBody)
-                    .foregroundStyle(Otter.textPrimary)
-                MediaControlsView(provider: nowPlaying, size: .compact)
-            }
-        } else {
-            HStack(spacing: 8) {
-                OtterIconBadge(icon: "music.note", tint: Otter.textSecondary)
-                Text("Rien ne joue")
-                    .font(.otterLabel)
-                    .foregroundStyle(Otter.textTertiary)
-            }
-        }
     }
 
     private func timeText(_ minutes: Int) -> String {

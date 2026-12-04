@@ -16,7 +16,7 @@ struct AboutView: View {
 
                 section("Comment ça marche", icon: "menubar.rectangle") {
                     row("cursorarrow.click", "Clic sur la mascotte (barre des menus)", "Le panneau s'ouvre juste en dessous, sur l'onglet laissé la dernière fois. Un clic ailleurs, ou un nouveau clic sur la mascotte, le referme. Clic droit : ce menu.")
-                    row("face.smiling", "La mascotte est un indicateur vivant", "Elle danse quand la musique joue, stresse quand la RAM sature, se cache batterie faible, met son casque pendant un Pomodoro, regarde l'heure quand un RDV approche, s'allonge sous la lune la nuit. Elle réagit aussi dans l'instant : flash quand tu prends une capture, liste cochée quand tu approuves Claude Code, elle attrape les fichiers déposés sur l'étagère.")
+                    row("face.smiling", "La mascotte est un indicateur vivant", "Elle stresse quand la RAM sature, se cache batterie faible, met son casque pendant un Pomodoro, regarde l'heure quand un RDV approche, s'allonge sous la lune la nuit. Elle réagit aussi dans l'instant : flash quand tu prends une capture, liste cochée quand tu approuves Claude Code, elle attrape les fichiers déposés sur l'étagère.")
                 }
 
                 section("Raccourcis", icon: "keyboard") {
@@ -29,10 +29,8 @@ struct AboutView: View {
                     row("doc.on.clipboard", "Presse-papier", "Historique des 30 derniers éléments copiés. Chaque capture d'écran y entre automatiquement — ⌥V, clic, collée.")
                     row("camera.viewfinder", "Captures", "Chaque capture part directement dans le presse-papier (⌘⇧4 puis ⌘V). Notification en bas à droite de l'écran, onglet dédié avec la dernière en grand et les précédentes en bande, glisser-déposer vers une autre app.")
                     row("calendar", "Agenda", "Mini calendrier navigable (clic sur un jour → ses réunions), prochains RDV, lien visio cliquable.")
-                    row("music.note", "Musique", "Spotify / Apple Music : titre, contrôles, la mascotte danse en rythme.")
                     row("memorychip", "Système", "RAM (pression colorée), batterie et temps restant.")
-                    row("moon.fill", "Concentration (Pomodoro)", "Session de travail puis pause, durées réglables. Une session met le Mac en Concentration, peut couper la musique, et la coupe à la fin ou dès que tu mets en pause. macOS n'autorisant aucune app à toucher la Concentration, ça passe par un raccourci de l'app Raccourcis — le menu se règle dans Réglages › Concentration.")
-                    row("camera.fill", "Miroir", "La caméra en petit, pour se recoiffer avant une visio.")
+                    row("moon.fill", "Concentration (Pomodoro)", "Session de travail puis pause, durées réglables. Une session met le Mac en Concentration et la coupe à la fin ou dès que tu mets en pause. macOS n'autorisant aucune app à toucher la Concentration, ça passe par un raccourci de l'app Raccourcis — le menu se règle dans Réglages › Concentration.")
                     row("terminal.fill", "Inbox Claude Code", "Une demande de validation Claude Code apparaît dans le panneau, approuve ou refuse d'un clic (~/.bento/inbox).")
                 }
 
@@ -44,9 +42,9 @@ struct AboutView: View {
 
                 section("Permissions — le mode d'emploi", icon: "lock.shield") {
                     row("folder.badge.questionmark", "D'abord : /Applications", "Lancée d'ailleurs (Téléchargements…), macOS change l'identité de l'app à chaque lancement : les permissions cochées ne s'appliquent JAMAIS. Le diagnostic des réglages le signale.")
-                    row("figure.wave", "Accessibilité", "Pour le collage automatique au clic (⌘V simulé).")
+                    row("figure.wave", "Accessibilité", "Pour le collage automatique (⌘V simulé).")
                     row("calendar.badge.checkmark", "Calendriers", "Pour l'onglet Agenda.")
-                    row("gearshape.arrow.triangle.2.circlepath", "Automatisation", "Pour lire l'état de Spotify / Apple Music.")
+                    row("gearshape.arrow.triangle.2.circlepath", "Automatisation", "Pour le bouton « Redémarrer » du Moniteur (Événements Système).")
                     row("arrow.clockwise", "Après avoir coché : relancer l'app", "Une permission n'est lue qu'au lancement. Et après une mise à jour (signature ad-hoc), macOS peut re-décocher : − puis + dans le panneau concerné.")
                 }
 

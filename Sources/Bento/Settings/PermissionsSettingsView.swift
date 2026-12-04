@@ -1,5 +1,4 @@
 import SwiftUI
-import AVFoundation
 import Combine
 import EventKit
 import ApplicationServices
@@ -102,7 +101,7 @@ private struct PermissionRow: View {
 
 /// Les accès que l'app peut demander, avec leur panneau des Réglages Système.
 enum Permission: String, CaseIterable, Identifiable {
-    case accessibility, calendars, camera, automation, loginItems
+    case accessibility, calendars, automation, loginItems
 
     enum Status { case granted, denied, notAsked, unknown }
 
@@ -112,7 +111,6 @@ enum Permission: String, CaseIterable, Identifiable {
         switch self {
         case .accessibility: return "Accessibilité"
         case .calendars: return "Calendriers"
-        case .camera: return "Caméra"
         case .automation: return "Automatisation"
         case .loginItems: return "Ouverture au démarrage"
         }
@@ -122,7 +120,6 @@ enum Permission: String, CaseIterable, Identifiable {
         switch self {
         case .accessibility: return "accessibility"
         case .calendars: return "calendar"
-        case .camera: return "camera"
         case .automation: return "gearshape.2"
         case .loginItems: return "power"
         }
@@ -132,8 +129,7 @@ enum Permission: String, CaseIterable, Identifiable {
         switch self {
         case .accessibility: return "Coller depuis l'historique du presse-papier, masquer les clés pendant le Live, afficher les touches, titres de pages dans le Moniteur."
         case .calendars: return "Agenda et prochain rendez-vous de l'accueil."
-        case .camera: return "Le miroir."
-        case .automation: return "Lire et piloter Spotify ou Musique, bouton « Redémarrer » du Moniteur. Coche Spotify, Musique et Événements Système sous Bento."
+        case .automation: return "Bouton « Redémarrer » du Moniteur. Coche Événements Système sous Bento."
         case .loginItems: return "Lancer Bento à l'ouverture de session (Réglages › Général)."
         }
     }
@@ -151,7 +147,6 @@ enum Permission: String, CaseIterable, Identifiable {
         switch self {
         case .accessibility: anchor = "Privacy_Accessibility"
         case .calendars: anchor = "Privacy_Calendars"
-        case .camera: anchor = "Privacy_Camera"
         case .automation: anchor = "Privacy_Automation"
         case .loginItems:
             return URL(string: "x-apple.systempreferences:com.apple.LoginItems-Settings.extension")
@@ -175,12 +170,6 @@ enum Permission: String, CaseIterable, Identifiable {
             return Paster.hasAccessibility ? .granted : .denied
         case .calendars:
             return Self.status(EKEventStore.authorizationStatus(for: .event))
-        case .camera:
-            switch AVCaptureDevice.authorizationStatus(for: .video) {
-            case .authorized: return .granted
-            case .notDetermined: return .notAsked
-            default: return .denied
-            }
         case .automation:
             // macOS ne laisse pas lire cet état sans envoyer un Apple Event.
             return .unknown

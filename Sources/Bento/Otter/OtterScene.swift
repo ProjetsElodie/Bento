@@ -112,8 +112,6 @@ final class OtterScene: SKScene {
                 flip.toggle()
                 if flip { scene.hop() } else { scene.wiggle() }
             }
-        case .swimming:
-            startSwim()
         case .worried:
             startWorried()
         case .sleepy:

@@ -5,7 +5,7 @@
 # Bento
 
 **Tout ce qu'il te faut, rangé au même endroit**, en haut de ton écran : presse-papier, captures,
-moniteur système, mode présentateur, agenda, musique…
+moniteur système, mode présentateur, agenda, pense-bête…
 
 [![Dernière version](https://img.shields.io/github/v/release/ProjetsElodie/Bento?label=version&color=A2D4E6)](https://github.com/ProjetsElodie/Bento/releases/latest)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-black)
@@ -29,7 +29,7 @@ moniteur système, mode présentateur, agenda, musique…
 - [Fonctionnalités](#fonctionnalités)
   - [Le panneau](#le-panneau) · [La mascotte de compagnie](#la-mascotte-de-compagnie) · [Presse-papier](#presse-papier) · [Captures d'écran](#captures-décran) · [Moniteur](#moniteur)
   - [Live — mode présentateur](#live--mode-présentateur)
-  - [Agenda, musique, étagère, miroir, Pomodoro](#agenda-musique-étagère-miroir-pomodoro) · [Raccourcis et barre des menus](#raccourcis-et-barre-des-menus) · [Assistants IA](#assistants-ia--claude-code-et-codex)
+  - [Agenda, étagère, Pomodoro](#agenda-étagère-pomodoro) · [Raccourcis et barre des menus](#raccourcis-et-barre-des-menus) · [Assistants IA](#assistants-ia--claude-code-et-codex)
 - [Autorisations macOS](#autorisations-macos)
 - [Confidentialité : clés, comptes, données personnelles](#confidentialité--clés-comptes-données-personnelles)
 - [Mettre à jour · désinstaller](#mettre-à-jour--désinstaller)
@@ -50,8 +50,7 @@ moniteur système, mode présentateur, agenda, musique…
 5. **Autorisations, au fil de l'eau** : l'app ne demande un accès que quand une fonction en a besoin, et tous sont facultatifs. Ils se règlent dans Réglages Système › Confidentialité et sécurité :
    - **Accessibilité** : coller depuis l'historique du presse-papier, masquer les clés pendant le Live, afficher les touches.
    - **Calendriers** : agenda et prochain rendez-vous.
-   - **Caméra** : le miroir.
-   - **Automatisation** : piloter Spotify ou Musique.
+   - **Automatisation** : le bouton « Redémarrer » du Moniteur.
    - Rien d'autre : pas d'enregistrement de l'écran, pas de micro, pas de localisation.
 6. **Mises à jour** : Réglages de l'app › Mise à jour › **Installer et redémarrer**. Le déblocage de l'étape 3 n'est plus à refaire.
 
@@ -63,10 +62,10 @@ Le code est sous licence MIT : forks, idées et retours bienvenus, ici ou dans l
 
 ### Le panneau
 
-- **Un clic sur la mascotte** de la barre des menus ouvre le panneau juste en dessous : accueil (batterie, mémoire, prochain rendez-vous, Pomodoro), presse-papier, captures, moniteur, musique, agenda, étagère, miroir. Il rouvre sur le dernier onglet utilisé.
+- **Un clic sur la mascotte** de la barre des menus ouvre le panneau juste en dessous : accueil (batterie, mémoire, prochain rendez-vous, Pomodoro), presse-papier, captures, moniteur, agenda, pense-bête, étagère. Il rouvre sur le dernier onglet utilisé.
 - **Il se referme** d'un clic ailleurs, ou d'un nouveau clic sur la mascotte. Clic droit sur la mascotte : le menu (presse-papier en fenêtre, Live, réglages, quitter).
 - **Un fichier glissé sur la mascotte** ouvre le panneau sur l'Étagère et l'y range.
-- **Tout se règle** dans Réglages › Fonctionnalités : onglets affichés et leur ordre, éléments de l'accueil (Pomodoro, RAM, calendrier…), options de l'onglet Musique.
+- **Tout se règle** dans Réglages › Fonctionnalités : onglets affichés et leur ordre, éléments de l'accueil (Pomodoro, RAM, calendrier…).
 - **Mascotte de compagnie** en option : voir [ci-dessous](#la-mascotte-de-compagnie).
 - Design Liquid Glass. **Apparence** (Réglages › Apparence) : style Bento, style **Système** qui suit le mode clair / sombre, le Liquid Glass transparent / teinté et la couleur du thème de macOS, ou Personnalisé : couleur d'accentuation (dont celle du système), teinte et opacité du verre, Liquid Glass / verre dépoli / opaque, contraste du texte — avec aperçu en direct.
 
@@ -79,7 +78,6 @@ Une fois activée, elle se loge dans la rangée des onglets du panneau, à gauch
 | Elle… | Quand… |
 |---|---|
 | te salue | tu ouvres le panneau |
-| danse | de la musique joue (Spotify, Musique) |
 | est contente | le Mac est en charge |
 | met son casque | un Pomodoro est en cours |
 | regarde l'heure | un rendez-vous commence dans moins de 5 min |
@@ -93,6 +91,7 @@ Et elle réagit sur le moment : liste cochée brandie quand tu approuves une act
 ### Presse-papier
 
 - **⌥V** (modifiable) depuis n'importe quel champ de texte : l'historique s'ouvre, un clic colle l'élément là où tu étais.
+- **Onglet Presse-papier** du panneau : un clic sur un élément le **recopie** (« Copié » s'affiche), puis ⌘V le colle où tu veux. Au survol, **Coller** le colle tout de suite dans l'app au premier plan.
 - Texte, images et captures d'écran ; 30 derniers éléments.
 - **Les mots de passe copiés depuis un gestionnaire** (1Password, Bitwarden, Trousseau…) **ne sont jamais enregistrés.**
 
@@ -131,14 +130,12 @@ Bouton **● Live** dans le panneau, ou **⌃⌥L**. Le témoin ● apparaît de
 > **Partage l'écran entier**, pas une seule fenêtre : sinon les participants ne voient ni les dessins ni les masques.
 > Le Live ne capture **aucun** raccourci des apps (⌘Z, ⌘V, Échap continuent de marcher partout) et reste sous 2 % de processeur.
 
-### Agenda, musique, étagère, miroir, Pomodoro
+### Agenda, étagère, Pomodoro
 
 - **Agenda** : évènements des prochaines 24 h. **Clique sur un rendez-vous** (dans l'Agenda ou sur l'accueil) pour régler un réveil : 15 min avant par défaut, ou 5 min, 30 min, 1 h, à l'heure pile. Une petite 🔔 apparaît à côté de l'heure, et le réveil rejoint le Pense-bête. S'il y a un lien de visio, le même menu propose de la rejoindre : Bento le cherche dans le lien du rendez-vous, ses notes et son lieu (un lieu qui n'est qu'un lien web, comme la page d'une salle en ligne, compte comme une visio).
 - **Pense-bête** : note une chose à faire, coche-la quand c'est fait. Ajoute une heure avec 🔔 : à l'heure dite, Bento sonne, affiche une notification, la mascotte fait signe et le panneau s'ouvre sur ta note. Si l'heure est déjà passée aujourd'hui, le réveil sonne demain. Tout reste sur le Mac.
-- **Musique** : titre, pochette, progression et contrôles pour **Spotify** et **Apple Music**, volume et coupure du son, bouton pour ouvrir le lecteur (ou le lancer quand rien ne joue).
 - **Étagère** : glisse des fichiers sur la mascotte pour les garder sous la main (ils ne sont ni copiés ni déplacés), envoi **AirDrop**.
-- **Miroir** : la caméra, pour vérifier sa tête avant une visio. Choix de la caméra (intégrée, USB, iPhone), image en miroir ou telle que les autres te verront, cadrage plein ou complet. **Fond et effets…** ouvre le miroir en grand avec les effets vidéo de macOS — arrière-plan, mode Portrait, Lumière studio, Cadre centré — pour te préparer.
-- **Pomodoro** avec mode Concentration, pause de la musique et carillon.
+- **Pomodoro** avec mode Concentration et carillon.
 - **Anniversaire** : donne ta date (jour et mois) dans Réglages › Général. Le jour J, la mascotte danse avec un chapeau de fête, des confettis tombent, un petit mot t'attend sur l'accueil et une notification te le souhaite le matin. « Voir la fête » permet d'essayer tout de suite.
 
 ### Raccourcis et barre des menus
@@ -165,8 +162,7 @@ Bento ne demande une autorisation **qu'au moment où une fonction en a besoin**.
 |---|---|---|---|
 | **Accessibilité** | Simuler ⌘V, lire le texte affiché et les titres de fenêtres | Collage depuis le presse-papier, masquage des clés pendant le Live, touches affichées, titres de pages dans le Moniteur | Réglages Système › Confidentialité et sécurité › Accessibilité |
 | **Calendriers** | Lire tes évènements | Agenda, prochain rendez-vous de l'accueil | … › Calendriers |
-| **Caméra** | Afficher l'image de la caméra | Miroir | … › Caméra |
-| **Automatisation** (Spotify, Musique, System Events) | Lire le morceau en cours, piloter la lecture, demander un redémarrage | Musique, bouton « Redémarrer » du Moniteur | … › Automatisation |
+| **Automatisation** (System Events) | Demander un redémarrage | Bouton « Redémarrer » du Moniteur | … › Automatisation |
 | **Notifications** | Afficher une bannière quand un réveil sonne, ou le matin de ton anniversaire | Pense-bête (demandée au premier réveil ; sans elle, Bento sonne quand même), anniversaire | Réglages Système › Notifications › Bento |
 | **Ouverture au démarrage** | Se lancer à l'ouverture de session | Réglages › Général | Réglages Système › Général › Ouverture |
 
@@ -183,7 +179,6 @@ Bento ne demande une autorisation **qu'au moment où une fonction en a besoin**.
 **Ce qui sort du Mac — uniquement :**
 
 - **Recherche de mise à jour** : une requête à l'API publique GitHub (`api.github.com/repos/ProjetsElodie/Bento/releases/latest`), au lancement si l'option est cochée, et le téléchargement de la mise à jour quand tu l'installes.
-- **Pochette d'album** : téléchargée depuis l'adresse fournie par Spotify, pour l'afficher.
 
 **Ce qui reste sur le Mac**, dans `~/Library/Application Support/Bento/` :
 

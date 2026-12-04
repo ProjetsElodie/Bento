@@ -108,17 +108,13 @@ struct IslandContentView: View {
                 battery: viewModel.battery,
                 pomodoro: viewModel.pomodoro,
                 calendar: viewModel.calendar,
-                nowPlaying: viewModel.nowPlaying,
                 memory: viewModel.memory,
                 memos: viewModel.memos,
                 showBattery: settings.showBattery,
-                onOpenMirror: { viewModel.selectedTab = .mirror },
                 onOpenAgenda: { viewModel.selectedTab = .agenda },
                 onShowAllShortcuts: { viewModel.selectedTab = .shortcuts },
                 onAddShortcuts: { viewModel.openSettings(.shortcuts) }
             )
-        case .music:
-            MusicPanel(provider: viewModel.nowPlaying, volume: viewModel.volume)
         case .agenda:
             AgendaPanel(calendar: viewModel.calendar, memos: viewModel.memos)
         case .memos:
@@ -146,8 +142,6 @@ struct IslandContentView: View {
             )
         case .ai:
             AIPanel(monitor: viewModel.aiUsage, inbox: viewModel.inbox, onOpenSettings: { viewModel.openSettings(.ai) })
-        case .mirror:
-            MirrorPanel { withEffects in viewModel.openMirrorWindow(withEffects: withEffects) }
         case .screenshots:
             ScreenshotsPanel(screenshot: viewModel.screenshot) { url in
                 viewModel.copyScreenshot(url)

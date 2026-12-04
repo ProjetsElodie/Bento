@@ -6,7 +6,7 @@ import Combine
 /// sur rien : il gère maintenant les deux phases (travail / pause), lit ses
 /// durées dans les réglages, et surtout PRÉVIENT quand une session commence et
 /// se termine — c'est ce qui permet au reste de l'app de mettre le Mac en
-/// Concentration, de couper la musique et de changer l'humeur de la loutre.
+/// Concentration et de changer l'humeur de la loutre.
 ///
 /// Le minuteur ne pilote rien lui-même : il expose `onWorkStart` / `onWorkEnd`
 /// et laisse le view model brancher les effets. Un minuteur qui saurait parler
