@@ -11,6 +11,27 @@ C'est ça — pas le zip, pas Gatekeeper — qui oblige à tout re-cocher après
 mise à jour. La mise à jour intégrée (Réglages › Mise à jour) supprime le
 téléchargement manuel et la quarantaine, mais **elle ne peut rien contre ça**.
 
+## Sur ce Mac : `scripts/install_local.sh`
+
+Pour tester une modification sans perdre les autorisations, ne lance pas la
+build Debug de Xcode (signée ad hoc) : lance
+
+```bash
+./scripts/install_local.sh
+```
+
+Le script compile en Release, signe avec « Bento Signing », range l'ancienne
+version à la corbeille, installe la nouvelle dans `/Applications` et la
+relance. Les autorisations accordées une fois tiennent ensuite d'une version
+à l'autre.
+
+Le certificat de ce Mac est dans un trousseau à part,
+`~/Library/Keychains/bento-signing.keychain-db`, dont le mot de passe
+(aléatoire) est dans `~/Library/Application Support/BentoSigning/keychain-password`
+(droits 600). Ainsi la signature ne demande jamais le mot de passe de session.
+Le hardened runtime est coupé, comme dans `release.yml` : sans ses
+entitlements, il bloquerait l'automatisation (Événements Système).
+
 ## Le correctif : un certificat auto-signé stable
 
 Pas besoin de compte Apple Developer payant. Un certificat auto-signé suffit :
