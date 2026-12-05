@@ -136,7 +136,7 @@ Bouton **● Live** dans le panneau, ou **⌃⌥L**. Le témoin ● apparaît de
 - **Pense-bête** : note une chose à faire, coche-la quand c'est fait. Ajoute une heure avec 🔔 : à l'heure dite, Bento sonne, affiche une notification, la mascotte fait signe et le panneau s'ouvre sur ta note. Si l'heure est déjà passée aujourd'hui, le réveil sonne demain. Tout reste sur le Mac.
 - **Étagère** : glisse des fichiers sur la mascotte pour les garder sous la main (ils ne sont ni copiés ni déplacés), envoi **AirDrop**.
 - **Pomodoro** avec mode Concentration et carillon.
-- **Anniversaire** : donne ta date (jour et mois) dans Réglages › Général. Le jour J, la mascotte danse avec un chapeau de fête, des confettis tombent, un petit mot t'attend sur l'accueil et une notification te le souhaite le matin. « Voir la fête » permet d'essayer tout de suite.
+- **Anniversaire** : donne ta date (jour et mois) dans Réglages › Général. Le jour J, la mascotte danse avec un chapeau de fête, des confettis tombent, le panneau s'ouvre tout seul sur le petit mot (au démarrage du Mac, ou à 8 h s'il est déjà allumé) et une notification te le souhaite le matin. « Voir la fête » permet d'essayer tout de suite.
 
 ### Raccourcis et barre des menus
 
