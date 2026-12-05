@@ -269,6 +269,8 @@ final class NotchViewModel: ObservableObject {
         static let notifiedDay = "birthdayNotifiedDay"
         /// Jour où le petit mot a été rangé.
         static let dismissedDay = "birthdayBannerDismissedDay"
+        /// Jour où le panneau s'est ouvert tout seul pour la fête : une fois.
+        static let openedDay = "birthdayPanelOpenedDay"
     }
 
     private static func dayStamp(_ date: Date) -> String {
@@ -289,6 +291,22 @@ final class NotchViewModel: ObservableObject {
            defaults.string(forKey: BirthdayKeys.notifiedDay) != stamp {
             defaults.set(stamp, forKey: BirthdayKeys.notifiedDay)
             BirthdayNotifications.post(name: settings.displayFirstName, year: year)
+        }
+        // Le panneau s'ouvre tout seul une fois dans la journée, au démarrage
+        // du Mac ou à l'heure du matin : sinon la fête ne se voit que si l'on
+        // pense à cliquer sur la mascotte. Pas pendant un Live, où l'on ne
+        // couvre pas l'écran partagé : ce sera au relevé suivant.
+        if today, calendar.component(.hour, from: now) >= Birthday.morningHour,
+           !live.isActive,
+           defaults.string(forKey: BirthdayKeys.openedDay) != stamp {
+            defaults.set(stamp, forKey: BirthdayKeys.openedDay)
+            // Petit délai : au lancement, la fenêtre du panneau n'est pas
+            // encore prête à s'ouvrir.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in
+                guard let self else { return }
+                self.selectedTab = .home
+                self.setExpanded(true)
+            }
         }
 
         let active = today || previewing

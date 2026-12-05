@@ -76,7 +76,7 @@ Chaque feature demandée, son état, et comment on l'aborde. Un module = un doss
 | Barre des menus seulement | ✅ | Plus d'encoche : un clic sur la mascotte de la barre des menus ouvre le panneau juste en dessous (`MenuBarPanelController`), un clic ailleurs le ferme. Fichier glissé sur la mascotte → Étagère. Retirés avec l'encoche : survol, molette, choix d'écran, tailles par écran, HUD de volume. |
 | Retrait du nettoyage clavier et des Rappels | ✅ | Le verrouillage du clavier (et l'autorisation Surveillance des saisies) et les Rappels Apple (et leur autorisation) sont retirés. Moins d'autorisations demandées. |
 | Couleurs de l'interface | ⏳ | L'accent aqua (`OtterTheme`) vient de l'ancienne icône : l'accorder au bleu lagon. |
-| Site web | ⏳ | `site/` et `pages.yml` présentent encore OtterIsland (site de RoYaL63) : à refaire pour Bento ou à retirer. |
+| Site web | ⏳ | Page d'OtterIsland et publication GitHub Pages retirées : une page de présentation de Bento reste à faire. |
 | Signature stable | ⏳ | Workflow prêt (secrets `MACOS_CERT_*`), reste à créer le certificat — `docs/SIGNING.md`. Condition pour que les permissions survivent aux mises à jour. |
 
 ## Modules stubés dès maintenant
