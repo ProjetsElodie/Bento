@@ -10,6 +10,8 @@ struct AgendaEvent: Identifiable {
     let cgColor: CGColor?
     /// Lien de visio (Meet/Zoom/Teams…) associé, s'il y en a un.
     let meetingURL: URL?
+    /// Évènement « toute la journée » : il n'a pas d'heure à afficher.
+    var isAllDay = false
 
     var color: Color { cgColor.map { Color($0) } ?? .blue }
     var timeText: String { AgendaFormat.time.string(from: start) }
@@ -22,6 +24,9 @@ struct AgendaEvent: Identifiable {
 @MainActor
 final class CalendarProvider: ObservableObject {
     @Published private(set) var events: [AgendaEvent] = []
+    /// Rendez-vous d'aujourd'hui pas encore terminés, sans limite de nombre :
+    /// ceux « toute la journée » d'abord, puis les autres dans l'ordre.
+    @Published private(set) var todayEvents: [AgendaEvent] = []
     @Published private(set) var hasAccess = false
 
     /// Jour choisi dans le mini calendrier (nil = pas de sélection, la liste
@@ -82,15 +87,7 @@ final class CalendarProvider: ObservableObject {
         browsedEvents = store.events(matching: predicate)
             .sorted { $0.startDate < $1.startDate }
             .prefix(6)
-            .map {
-                AgendaEvent(
-                    id: $0.eventIdentifier ?? UUID().uuidString,
-                    title: $0.title ?? "(sans titre)",
-                    start: $0.startDate,
-                    cgColor: $0.calendar.cgColor,
-                    meetingURL: Self.meetingURL(for: $0)
-                )
-            }
+            .map(Self.agendaEvent)
     }
 
     /// Jours du mois de `date` ayant au moins un évènement (pour les points du
@@ -116,16 +113,27 @@ final class CalendarProvider: ObservableObject {
             .filter { $0.endDate > start }
             .sorted { $0.startDate < $1.startDate }
             .prefix(5)
-            .map {
-                AgendaEvent(
-                    id: $0.eventIdentifier ?? UUID().uuidString,
-                    title: $0.title ?? "(sans titre)",
-                    start: $0.startDate,
-                    cgColor: $0.calendar.cgColor,
-                    meetingURL: Self.meetingURL(for: $0)
-                )
-            }
+            .map(Self.agendaEvent)
         events = Array(mapped)
+
+        if let endOfDay = Calendar.current.dateInterval(of: .day, for: start)?.end {
+            let todayPredicate = store.predicateForEvents(withStart: start, end: endOfDay, calendars: nil)
+            todayEvents = store.events(matching: todayPredicate)
+                .filter { $0.endDate > start }
+                .sorted { ($0.isAllDay ? 0 : 1, $0.startDate) < ($1.isAllDay ? 0 : 1, $1.startDate) }
+                .map(Self.agendaEvent)
+        }
+    }
+
+    private static func agendaEvent(_ event: EKEvent) -> AgendaEvent {
+        AgendaEvent(
+            id: event.eventIdentifier ?? UUID().uuidString,
+            title: event.title ?? "(sans titre)",
+            start: event.startDate,
+            cgColor: event.calendar.cgColor,
+            meetingURL: meetingURL(for: event),
+            isAllDay: event.isAllDay
+        )
     }
 
     /// Cherche le lien de visio d'un évènement, dans cet ordre :

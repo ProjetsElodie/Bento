@@ -46,9 +46,11 @@ final class MenuBarPanelController {
             .store(in: &cancellables)
         // Le Live change la taille du panneau (barre d'outils plus large et
         // moins haute) : on le recale.
-        Publishers.Merge(
+        // Les rendez-vous du jour font grandir l'accueil.
+        Publishers.Merge3(
             viewModel.live.$isActive.map { _ in () },
-            viewModel.$liveDetour.map { _ in () }
+            viewModel.$liveDetour.map { _ in () },
+            viewModel.$extraEventsHeight.removeDuplicates().map { _ in () }
         )
         .receive(on: RunLoop.main)
         .sink { [weak self] in self?.reposition() }

@@ -26,13 +26,30 @@ final class NotchViewModel: ObservableObject {
     /// Budget vertical au pire cas — barre d'onglets 30, tuiles du haut 132 (le
     /// mini calendrier à 6 semaines commande), tuile du bas 38, écarts 17,
     /// marges haut/bas 24. Soit 241 : les 7 pt restants sont la marge.
+    /// Chaque rendez-vous du jour au-delà du premier ajoute une rangée à
+    /// l'accueil : le panneau grandit d'autant (`extraEventsHeight`).
     var expandedSize: CGSize {
         // En Live, le panneau ne montre que la barre d'outils : plus large,
         // bien moins haut, pour couvrir le moins possible de l'écran partagé.
         if live.isActive && liveDetour == nil {
             return CGSize(width: 560, height: 116)
         }
-        return CGSize(width: 420, height: 248)
+        return CGSize(width: 420, height: 248 + extraEventsHeight)
+    }
+
+    /// Hauteur d'une rangée de rendez-vous, écart compris.
+    private static let eventRowHeight: CGFloat = 25
+
+    /// Place en plus pour les rendez-vous du jour (le premier tient dans la
+    /// hauteur de base). Ne dépend pas de l'onglet : le panneau ne change
+    /// pas de taille quand on passe d'un onglet à l'autre.
+    @Published private(set) var extraEventsHeight: CGFloat = 0
+
+    private func updateExtraEventsHeight() {
+        let count = settings.isHomeItemVisible(.nextEvent)
+            ? min(calendar.todayEvents.count, OtterStatusPanel.maxTodayEvents) : 0
+        let height = CGFloat(max(0, count - 1)) * Self.eventRowHeight
+        if height != extraEventsHeight { extraEventsHeight = height }
     }
 
     let settings: OtterSettings
@@ -148,6 +165,10 @@ final class NotchViewModel: ObservableObject {
         // et qui la fait passer en humeur de nuit au fil des heures.
         calendar.$events
             .sink { [weak self] _ in self?.recomputeMood() }
+            .store(in: &cancellables)
+        Publishers.CombineLatest(calendar.$todayEvents, settings.$hiddenHomeItems)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _, _ in self?.updateExtraEventsHeight() }
             .store(in: &cancellables)
 
         // Un fichier atterrit sur l'étagère : elle l'attrape au vol. Comparaison
@@ -473,7 +494,9 @@ final class NotchViewModel: ObservableObject {
     /// Un rendez-vous commence dans moins de 5 minutes (et n'a pas déjà
     /// commencé). C'est la fenêtre où un rappel sert encore à quelque chose.
     private var meetingIsImminent: Bool {
-        guard let next = calendar.events.first else { return false }
+        // Un évènement « toute la journée » commence à minuit : il n'est
+        // jamais « imminent ».
+        guard let next = calendar.events.first(where: { !$0.isAllDay }) else { return false }
         let delay = next.start.timeIntervalSinceNow
         return delay > 0 && delay <= 5 * 60
     }

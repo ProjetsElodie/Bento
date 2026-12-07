@@ -43,7 +43,7 @@ struct OtterStatusPanel: View {
     /// La colonne d'indicateurs a-t-elle au moins une ligne à montrer ?
     private var hasStats: Bool {
         shows(.memory) || showBattery || shows(.pomodoro)
-            || (shows(.nextEvent) && calendar.events.first != nil)
+            || (shows(.nextEvent) && !calendar.todayEvents.isEmpty)
     }
 
     private var hasBottomRow: Bool {
@@ -104,8 +104,10 @@ struct OtterStatusPanel: View {
             if showBattery {
                 batteryRow
             }
-            if shows(.nextEvent), let event = calendar.events.first {
-                nextEventRow(event)
+            if shows(.nextEvent) {
+                ForEach(calendar.todayEvents.prefix(OtterStatusPanel.maxTodayEvents)) { event in
+                    nextEventRow(event)
+                }
             }
             if shows(.pomodoro) {
                 pomodoroControl
@@ -186,8 +188,12 @@ struct OtterStatusPanel: View {
         return battery.percentage <= 15 ? Otter.danger : Otter.textPrimary
     }
 
-    /// Prochain évènement du jour. Un clic ouvre le menu du réveil (et de
-    /// la visio, s'il y a un lien).
+    /// Au-delà, le panneau deviendrait plus haut que bien des écrans.
+    static let maxTodayEvents = 8
+
+    /// Un rendez-vous du jour. Un clic ouvre le menu du réveil (et de la
+    /// visio, s'il y a un lien). Un évènement « toute la journée » n'a pas
+    /// d'heure : son nom seul dit qu'il dure la journée.
     private func nextEventRow(_ event: AgendaEvent) -> some View {
         let hasCall = event.meetingURL != nil
         return EventAlarmMenu(event: event, store: memos) {
@@ -198,9 +204,11 @@ struct OtterStatusPanel: View {
             ) {
                 HStack(spacing: 3) {
                     EventAlarmBadge(event: event, store: memos)
-                    Text(event.timeText)
-                        .font(.otterMeta)
-                        .foregroundStyle(Otter.textSecondary)
+                    if !event.isAllDay {
+                        Text(event.timeText)
+                            .font(.otterMeta)
+                            .foregroundStyle(Otter.textSecondary)
+                    }
                 }
             }
         }
