@@ -154,9 +154,12 @@ struct AgendaPanel: View {
                 .lineLimit(1)
             Spacer(minLength: 6)
             EventAlarmBadge(event: event, store: memos)
-            Text(event.timeText)
-                .font(.otterMeta)
-                .foregroundStyle(Otter.textSecondary)
+            // « Toute la journée » : pas d'heure, le nom seul suffit.
+            if !event.isAllDay {
+                Text(event.timeText)
+                    .font(.otterMeta)
+                    .foregroundStyle(Otter.textSecondary)
+            }
         }
 
         // Un clic : réveil avant le rendez-vous, ou visio s'il y a un lien.
