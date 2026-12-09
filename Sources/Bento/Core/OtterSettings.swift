@@ -11,6 +11,12 @@ final class OtterSettings: ObservableObject {
         didSet { defaults.set(otterEnabled, forKey: Keys.otterEnabled) }
     }
 
+    /// Le panneau s'ouvre tout seul, une fois par jour, quand l'agenda a au
+    /// moins un rendez-vous dans la journée.
+    @Published var openOnAppointments: Bool {
+        didSet { defaults.set(openOnAppointments, forKey: Keys.openOnAppointments) }
+    }
+
     /// Anniversaire : mois (1-12) et jour. 0 = pas de date, pas de fête.
     /// Pas d'année : on fête le jour, on ne compte pas les bougies.
     @Published var birthdayMonth: Int {
@@ -166,6 +172,11 @@ final class OtterSettings: ObservableObject {
         didSet { defaults.set(aiClaudeCodeEnabled, forKey: Keys.aiClaudeCode) }
     }
 
+    /// Surveiller Cowork (l'app Claude) : tokens et session en cours.
+    @Published var aiCoworkEnabled: Bool {
+        didSet { defaults.set(aiCoworkEnabled, forKey: Keys.aiCowork) }
+    }
+
     /// Surveiller Codex : tokens et session en cours.
     @Published var aiCodexEnabled: Bool {
         didSet { defaults.set(aiCodexEnabled, forKey: Keys.aiCodex) }
@@ -175,6 +186,7 @@ final class OtterSettings: ObservableObject {
         AIAssistant.allCases.filter {
             switch $0 {
             case .claudeCode: return aiClaudeCodeEnabled
+            case .cowork: return aiCoworkEnabled
             case .codex: return aiCodexEnabled
             }
         }
@@ -255,6 +267,8 @@ final class OtterSettings: ObservableObject {
             Keys.pomodoroFocusOff: "",
             Keys.pomodoroChime: true,
             Keys.aiClaudeCode: false,
+            Keys.aiCowork: false,
+            Keys.openOnAppointments: true,
             Keys.aiCodex: false,
             Keys.menuBarManager: false,
             Keys.shortcutsTab: false,
@@ -282,6 +296,7 @@ final class OtterSettings: ObservableObject {
         hiddenTabs = defaults.stringArray(forKey: Keys.hiddenTabs) ?? []
         hiddenHomeItems = defaults.stringArray(forKey: Keys.hiddenHomeItems) ?? []
         aiClaudeCodeEnabled = defaults.bool(forKey: Keys.aiClaudeCode)
+        aiCoworkEnabled = defaults.bool(forKey: Keys.aiCowork)
         aiCodexEnabled = defaults.bool(forKey: Keys.aiCodex)
         aiPeriod = AIPeriod(rawValue: defaults.string(forKey: Keys.aiPeriod) ?? "") ?? .today
         menuBarManagerEnabled = defaults.bool(forKey: Keys.menuBarManager)
@@ -290,6 +305,7 @@ final class OtterSettings: ObservableObject {
         menuBarAutoCollapseDelay = defaults.double(forKey: Keys.menuBarAutoCollapse)
         birthdayMonth = defaults.integer(forKey: Keys.birthdayMonth)
         birthdayDay = defaults.integer(forKey: Keys.birthdayDay)
+        openOnAppointments = defaults.bool(forKey: Keys.openOnAppointments)
         firstName = defaults.string(forKey: Keys.firstName) ?? ""
     }
 
@@ -337,6 +353,7 @@ final class OtterSettings: ObservableObject {
         static let hiddenTabs = "hiddenTabs"
         static let hiddenHomeItems = "hiddenHomeItems"
         static let aiClaudeCode = "aiClaudeCodeEnabled"
+        static let aiCowork = "aiCoworkEnabled"
         static let aiCodex = "aiCodexEnabled"
         static let aiPeriod = "aiPeriod"
         static let menuBarManager = "menuBarManagerEnabled"
@@ -345,6 +362,7 @@ final class OtterSettings: ObservableObject {
         static let menuBarAutoCollapse = "menuBarAutoCollapseDelay"
         static let birthdayMonth = "birthdayMonth"
         static let birthdayDay = "birthdayDay"
+        static let openOnAppointments = "openOnAppointments"
         static let firstName = "firstName"
     }
 }

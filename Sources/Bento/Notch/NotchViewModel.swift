@@ -140,6 +140,7 @@ final class NotchViewModel: ObservableObject {
         wireCelebrations()
         wireMemos()
         wireBirthday()
+        wireAppointmentsOpening()
         wireInboxBadge()
         wireScreenshot()
 
@@ -292,11 +293,48 @@ final class NotchViewModel: ObservableObject {
         static let dismissedDay = "birthdayBannerDismissedDay"
         /// Jour où le panneau s'est ouvert tout seul pour la fête : une fois.
         static let openedDay = "birthdayPanelOpenedDay"
+        /// Jour où le panneau s'est ouvert tout seul pour un rendez-vous.
+        static let appointmentsOpenedDay = "appointmentsPanelOpenedDay"
     }
 
     private static func dayStamp(_ date: Date) -> String {
         let parts = Calendar.current.dateComponents([.year, .month, .day], from: date)
         return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+    }
+
+    // MARK: Rendez-vous du jour
+
+    /// Une fois par jour, le panneau s'ouvre tout seul s'il y a un rendez-vous
+    /// dans la journée : en l'ouvrant, on sait tout de suite ce qui t'attend.
+    /// Sans rendez-vous, il reste fermé. Le relevé de l'agenda revient chaque
+    /// minute : le premier qui trouve des rendez-vous ouvre le panneau, ce
+    /// qui couvre le démarrage du Mac comme son réveil plus tard dans la journée.
+    private func wireAppointmentsOpening() {
+        calendar.$todayEvents
+            .receive(on: RunLoop.main)
+            .sink { [weak self] events in self?.openForAppointments(events) }
+            .store(in: &cancellables)
+    }
+
+    private func openForAppointments(_ events: [AgendaEvent]) {
+        let now = Date()
+        let defaults = UserDefaults.standard
+        let stamp = Self.dayStamp(now)
+        guard settings.openOnAppointments, !events.isEmpty,
+              Calendar.current.component(.hour, from: now) >= 7,
+              defaults.string(forKey: BirthdayKeys.appointmentsOpenedDay) != stamp
+        else { return }
+        // Pendant un Live, on ne couvre pas l'écran partagé : ce sera au
+        // relevé suivant, une fois le Live fini.
+        guard !live.isActive else { return }
+        defaults.set(stamp, forKey: BirthdayKeys.appointmentsOpenedDay)
+        // Petit délai : au lancement, la fenêtre du panneau n'est pas encore
+        // prête à s'ouvrir.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
+            guard let self else { return }
+            self.selectedTab = .home
+            self.setExpanded(true)
+        }
     }
 
     private func checkBirthday() {

@@ -29,7 +29,7 @@ moniteur système, mode présentateur, agenda, pense-bête…
 - [Fonctionnalités](#fonctionnalités)
   - [Le panneau](#le-panneau) · [La mascotte de compagnie](#la-mascotte-de-compagnie) · [Presse-papier](#presse-papier) · [Captures d'écran](#captures-décran) · [Moniteur](#moniteur)
   - [Live — mode présentateur](#live--mode-présentateur)
-  - [Agenda, étagère, Pomodoro](#agenda-étagère-pomodoro) · [Raccourcis et barre des menus](#raccourcis-et-barre-des-menus) · [Assistants IA](#assistants-ia--claude-code-et-codex)
+  - [Agenda, étagère, Pomodoro](#agenda-étagère-pomodoro) · [Raccourcis et barre des menus](#raccourcis-et-barre-des-menus) · [Assistants IA](#assistants-ia--claude-code-cowork-et-codex)
 - [Autorisations macOS](#autorisations-macos)
 - [Confidentialité : clés, comptes, données personnelles](#confidentialité--clés-comptes-données-personnelles)
 - [Mettre à jour · désinstaller](#mettre-à-jour--désinstaller)
@@ -132,7 +132,7 @@ Bouton **● Live** dans le panneau, ou **⌃⌥L**. Le témoin ● apparaît de
 
 ### Agenda, étagère, Pomodoro
 
-- **Agenda** : évènements des prochaines 24 h. **Clique sur un rendez-vous** (dans l'Agenda ou sur l'accueil) pour régler un réveil : 15 min avant par défaut, ou 5 min, 30 min, 1 h, à l'heure pile. Une petite 🔔 apparaît à côté de l'heure, et le réveil rejoint le Pense-bête. S'il y a un lien de visio, le même menu propose de la rejoindre : Bento le cherche dans le lien du rendez-vous, ses notes et son lieu (un lieu qui n'est qu'un lien web, comme la page d'une salle en ligne, compte comme une visio).
+- **Agenda** : évènements des prochaines 24 h. L'accueil liste tous les rendez-vous du jour (un évènement « toute la journée » s'affiche sans heure). **Le panneau s'ouvre tout seul une fois par jour s'il y a un rendez-vous** (au démarrage du Mac, 7 h passées) ; sans rendez-vous, il reste fermé — réglable dans Réglages › Général. **Clique sur un rendez-vous** (dans l'Agenda ou sur l'accueil) pour régler un réveil : 15 min avant par défaut, ou 5 min, 30 min, 1 h, à l'heure pile. Une petite 🔔 apparaît à côté de l'heure, et le réveil rejoint le Pense-bête. S'il y a un lien de visio, le même menu propose de la rejoindre : Bento le cherche dans le lien du rendez-vous, ses notes et son lieu (un lieu qui n'est qu'un lien web, comme la page d'une salle en ligne, compte comme une visio).
 - **Pense-bête** : note une chose à faire, coche-la quand c'est fait. Ajoute une heure avec 🔔 : à l'heure dite, Bento sonne, affiche une notification, la mascotte fait signe et le panneau s'ouvre sur ta note. Si l'heure est déjà passée aujourd'hui, le réveil sonne demain. Tout reste sur le Mac.
 - **Étagère** : glisse des fichiers sur la mascotte pour les garder sous la main (ils ne sont ni copiés ni déplacés), envoi **AirDrop**.
 - **Pomodoro** avec mode Concentration et carillon.
@@ -143,12 +143,14 @@ Bouton **● Live** dans le panneau, ou **⌃⌥L**. Le témoin ● apparaît de
 - **Raccourcis** : épingle des apps, des dossiers ou fichiers, des liens et des raccourcis de l'app Raccourcis de macOS. Les trois premiers s'affichent en bas de l'accueil, une flèche › montre les autres ; un onglet dédié (éclair) est activable. À gérer dans **Réglages › Raccourcis et barre**.
 - **Plier la barre des menus** : quand une app a un long menu, macOS cache sans prévenir les icônes de droite qui ne tiennent plus. Active la flèche dans les réglages, range avec ⌘-glisser à gauche du trait │ les icônes dont tu n'as pas besoin en permanence : un clic sur la flèche (ou depuis l'onglet Raccourcis) les cache ou les montre. Aucune autorisation requise.
 
-### Assistants IA : Claude Code et Codex
+### Assistants IA : Claude Code, Cowork et Codex
 
 Dans **Réglages › Assistants IA**, choisis les assistants à suivre :
 
 - **Statistiques** dans l'onglet **Assistants IA**, sur la journée, 7 jours ou 30 jours : **temps actif**, **conversations**, **tokens** et **temps par projet** (un dépôt git = un projet, les worktrees de Claude Code sont rattachés à leur dépôt), avec le détail jour par jour. Le temps actif compte les échanges séparés de moins de 5 minutes. Lu dans les journaux de session sur ce Mac (`~/.claude/projects`, `~/.codex/sessions`), rien n'est envoyé nulle part. Les journaux ne sont relus **que quand tu ouvres l'onglet** (ou au clic sur ↻) : un premier relevé de 600 Mo prend moins de 2 secondes, les suivants ne lisent que ce qui a été ajouté.
 - **Demandes** : « Claude veut utiliser Bash », « Claude attend ta réponse », « Codex a terminé » s'affichent dans le sous-menu **Demandes** de cet onglet, avec une pastille sur l'onglet et la mascotte qui lève la tête, **sans jamais bloquer le reste du panneau**. Tu peux approuver, refuser, **ignorer** une demande périmée, ou tout ignorer ; elles disparaissent seules après une heure. Pour Claude Code, un clic sur **Brancher** ajoute le hook nécessaire (avec copie de sauvegarde de `~/.claude/settings.json`) ; pour Codex, une ligne à coller dans `~/.codex/config.toml`.
+
+**Cowork** (l'app Claude) se suit comme Claude Code : ses sessions sont lues dans le dossier de l'app Claude, sur le Mac, et le projet est le dossier confié à la session. Il n'a pas de « Demandes » : ses validations se font dans l'app Claude.
 
 Le suivi de Codex est écrit d'après sa documentation, sans avoir pu l'essayer. L'app ChatGPT ne laisse rien de lisible sur le Mac : elle ne peut pas être suivie.
 

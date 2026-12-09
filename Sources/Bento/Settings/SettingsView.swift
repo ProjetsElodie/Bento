@@ -124,6 +124,8 @@ struct SettingsView: View {
                 } else if launchAtLoginNeedsApproval {
                     caption("Approuve Bento dans Réglages Système › Général › Éléments de connexion.", color: .orange)
                 }
+                Toggle("Ouvrir le panneau s'il y a un rendez-vous aujourd'hui", isOn: $settings.openOnAppointments)
+                caption("Une fois par jour, dès que Bento est prête (au démarrage du Mac, 7 h passées) et que ton agenda a un rendez-vous pas encore terminé. Sans rendez-vous, le panneau reste fermé.", color: .secondary)
             }
 
             Section {
