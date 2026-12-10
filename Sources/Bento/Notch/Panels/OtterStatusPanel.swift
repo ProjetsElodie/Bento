@@ -43,7 +43,6 @@ struct OtterStatusPanel: View {
     /// La colonne d'indicateurs a-t-elle au moins une ligne à montrer ?
     private var hasStats: Bool {
         shows(.memory) || showBattery || shows(.pomodoro)
-            || (shows(.nextEvent) && !calendar.todayEvents.isEmpty)
     }
 
     private var hasBottomRow: Bool {
@@ -52,6 +51,12 @@ struct OtterStatusPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
+            // Les rendez-vous du jour, seuls dans leur bulle, tout en haut :
+            // c'est la première chose qu'on veut savoir en ouvrant.
+            if shows(.nextEvent) {
+                appointmentsTile
+            }
+
             // fixedSize vertical : la rangée prend la hauteur du plus grand des
             // deux modules (le calendrier), et l'autre s'étire pour l'égaler —
             // deux tuiles côte à côte de hauteurs différentes se lisent comme
@@ -103,11 +108,6 @@ struct OtterStatusPanel: View {
             }
             if showBattery {
                 batteryRow
-            }
-            if shows(.nextEvent) {
-                ForEach(calendar.todayEvents.prefix(OtterStatusPanel.maxTodayEvents)) { event in
-                    nextEventRow(event)
-                }
             }
             if shows(.pomodoro) {
                 pomodoroControl
@@ -190,6 +190,27 @@ struct OtterStatusPanel: View {
 
     /// Au-delà, le panneau deviendrait plus haut que bien des écrans.
     static let maxTodayEvents = 8
+
+    /// La bulle des rendez-vous. Vide, elle le dit : on sait d'un coup d'œil
+    /// qu'il n'y a rien, plutôt que de se demander si l'agenda a chargé.
+    private var appointmentsTile: some View {
+        OtterTile {
+            VStack(alignment: .leading, spacing: 7) {
+                if calendar.todayEvents.isEmpty {
+                    OtterStatRow(
+                        icon: "calendar",
+                        iconTint: Otter.textSecondary,
+                        label: "Aucun rendez-vous aujourd'hui"
+                    ) { EmptyView() }
+                } else {
+                    ForEach(calendar.todayEvents.prefix(OtterStatusPanel.maxTodayEvents)) { event in
+                        nextEventRow(event)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .topLeading)
+        }
+    }
 
     /// Un rendez-vous du jour. Un clic ouvre le menu du réveil (et de la
     /// visio, s'il y a un lien). Un évènement « toute la journée » n'a pas
