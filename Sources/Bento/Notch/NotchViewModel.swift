@@ -535,11 +535,14 @@ final class NotchViewModel: ObservableObject {
     /// Un rendez-vous commence dans moins de 5 minutes (et n'a pas déjà
     /// commencé). C'est la fenêtre où un rappel sert encore à quelque chose.
     private var meetingIsImminent: Bool {
-        // Un évènement « toute la journée » commence à minuit : il n'est
-        // jamais « imminent ».
-        guard let next = calendar.events.first(where: { !$0.isAllDay }) else { return false }
-        let delay = next.start.timeIntervalSinceNow
-        return delay > 0 && delay <= 5 * 60
+        // On cherche parmi TOUS les rendez-vous du jour, pas seulement le
+        // premier de la liste : un évènement « toute la journée » (minuit) ou
+        // un autre déjà en cours passait devant et cachait le suivant, et la
+        // liste des 24 h n'en garde que 5.
+        let now = Date()
+        return (calendar.events + calendar.todayEvents).contains {
+            !$0.isAllDay && $0.start > now && $0.start.timeIntervalSince(now) <= 5 * 60
+        }
     }
 
     /// Entre 22 h et 6 h. Sert d'ambiance par défaut à la place de `.idle` :
