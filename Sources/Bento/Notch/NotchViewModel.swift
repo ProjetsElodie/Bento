@@ -26,8 +26,8 @@ final class NotchViewModel: ObservableObject {
     /// Budget vertical au pire cas — barre d'onglets 30, tuiles du haut 132 (le
     /// mini calendrier à 6 semaines commande), tuile du bas 38, écarts 17,
     /// marges haut/bas 24. Soit 241 : les 7 pt restants sont la marge.
-    /// Chaque rendez-vous du jour au-delà du premier ajoute une rangée à
-    /// l'accueil : le panneau grandit d'autant (`extraEventsHeight`).
+    /// La bulle des rendez-vous du jour, en haut de l'accueil, s'y ajoute :
+    /// une rangée par rendez-vous (`extraEventsHeight`).
     var expandedSize: CGSize {
         // En Live, le panneau ne montre que la barre d'outils : plus large,
         // bien moins haut, pour couvrir le moins possible de l'écran partagé.
@@ -37,18 +37,21 @@ final class NotchViewModel: ObservableObject {
         return CGSize(width: 420, height: 248 + extraEventsHeight)
     }
 
-    /// Hauteur d'une rangée de rendez-vous, écart compris.
+    /// Hauteur d'une rangée de rendez-vous (18) et de son écart (7).
     private static let eventRowHeight: CGFloat = 25
+    /// Marges de la bulle (2 × 8, moins l'écart de la dernière rangée), plus
+    /// l'écart de 8 qui la sépare du reste, et 1 pt de marge.
+    private static let eventsTileChrome: CGFloat = 18
 
-    /// Place en plus pour les rendez-vous du jour (le premier tient dans la
-    /// hauteur de base). Ne dépend pas de l'onglet : le panneau ne change
-    /// pas de taille quand on passe d'un onglet à l'autre.
+    /// Place de la bulle des rendez-vous du jour : au moins une rangée (vide,
+    /// elle dit « Aucun rendez-vous »). Ne dépend pas de l'onglet : le panneau
+    /// ne change pas de taille quand on passe d'un onglet à l'autre.
     @Published private(set) var extraEventsHeight: CGFloat = 0
 
     private func updateExtraEventsHeight() {
-        let count = settings.isHomeItemVisible(.nextEvent)
-            ? min(calendar.todayEvents.count, OtterStatusPanel.maxTodayEvents) : 0
-        let height = CGFloat(max(0, count - 1)) * Self.eventRowHeight
+        let rows = max(1, min(calendar.todayEvents.count, OtterStatusPanel.maxTodayEvents))
+        let height: CGFloat = settings.isHomeItemVisible(.nextEvent)
+            ? CGFloat(rows) * Self.eventRowHeight + Self.eventsTileChrome : 0
         if height != extraEventsHeight { extraEventsHeight = height }
     }
 
